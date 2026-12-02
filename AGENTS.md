@@ -62,6 +62,30 @@ python3 scripts/generate-brand-assets.py  # regenerate favicon/app icons
 
 **Git.** Work is committed in small, descriptive commits in English. Do not commit `.next`, `node_modules`, `.env*`, `.cache`, local screenshots or generated test output. The repository is a submodule of `kuzminklk/artificial-intelligence` at `web/digital-belarus`.
 
+**Commit trailers.** Every commit authored by an AI agent must end with two Git trailers, after a blank line:
+
+```
+Agent: <harness name>
+Model: <model id>
+```
+
+Use the actual harness and model that produced the commit. For this session that is:
+
+```
+Agent: DeepSeek Harness
+Model: deepseek-flash
+```
+
+Other agents must use their own identifiers, for example `Agent: Claude Code` / `Model: claude-sonnet-4-5`. Add them with:
+
+```bash
+git commit -m "type(scope): summary" \
+  --trailer "Agent: DeepSeek Harness" \
+  --trailer "Model: deepseek-flash"
+```
+
+Trailers are the final block of the message; never put a signature after them. Human-authored commits may omit trailers, and agents must not add trailers on behalf of a human author. Do not duplicate trailers when amending. Rewriting published history to add missing trailers is allowed only when the repository owner explicitly requests it.
+
 ## Documentation map
 
 - `docs/specs` — behaviour and acceptance criteria for each feature.
