@@ -73,7 +73,7 @@ Use the actual harness and model that produced the commit. For this session that
 
 ```
 Agent: DeepSeek Harness
-Model: deepseek-flash
+Model: DeepSeek V4.1 Flash Max
 ```
 
 Other agents must use their own identifiers, for example `Agent: Claude Code` / `Model: claude-sonnet-4-5`. Add them with:
@@ -81,7 +81,7 @@ Other agents must use their own identifiers, for example `Agent: Claude Code` / 
 ```bash
 git commit -m "type(scope): summary" \
   --trailer "Agent: DeepSeek Harness" \
-  --trailer "Model: deepseek-flash"
+  --trailer "Model: DeepSeek V4.1 Flash Max"
 ```
 
 Trailers are the final block of the message; never put a signature after them. Human-authored commits may omit trailers, and agents must not add trailers on behalf of a human author. Do not duplicate trailers when amending. Rewriting published history to add missing trailers is allowed only when the repository owner explicitly requests it.
