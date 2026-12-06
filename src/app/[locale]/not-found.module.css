@@ -3,7 +3,7 @@
 	min-height: 100svh;
 	overflow: hidden;
 	padding-top: var(--header-h);
-	background: var(--ink-950);
+	background: var(--bg);
 }
 
 .inner {

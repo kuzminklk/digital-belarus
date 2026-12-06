@@ -5,15 +5,17 @@
 .mark {
 	display: block;
 	flex: none;
-	color: var(--ink-950, #12100d);
+	color: var(--bg, #12100d);
 }
 
 .square {
-	fill: var(--paper, #ebe2d1);
+	fill: var(--fg, #ebe2d1);
+	transition: fill var(--dur) var(--ease-out);
 }
 
 .star {
-	fill: var(--ink-950, #12100d);
+	fill: var(--bg, #12100d);
+	transition: fill var(--dur) var(--ease-out);
 }
 
 .mono {

@@ -1,4 +1,4 @@
-/* Shared component primitives — v2 warm monochrome. */
+/* Shared component primitives — v3 Night & Daylight Observatory + yellow spice. */
 
 /* Buttons ------------------------------------------------------------------ */
 
@@ -35,25 +35,26 @@
 }
 
 .btn--primary {
-	background: var(--paper);
-	border-color: var(--paper);
-	color: var(--ink-950);
+	background: var(--fg);
+	border-color: var(--fg);
+	color: var(--bg);
 }
 
 .btn--primary:hover {
-	background: transparent;
-	color: var(--paper);
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-ink);
 }
 
 .btn--ghost {
 	border-color: var(--line-strong);
-	color: var(--paper);
+	color: var(--fg);
 }
 
 .btn--ghost:hover {
-	border-color: var(--paper);
-	background: var(--paper);
-	color: var(--ink-950);
+	border-color: var(--fg);
+	background: var(--fg);
+	color: var(--bg);
 }
 
 .btn--small {
@@ -63,24 +64,26 @@
 }
 
 .on-paper .btn--primary {
-	background: var(--ink-950);
-	border-color: var(--ink-950);
-	color: var(--paper);
+	background: var(--fg);
+	border-color: var(--fg);
+	color: var(--bg);
 }
 
 .on-paper .btn--primary:hover {
-	background: transparent;
-	color: var(--ink-950);
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-ink);
 }
 
 .on-paper .btn--ghost {
 	border-color: var(--line-strong);
-	color: var(--ink-950);
+	color: var(--fg);
 }
 
 .on-paper .btn--ghost:hover {
-	background: var(--ink-950);
-	color: var(--paper);
+	border-color: var(--fg);
+	background: var(--fg);
+	color: var(--bg);
 }
 
 /* Text link with a drawn underline. */
@@ -103,7 +106,7 @@
 	bottom: 0;
 	left: 0;
 	height: 1px;
-	background: currentColor;
+	background: var(--accent-text);
 	content: '';
 	transform: scaleX(0);
 	transform-origin: right;
@@ -148,17 +151,17 @@
 	display: inline-block;
 	width: 6px;
 	height: 6px;
-	background: var(--paper);
+	background: var(--accent);
 }
 
 .on-paper .status-dot {
-	background: var(--ink-950);
+	background: var(--accent-text);
 }
 
 .status-dot::after {
 	position: absolute;
 	inset: -4px;
-	border: 1px solid var(--line-strong);
+	border: 1px solid var(--accent-line);
 	content: '';
 	animation: status-pulse 3.2s var(--ease-in-out) infinite;
 }
@@ -166,7 +169,7 @@
 @keyframes status-pulse {
 	0%,
 	100% {
-		opacity: 0.6;
+		opacity: 0.7;
 	}
 	50% {
 		opacity: 0;
@@ -252,7 +255,7 @@
 	border-bottom: 1px solid var(--line-strong);
 	border-radius: 0;
 	background: transparent;
-	color: var(--paper);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: 1.1rem;
 	font-weight: 400;
@@ -269,7 +272,7 @@
 .input:focus,
 .textarea:focus,
 .select:focus {
-	border-color: var(--paper);
+	border-color: var(--accent-text);
 }
 
 .select {
@@ -281,8 +284,8 @@
 }
 
 .select option {
-	background: var(--ink-950);
-	color: var(--paper);
+	background: var(--bg);
+	color: var(--fg);
 }
 
 .checkbox {
@@ -307,39 +310,41 @@
 }
 
 .checkbox input:checked {
-	border-color: var(--paper);
-	background: var(--paper);
-	box-shadow: inset 0 0 0 2px var(--ink-950);
+	border-color: var(--fg);
+	background: var(--accent);
+	box-shadow: inset 0 0 0 2px var(--bg);
 }
 
 .error {
-	color: var(--paper);
+	color: var(--fg);
 	font-size: 0.95rem;
 	text-decoration: underline;
+	text-decoration-color: var(--accent-text);
 	text-underline-offset: 3px;
 }
 
-/* Inverted form controls for cream panels. */
+/* Inverted / light-surface form controls. */
+[data-theme='light'] .select,
+.on-paper .select {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2312100d'/%3E%3C/svg%3E");
+}
+
 .on-paper .input,
 .on-paper .textarea,
 .on-paper .select {
-	color: var(--ink-950);
+	color: var(--fg);
 	border-bottom-color: var(--line-strong);
 }
 
 .on-paper .input:focus,
 .on-paper .textarea:focus,
 .on-paper .select:focus {
-	border-bottom-color: var(--ink-950);
-}
-
-.on-paper .select {
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2312100d'/%3E%3C/svg%3E");
+	border-bottom-color: var(--accent-text);
 }
 
 .on-paper .select option {
-	background: var(--paper);
-	color: var(--ink-950);
+	background: var(--bg);
+	color: var(--fg);
 }
 
 .on-paper .checkbox {
@@ -351,9 +356,9 @@
 }
 
 .on-paper .checkbox input:checked {
-	border-color: var(--ink-950);
-	background: var(--ink-950);
-	box-shadow: inset 0 0 0 2px var(--paper);
+	border-color: var(--fg);
+	background: var(--accent);
+	box-shadow: inset 0 0 0 2px var(--bg);
 }
 
 .on-paper .field label,
@@ -363,16 +368,16 @@
 
 input:-webkit-autofill,
 input:-webkit-autofill:focus {
-	-webkit-text-fill-color: var(--paper);
-	box-shadow: 0 0 0 1000px var(--ink-950) inset;
+	-webkit-text-fill-color: var(--fg);
+	box-shadow: 0 0 0 1000px var(--bg) inset;
 }
 
 .on-paper .error {
-	color: var(--ink-950);
+	color: var(--fg);
 }
 
 /* A panel that is also a paper surface must paint the paper over .panel's
    transparent background. */
 .on-paper.panel {
-	background: var(--paper);
+	background: var(--bg);
 }

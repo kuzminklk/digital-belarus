@@ -108,7 +108,7 @@
 	gap: 0.45rem;
 	padding-bottom: clamp(0.6rem, 1.2vw, 0.9rem);
 	border-bottom: 1px solid var(--line);
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 	font-size: var(--fs-small);
 }
 
@@ -148,9 +148,9 @@
 	min-height: 3.1rem;
 	margin-top: auto;
 	padding: 0.8rem 1.2rem;
-	border: 1px solid var(--ink-950);
-	background: var(--ink-950);
-	color: var(--paper);
+	border: 1px solid var(--fg);
+	background: var(--fg);
+	color: var(--bg);
 	font-family: var(--font-pixel);
 	font-size: 0.85rem;
 	font-weight: 500;
@@ -159,12 +159,14 @@
 	text-transform: uppercase;
 	transition:
 		background-color var(--dur) var(--ease-out),
+		border-color var(--dur) var(--ease-out),
 		color var(--dur) var(--ease-out);
 }
 
 .cta:hover {
-	background: transparent;
-	color: var(--ink-950);
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 .note {
@@ -175,37 +177,44 @@
 	line-height: 1.5;
 }
 
-/* Inverted middle tier: an ink panel inside the cream section. */
+/* Inverted middle tier: an ink panel inside the paper section with a yellow spice bar. */
 .tier[data-featured='true'] {
+	--bg: #12100d;
+	--fg: #ebe2d1;
+	--fg-strong: #f7f0e0;
+	--fg-dim: #cfc3ae;
 	--line: rgb(235 226 209 / 15%);
 	--line-strong: rgb(235 226 209 / 32%);
 	--line-faint: rgb(235 226 209 / 8%);
 	--paper-dim: #cfc3ae;
 	--muted: #9d907b;
 	--muted-strong: #b9ac95;
-	background: var(--ink-950);
-	color: var(--paper);
+	--accent-text: #f0c419;
+	border-top: 2px solid var(--accent);
+	background: var(--bg);
+	color: var(--fg);
 }
 
 .tier[data-featured='true'] .amount {
-	color: var(--paper-warm);
+	color: var(--fg-strong);
 }
 
 .tier[data-featured='true'] .description,
 .tier[data-featured='true'] .term,
 .tier[data-featured='true'] .features li {
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 }
 
 .tier[data-featured='true'] .cta {
-	background: var(--paper);
-	border-color: var(--paper);
-	color: var(--ink-950);
+	background: var(--fg);
+	border-color: var(--fg);
+	color: var(--bg);
 }
 
 .tier[data-featured='true'] .cta:hover {
-	background: transparent;
-	color: var(--paper);
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 @media (max-width: 1000px) {

@@ -42,7 +42,7 @@
 }
 
 .num {
-	color: var(--paper);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: clamp(3.2rem, 5.6vw, 5.4rem);
 	font-weight: 200;
@@ -64,7 +64,7 @@
 }
 
 .durationValue {
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 	font-family: var(--font-pixel);
 	font-size: 0.95rem;
 	line-height: 1.2;

@@ -8,6 +8,7 @@ import {mainNav} from '@/lib/site';
 import PixelMark from '@/components/brand/PixelMark';
 import PixelType from '@/components/brand/PixelType';
 import ArrowIcon from '@/components/ui/ArrowIcon';
+import ThemeSwitcher from './ThemeSwitcher';
 import styles from './Header.module.css';
 
 const MENU_ID = 'site-menu';
@@ -120,6 +121,8 @@ export default function Header() {
 						))}
 					</nav>
 
+					<ThemeSwitcher />
+
 					<Link href="/contact" className={`${styles.cta} btn btn--primary btn--small`}>
 						{t('common.ctaDiscuss')}
 						<ArrowIcon size={12} />
@@ -177,6 +180,10 @@ export default function Header() {
 							{t('common.ctaDiscuss')}
 							<ArrowIcon />
 						</Link>
+						<div className={styles.panelLocales}>
+							<span className="mono muted">{t('a11y.themeSwitcher')}</span>
+							<ThemeSwitcher variant="panel" />
+						</div>
 						<div className={styles.panelLocales}>
 							<span className="mono muted">{t('a11y.languageSwitcher')}</span>
 							<nav className={styles.locales} aria-label={t('a11y.languageSwitcher')}>

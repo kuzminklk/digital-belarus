@@ -36,7 +36,7 @@
 	display: block;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
-	background: var(--ink-900);
+	background: var(--plate-bg);
 }
 
 .image {
@@ -55,8 +55,8 @@
 	top: 0.7rem;
 	left: 0.7rem;
 	padding: 0.22rem 0.5rem;
-	background: var(--ink-950);
-	color: var(--paper);
+	background: var(--plate-bg);
+	color: var(--plate-fg);
 	font-size: 0.68rem;
 }
 
@@ -86,7 +86,7 @@
 }
 
 .name {
-	color: var(--paper);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: clamp(1.65rem, 2.7vw, 2.45rem);
 	font-weight: 400;
@@ -121,7 +121,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.2rem;
-	color: var(--paper);
+	color: var(--fg);
 	font-size: 0.72rem;
 	white-space: nowrap;
 }
@@ -129,6 +129,7 @@
 .bracket {
 	display: inline-flex;
 	align-items: center;
+	color: var(--accent-text);
 }
 
 .bracket::before {
@@ -155,14 +156,14 @@
 	margin: auto;
 	padding: 0;
 	border: 1px solid var(--line-strong);
-	background: var(--ink-950);
-	color: var(--paper);
+	background: var(--bg);
+	color: var(--fg);
 	overflow: auto;
 	overscroll-behavior: contain;
 }
 
 .dialog::backdrop {
-	background: rgb(10 8 6 / 84%);
+	background: var(--backdrop);
 }
 
 .dialogInner {
@@ -200,7 +201,7 @@
 	min-height: 2.2rem;
 	padding: 0 0.6rem;
 	border: 1px solid var(--line-strong);
-	color: var(--paper);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: 0.8rem;
 	letter-spacing: 0.1em;
@@ -211,9 +212,9 @@
 }
 
 .close:hover {
-	background: var(--paper);
-	border-color: var(--paper);
-	color: var(--ink-950);
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--accent-ink);
 }
 
 .closeBracket {
@@ -221,7 +222,7 @@
 }
 
 .close:hover .closeBracket {
-	color: var(--ink-950);
+	color: var(--accent-ink);
 }
 
 .dialogName {
@@ -245,7 +246,7 @@
 	aspect-ratio: 16 / 6;
 	overflow: hidden;
 	border-block: 1px solid var(--line);
-	background: var(--ink-900);
+	background: var(--plate-bg);
 }
 
 .dialogImage {

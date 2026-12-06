@@ -1,10 +1,19 @@
-/* Design tokens — Digital Belarus v2.
-   A strict two-tone, warm monochrome observatory: near-black ink and archival
-   cream paper. There are no accent hues; hierarchy is carried by scale, case,
-   texture and pixel-art typography. */
+/* Design tokens — Digital Belarus v3.
+   Warm observatory identity in two tuned modes (Night Ink & Daylight Paper)
+   with one restrained yellow accent used like a spice on interactive marks,
+   indices, status signals and active indicators. */
 
 :root {
-	/* Warm ink surfaces */
+	/* Raw palette constants */
+	--raw-ink-1000: #0a0806;
+	--raw-ink-950: #12100d;
+	--raw-ink-900: #171410;
+	--raw-paper-light: #f5efe2;
+	--raw-paper-warm: #f7f0e0;
+	--raw-paper: #ebe2d1;
+	--raw-paper-alt: #e6dcc8;
+
+	/* Warm ink constants (preserved for legacy references & dark plates) */
 	--ink-1000: #0a0806;
 	--ink-950: #12100d;
 	--ink-900: #171410;
@@ -14,27 +23,49 @@
 	--ink-700: #322b22;
 	--ink-600: #3d3529;
 
-	/* Archival paper */
+	/* Archival paper constants */
 	--paper: #ebe2d1;
 	--paper-warm: #f7f0e0;
 	--paper-dim: #cfc3ae;
+
+	/* Semantic surfaces & typography (default: Night Observatory / dark) */
+	--bg: #12100d;
+	--bg-raised: #171410;
+	--bg-alt: #ebe2d1;
+	--fg: #ebe2d1;
+	--fg-strong: #f7f0e0;
+	--fg-dim: #cfc3ae;
 	--muted: #9d907b;
 	--muted-strong: #b9ac95;
+
+	/* Dark plate tokens for 1-bit dithered imagery & inverted featured cards */
+	--plate-bg: #12100d;
+	--plate-fg: #ebe2d1;
+	--backdrop: rgb(10 8 6 / 84%);
+	--scrollbar-thumb: #322b22;
+	--scrollbar-track: #0a0806;
 
 	/* Hairlines */
 	--line: rgb(235 226 209 / 15%);
 	--line-strong: rgb(235 226 209 / 32%);
 	--line-faint: rgb(235 226 209 / 8%);
 
-	/* Legacy aliases — v2 is monochrome. Old components that still mention
-	   accents resolve to paper until their sections are restyled. */
-	--red: var(--paper);
-	--red-bright: var(--paper);
-	--red-deep: var(--paper-dim);
-	--aurora: var(--paper-dim);
-	--teal: var(--paper-dim);
-	--gold: var(--paper-dim);
-	--signal: var(--paper);
+	/* Solar yellow accent — used sparingly like a spice */
+	--accent: #f0c419;
+	--accent-hover: #f7d348;
+	--accent-ink: #12100d;
+	--accent-text: #f0c419;
+	--accent-line: rgb(240 196 25 / 45%);
+	--accent-soft: rgb(240 196 25 / 12%);
+
+	/* Legacy aliases */
+	--red: var(--accent);
+	--red-bright: var(--accent-hover);
+	--red-deep: var(--accent-text);
+	--aurora: var(--fg-dim);
+	--teal: var(--fg-dim);
+	--gold: var(--accent);
+	--signal: var(--accent);
 
 	/* Typography */
 	--font-pixel: 'Handjet', 'Courier New', monospace;
@@ -66,7 +97,7 @@
 	--dur: 420ms;
 	--dur-slow: 900ms;
 
-	/* Effects — v2 deliberately has no glow. */
+	/* Effects */
 	--shadow-panel: 0 24px 80px -50px rgb(0 0 0 / 90%);
 
 	/* Z-index */
@@ -75,4 +106,28 @@
 	--z-header: 100;
 	--z-overlay: 200;
 	--z-cursor: 300;
+}
+
+/* Daylight Observatory — light theme */
+[data-theme='light'] {
+	color-scheme: light;
+	--bg: #f5efe2;
+	--bg-raised: #ebe2d1;
+	--bg-alt: #e6dcc8;
+	--fg: #12100d;
+	--fg-strong: #0a0806;
+	--fg-dim: #3d3529;
+	--muted: #635848;
+	--muted-strong: #433a2d;
+	--backdrop: rgb(18 16 13 / 58%);
+	--scrollbar-thumb: #9d907b;
+	--scrollbar-track: #e6dcc8;
+	--line: rgb(18 16 13 / 15%);
+	--line-strong: rgb(18 16 13 / 30%);
+	--line-faint: rgb(18 16 13 / 8%);
+
+	/* Burnished ochre passes WCAG AA (>= 5.1:1) on all daylight paper tones */
+	--accent-text: #7a5600;
+	--accent-line: rgb(122 86 0 / 40%);
+	--accent-soft: rgb(240 196 25 / 22%);
 }

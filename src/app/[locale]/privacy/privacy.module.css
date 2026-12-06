@@ -26,7 +26,7 @@
 }
 
 .back:hover {
-	color: var(--ink-950);
+	color: var(--fg);
 }
 
 .backIcon {
@@ -52,7 +52,7 @@
 }
 
 .intro {
-	color: var(--ink-950);
+	color: var(--fg);
 	font-size: var(--fs-lead);
 	line-height: 1.5;
 }
@@ -71,7 +71,7 @@
 }
 
 .index {
-	color: var(--muted);
+	color: var(--accent-text);
 	font-family: var(--font-pixel);
 	font-size: 0.82rem;
 	letter-spacing: 0.1em;
@@ -80,7 +80,7 @@
 
 .sectionTitle {
 	margin-bottom: 0.5rem;
-	color: var(--ink-950);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: clamp(1.35rem, 2vw, 1.7rem);
 	font-weight: 500;

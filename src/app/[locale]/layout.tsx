@@ -21,9 +21,14 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
-	themeColor: '#12100d',
-	colorScheme: 'dark',
+	themeColor: [
+		{media: '(prefers-color-scheme: dark)', color: '#12100d'},
+		{media: '(prefers-color-scheme: light)', color: '#f5efe2'},
+	],
+	colorScheme: 'dark light',
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var k='db-theme',s=localStorage.getItem(k),t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}})();`;
 
 export async function generateMetadata({
 	params,
@@ -66,8 +71,9 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 	const t = await getTranslations('a11y');
 
 	return (
-		<html lang={locale}>
+		<html lang={locale} suppressHydrationWarning>
 			<head>
+				<script dangerouslySetInnerHTML={{__html: THEME_INIT_SCRIPT}} />
 				<link
 					rel="preload"
 					href="/fonts/handjet-normal-cyrillic-100-900.woff2"

@@ -15,7 +15,11 @@ html {
 	text-size-adjust: 100%;
 	color-scheme: dark;
 	scroll-behavior: smooth;
-	scrollbar-color: var(--ink-700) var(--ink-1000);
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html[data-theme='light'] {
+	color-scheme: light;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -26,8 +30,8 @@ html {
 
 body {
 	min-height: 100dvh;
-	background: var(--ink-950);
-	color: var(--paper);
+	background: var(--bg);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: var(--fs-body);
 	font-weight: 400;
@@ -40,8 +44,8 @@ body {
 }
 
 ::selection {
-	background: var(--paper);
-	color: var(--ink-950);
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 h1,
@@ -101,7 +105,7 @@ hr {
 }
 
 :focus-visible {
-	outline: 1px solid currentColor;
+	outline: 2px solid var(--accent-text);
 	outline-offset: 4px;
 }
 
@@ -139,21 +143,29 @@ hr {
 	padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 
-/* Paper sections invert the whole system without an accent colour. */
+/* Paper sections alternate surfaces using warm cream / deepened daylight tones. */
 .on-paper {
+	--bg: var(--bg-alt);
+	--fg: #12100d;
+	--fg-strong: #0a0806;
+	--fg-dim: #433a2d;
 	--line: rgb(18 16 13 / 16%);
 	--line-strong: rgb(18 16 13 / 30%);
 	--line-faint: rgb(18 16 13 / 8%);
 	--paper: #ebe2d1;
 	--paper-dim: #433a2d;
-	--muted: #6f6453;
-	--muted-strong: #4e4537;
-	background: #ebe2d1;
-	color: var(--ink-950);
+	--muted: #5d5242;
+	--muted-strong: #3d3529;
+	--accent-text: #7a5600;
+	--accent-line: rgb(122 86 0 / 40%);
+	--accent-soft: rgb(240 196 25 / 22%);
+	background: var(--bg-alt);
+	color: var(--fg);
 }
 
-.on-paper .grain {
-	opacity: 0.02;
+.on-paper .grain,
+[data-theme='light'] .grain {
+	opacity: 0.018;
 }
 
 .rule {
@@ -189,7 +201,7 @@ hr {
 
 .lead {
 	max-width: 42ch;
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 	font-size: var(--fs-lead);
 	line-height: 1.5;
 }
@@ -204,12 +216,12 @@ hr {
 }
 
 .accent {
-	color: var(--paper);
-	font-weight: 300;
+	color: var(--accent-text);
+	font-weight: 400;
 }
 
 .aurora {
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 }
 
 /* Helpers ------------------------------------------------------------------ */
@@ -232,8 +244,8 @@ hr {
 	left: 0.75rem;
 	z-index: calc(var(--z-header) + 10);
 	padding: 0.75rem 1rem;
-	background: var(--paper);
-	color: var(--ink-950);
+	background: var(--fg);
+	color: var(--bg);
 	font-family: var(--font-pixel);
 	font-size: var(--fs-mono);
 	letter-spacing: 0.08em;

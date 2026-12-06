@@ -55,6 +55,11 @@
 		"mainNav": "Main navigation",
 		"footerNav": "Footer navigation",
 		"languageSwitcher": "Site language",
+		"themeSwitcher": "Theme switcher",
+		"switchToLight": "Switch to light theme",
+		"switchToDark": "Switch to dark theme",
+		"themeLight": "Light",
+		"themeDark": "Dark",
 		"openMenu": "Open menu",
 		"closeMenu": "Close menu",
 		"caseDialog": "Project details",
@@ -77,9 +82,18 @@
 		"scroll": "Enter the orbit",
 		"mapCaption": "The Belarus constellation. Our point of origin — Minsk.",
 		"metrics": [
-			{"value": "1 week", "label": "to first version"},
-			{"value": "30 days", "label": "of edits after handover"},
-			{"value": "100%", "label": "fixed quote"}
+			{
+				"value": "1 week",
+				"label": "to first version"
+			},
+			{
+				"value": "30 days",
+				"label": "of edits after handover"
+			},
+			{
+				"value": "100%",
+				"label": "fixed quote"
+			}
 		]
 	},
 	"marquee": {
@@ -372,24 +386,94 @@
 			"reset": "Reset",
 			"selected": "Selected",
 			"types": [
-				{"id": "landing", "label": "Landing page", "price": 1500, "days": 10},
-				{"id": "corporate", "label": "Corporate website", "price": 3500, "days": 25},
-				{"id": "shop", "label": "Online shop", "price": 6000, "days": 40},
-				{"id": "bot", "label": "Telegram bot", "price": 2000, "days": 10},
-				{"id": "ai", "label": "AI assistant", "price": 2500, "days": 14},
-				{"id": "automation", "label": "Automation", "price": 1800, "days": 10}
+				{
+					"id": "landing",
+					"label": "Landing page",
+					"price": 1500,
+					"days": 10
+				},
+				{
+					"id": "corporate",
+					"label": "Corporate website",
+					"price": 3500,
+					"days": 25
+				},
+				{
+					"id": "shop",
+					"label": "Online shop",
+					"price": 6000,
+					"days": 40
+				},
+				{
+					"id": "bot",
+					"label": "Telegram bot",
+					"price": 2000,
+					"days": 10
+				},
+				{
+					"id": "ai",
+					"label": "AI assistant",
+					"price": 2500,
+					"days": 14
+				},
+				{
+					"id": "automation",
+					"label": "Automation",
+					"price": 1800,
+					"days": 10
+				}
 			],
 			"options": [
-				{"id": "design", "label": "Original design", "price": 800, "days": 5},
-				{"id": "copy", "label": "Turnkey copy", "price": 500, "days": 3},
-				{"id": "lang", "label": "Second language", "price": 400, "days": 2},
-				{"id": "crm", "label": "CRM integration", "price": 600, "days": 3},
-				{"id": "analytics", "label": "Analytics and goals", "price": 400, "days": 2}
+				{
+					"id": "design",
+					"label": "Original design",
+					"price": 800,
+					"days": 5
+				},
+				{
+					"id": "copy",
+					"label": "Turnkey copy",
+					"price": 500,
+					"days": 3
+				},
+				{
+					"id": "lang",
+					"label": "Second language",
+					"price": 400,
+					"days": 2
+				},
+				{
+					"id": "crm",
+					"label": "CRM integration",
+					"price": 600,
+					"days": 3
+				},
+				{
+					"id": "analytics",
+					"label": "Analytics and goals",
+					"price": 400,
+					"days": 2
+				}
 			],
 			"supportOptions": [
-				{"id": "none", "label": "No support", "price": 0, "days": 0},
-				{"id": "3m", "label": "3 months", "price": 700, "days": 0},
-				{"id": "12m", "label": "12 months", "price": 2200, "days": 0}
+				{
+					"id": "none",
+					"label": "No support",
+					"price": 0,
+					"days": 0
+				},
+				{
+					"id": "3m",
+					"label": "3 months",
+					"price": 700,
+					"days": 0
+				},
+				{
+					"id": "12m",
+					"label": "12 months",
+					"price": 2200,
+					"days": 0
+				}
 			]
 		}
 	},
@@ -444,10 +528,22 @@
 		"portraitAlt": "Daniil Kuzmin, founder of the Digital Belarus studio",
 		"wave": "Hover or tap to say hello",
 		"facts": [
-			{"label": "Base", "value": "Minsk, Belarus"},
-			{"label": "Format", "value": "remote, across Belarus"},
-			{"label": "Languages", "value": "RU · BE · EN"},
-			{"label": "Payment", "value": "under contract, BYN"}
+			{
+				"label": "Base",
+				"value": "Minsk, Belarus"
+			},
+			{
+				"label": "Format",
+				"value": "remote, across Belarus"
+			},
+			{
+				"label": "Languages",
+				"value": "RU · BE · EN"
+			},
+			{
+				"label": "Payment",
+				"value": "under contract, BYN"
+			}
 		],
 		"links": {
 			"telegram": "Telegram",
@@ -583,7 +679,7 @@
 	"privacy": {
 		"title": "Privacy policy",
 		"metaDescription": "How Digital Belarus handles visitors’ data: no analytics cookies and no sharing with third parties.",
-		"updated": "Updated 26 November 2026",
+		"updated": "Updated 7 December 2026",
 		"intro": "In short: we don’t set analytics cookies, we don’t sell data, and we use the information from the form only to reply to your enquiry.",
 		"back": "Back to home",
 		"sections": [
@@ -597,7 +693,7 @@
 			},
 			{
 				"title": "Cookies and analytics",
-				"body": "The site doesn’t use analytics or advertising cookies. Your chosen language is stored in the page address, not in a cookie."
+				"body": "The site doesn’t use analytics or advertising cookies. Your chosen language is stored in the page address, and your selected colour theme (light or dark) is stored only locally in your browser (localStorage) and never sent anywhere."
 			},
 			{
 				"title": "Sharing with third parties",

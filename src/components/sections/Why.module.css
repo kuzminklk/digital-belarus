@@ -23,7 +23,7 @@
 
 .num {
 	padding-top: 0.32rem;
-	color: var(--muted);
+	color: var(--accent-text);
 	font-size: 0.72rem;
 }
 

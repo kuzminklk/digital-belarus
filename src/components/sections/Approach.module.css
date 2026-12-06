@@ -55,7 +55,7 @@
 
 .num {
 	padding-top: 0.32rem;
-	color: var(--muted);
+	color: var(--accent-text);
 }
 
 .principleBody {
@@ -87,7 +87,7 @@
 	position: relative;
 	aspect-ratio: 16 / 8;
 	overflow: hidden;
-	background: var(--paper);
+	background: var(--raw-paper);
 }
 
 .atlas {
@@ -100,7 +100,7 @@
 	position: absolute;
 	top: clamp(0.75rem, 1.5vw, 1.25rem);
 	left: clamp(0.75rem, 1.5vw, 1.25rem);
-	color: var(--ink-950);
+	color: var(--raw-ink-950);
 	opacity: 0.55;
 	font-size: 0.7rem;
 }

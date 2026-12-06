@@ -18,7 +18,7 @@
 }
 
 .index {
-	color: var(--paper);
+	color: var(--accent-text);
 }
 
 :global(.on-paper) .meta {
@@ -26,13 +26,13 @@
 }
 
 :global(.on-paper) .index {
-	color: var(--ink-950);
+	color: var(--accent-text);
 }
 
 .rule {
 	width: 2.5rem;
 	height: 1px;
-	background: var(--line-strong);
+	background: var(--accent-line);
 }
 
 .label {
@@ -66,7 +66,7 @@
 .intro {
 	max-width: 44ch;
 	padding-bottom: 0.35rem;
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 	font-size: var(--fs-body);
 	line-height: 1.55;
 }

@@ -3,7 +3,7 @@
 	padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
 	padding-bottom: clamp(2.5rem, 5vw, 4rem);
 	border-bottom: 1px solid var(--line);
-	background: var(--ink-950);
+	background: var(--bg);
 }
 
 .breadcrumb {
@@ -19,12 +19,12 @@
 }
 
 .breadcrumb a {
-	color: var(--paper-dim);
+	color: var(--fg-dim);
 	transition: color var(--dur) var(--ease-out);
 }
 
 .breadcrumb a:hover {
-	color: var(--paper);
+	color: var(--fg);
 }
 
 .kicker {

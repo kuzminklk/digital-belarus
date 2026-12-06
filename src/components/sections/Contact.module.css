@@ -2,7 +2,7 @@
 	position: relative;
 	overflow: hidden;
 	border-top: 1px solid var(--line);
-	background: var(--ink-950);
+	background: var(--bg);
 }
 
 .grid {
@@ -43,7 +43,7 @@ a.channel:hover {
 	display: grid;
 	place-items: center;
 	width: 1.8rem;
-	color: var(--paper);
+	color: var(--fg);
 }
 
 .channelBody {
@@ -57,7 +57,7 @@ a.channel:hover {
 }
 
 .channelValue {
-	color: var(--paper);
+	color: var(--fg);
 	font-size: 1.05rem;
 	line-height: 1.35;
 }
@@ -67,7 +67,7 @@ a.channel:hover {
 }
 
 a.channel:hover .channelArrow {
-	color: var(--paper);
+	color: var(--accent-text);
 }
 
 .statusCard {
@@ -84,7 +84,7 @@ a.channel:hover .channelArrow {
 }
 
 .statusText {
-	color: var(--paper);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: 0.82rem;
 	letter-spacing: 0.1em;
@@ -124,7 +124,7 @@ a.channel:hover .channelArrow {
 }
 
 .clockRow > span:last-child {
-	color: var(--paper);
+	color: var(--fg);
 	font-family: var(--font-pixel);
 	font-size: 1.15rem;
 	letter-spacing: 0.06em;
