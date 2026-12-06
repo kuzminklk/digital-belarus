@@ -2,10 +2,14 @@
 
 export const SERVICE_SLUGS = [
 	'websites',
+	'commerce',
 	'bots',
 	'ai',
 	'automation',
-	'commerce',
+	'web-apps',
+	'redesign',
+	'local-seo',
+	'design',
 	'analytics',
 ] as const;
 

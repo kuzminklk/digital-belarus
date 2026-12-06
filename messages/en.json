@@ -168,62 +168,98 @@
 		"label": "Services",
 		"title": "From idea to a working",
 		"titleAccent": "tool",
-		"intro": "Six directions, each solving a different business problem: telling people who you are, taking enquiries, answering clients and lifting routine off your team. You can start with just one.",
-		"note": "Prices are starting points. We fix the final quote after a short brief and never change it mid-project.",
-		"allLink": "All plans and the calculator",
+		"intro": "Ten directions built for real businesses and civic initiatives: from websites and local SEO to Telegram bots, AI assistants and custom web apps. You can start with one.",
+		"note": "Starting prices reflect our reduced rate for small and regional businesses (−25% off Minsk rates). Exact pricing depends on city, scope and business size.",
+		"allLink": "Pricing and calculator",
 		"popular": "Most popular",
 		"items": [
 			{
 				"id": "websites",
 				"icon": "site",
 				"title": "Turnkey websites",
-				"description": "A landing page, corporate website or online shop: structure, design, front-end build, copy and launch on your domain.",
-				"price": "from 1,500 BYN",
-				"term": "1–4 weeks",
+				"description": "A landing page, showcase site or multilingual portal: structure, design, fast static build, copy and launch on your domain.",
+				"price": "from 900 BYN",
+				"term": "1–3 weeks",
 				"tags": ["Next.js", "Design", "SEO"]
+			},
+			{
+				"id": "commerce",
+				"icon": "cart",
+				"title": "Online shops & catalogues",
+				"description": "Product catalogue, filters, cart, online payment and delivery — a storefront that is easy to buy from and simple to run.",
+				"price": "from 2,400 BYN",
+				"term": "3–5 weeks",
+				"tags": ["E-commerce", "Payments", "Catalogue"]
 			},
 			{
 				"id": "bots",
 				"icon": "bot",
-				"title": "Telegram bots",
-				"description": "Booking, enquiries, a catalogue, payments and an admin panel. Your client gets things done in the messenger without waiting for a manager.",
-				"price": "from 2,000 BYN",
+				"title": "Telegram bots & Mini Apps",
+				"description": "Booking, enquiries, a catalogue, payments and an admin panel inside Telegram — clients get things done without phone calls.",
+				"price": "from 750 BYN",
 				"term": "1–2 weeks",
 				"tags": ["Telegram", "Viber", "Mini Apps"]
 			},
 			{
 				"id": "ai",
 				"icon": "ai",
-				"title": "AI assistants",
-				"description": "A chat assistant trained on your services and documents: it answers clients around the clock and hands complex questions to a human.",
-				"price": "from 2,500 BYN",
-				"term": "2–3 weeks",
+				"title": "AI assistants & RAG",
+				"description": "An assistant trained on your services, prices and documents: answers clients around the clock and hands complex questions to a person.",
+				"price": "from 1,200 BYN",
+				"term": "1–3 weeks",
 				"tags": ["LLM", "RAG", "Flows"]
 			},
 			{
 				"id": "automation",
 				"icon": "automation",
-				"title": "Automation and CRM",
-				"description": "Enquiries land in your CRM on their own, reminders go out to clients and reports build themselves — no spreadsheets, no manual grind.",
-				"price": "from 1,800 BYN",
+				"title": "Automation & CRM",
+				"description": "Enquiries land in your CRM or spreadsheet automatically, reminders go to clients and reports compile without manual grind.",
+				"price": "from 900 BYN",
 				"term": "1–2 weeks",
 				"tags": ["Integrations", "CRM", "Webhooks"]
 			},
 			{
-				"id": "commerce",
-				"icon": "cart",
-				"title": "Online shops",
-				"description": "Catalogue, cart, payments, delivery and product management — a storefront that sells while you’re busy.",
-				"price": "from 6,000 BYN",
-				"term": "4–6 weeks",
-				"tags": ["E-commerce", "Payments", "Catalogue"]
+				"id": "web-apps",
+				"icon": "code",
+				"title": "Web apps & portals",
+				"description": "Interactive maps, client portals, booking engines, internal tools and Web3 interfaces when a standard website isn’t enough.",
+				"price": "from 2,100 BYN",
+				"term": "3–6 weeks",
+				"tags": ["React", "Maps", "Web3"]
+			},
+			{
+				"id": "redesign",
+				"icon": "spark",
+				"title": "Redesign, mobile UX & speed",
+				"description": "We refresh an ageing site, fix mobile layout, cut load times and remove friction that costs you enquiries.",
+				"price": "from 600 BYN",
+				"term": "1–2 weeks",
+				"tags": ["UX audit", "Mobile", "Performance"]
+			},
+			{
+				"id": "local-seo",
+				"icon": "pin",
+				"title": "Local SEO, maps & QR",
+				"description": "Clean listings on Yandex Maps, Google Maps and 2GIS, Schema.org markup, DIKIDI/Instagram links and QR touchpoints.",
+				"price": "from 450 BYN",
+				"term": "3–7 days",
+				"tags": ["Maps", "Schema.org", "QR"]
+			},
+			{
+				"id": "design",
+				"icon": "compass",
+				"title": "Design systems & identity",
+				"description": "Design tokens, light and dark themes, typography, pixel/vector icons and social graphics so your brand reads as one whole.",
+				"price": "from 750 BYN",
+				"term": "1–2 weeks",
+				"tags": ["UI kit", "Themes", "Identity"]
 			},
 			{
 				"id": "analytics",
 				"icon": "analytics",
-				"title": "Analytics and dashboards",
-				"description": "Clear numbers instead of guesswork: where enquiries come from, what works, what a client costs and where money leaks.",
-				"price": "from 1,500 BYN",
+				"title": "Analytics & dashboards",
+				"description": "Clear numbers instead of guesswork: where enquiries come from, which channels pay off and where leads drop out.",
+				"price": "from 600 BYN",
 				"term": "1–2 weeks",
 				"tags": ["Metrica", "Dashboard", "Reports"]
 			}
@@ -734,7 +770,7 @@
 		"home": "Home",
 		"services": {
 			"title": "Services",
-			"intro": "Six directions: from a website and an online shop to bots, AI assistants and automation. Start with one job — we’ll add the rest when you’re ready."
+			"intro": "Ten directions: from websites and local SEO to bots, AI, automation and custom web apps. Starting figures reflect our reduced rate for small and regional businesses."
 		},
 		"cases": {
 			"title": "Work",
@@ -773,61 +809,98 @@
 		"openService": "More about the service",
 		"priceFrom": "Price",
 		"termLabel": "Timeline",
+		"regionalNote": "Small and regional businesses across Belarus qualify for reduced rates (−25% off Minsk rates). Social and cultural initiatives can be built on special terms.",
 		"whatNext": "What happens next"
 	},
 	"servicePages": {
 		"websites": {
-			"intro": "A website that explains why you matter and leads to an enquiry. We handle structure, design, copy, front-end build and launch on your domain.",
+			"intro": "A website that explains why you matter and leads to an enquiry. We handle structure, design, copy, responsive build and launch on your domain.",
 			"includes": [
 				"Structure and prototype built around the business job",
-				"Design in the studio’s editorial style",
-				"Responsive front-end build on Next.js and fast loading",
-				"Domain, hosting, analytics and handover of access"
+				"Unified design with light and dark theme support",
+				"Fast Next.js build and RU / BE / EN localisation",
+				"Domain, hosting, analytics and full handover of access"
+			]
+		},
+		"commerce": {
+			"intro": "An online shop or catalogue with filters, cart, payments and delivery — easy to buy from and simple to manage.",
+			"includes": [
+				"Catalogue, categories and product pages",
+				"Cart, filters, local payments and delivery",
+				"Order and stock management or Telegram hand-off",
+				"SEO structured data and sales analytics"
 			]
 		},
 		"bots": {
-			"intro": "A Telegram bot instead of messaging by hand: it takes enquiries, books appointments, shows a catalogue and reminds clients. Behind it is a clear admin panel.",
+			"intro": "A Telegram bot or Mini App instead of messaging by hand: it takes enquiries, books appointments, shows a catalogue and reminds clients.",
 			"includes": [
 				"Conversation flows built around your process",
-				"Enquiries, booking and notifications",
-				"Payments, a catalogue or a Mini App",
+				"Enquiries, booking and instant notifications",
+				"Catalogue, payments or a Mini App interface",
 				"Admin panel and documentation for the team"
 			]
 		},
 		"ai": {
-			"intro": "An AI assistant trained on your services, prices and documents. It answers clients around the clock and hands complex questions to a human.",
+			"intro": "An AI assistant trained on your services, prices and documents. It answers clients around the clock and hands complex questions to a person.",
 			"includes": [
-				"A knowledge base built from your materials",
-				"Response flows and the brand voice",
-				"Hand-off of the conversation to a manager",
-				"Quality tests and team training"
+				"A knowledge base built from your materials and price list",
+				"Prompt tuning, guardrails and brand voice",
+				"Smooth hand-off of the conversation to a manager",
+				"Response quality checks and team training"
 			]
 		},
 		"automation": {
-			"intro": "We take the manual grind away: enquiries land in the CRM, reminders go out to clients, reports build themselves.",
+			"intro": "We take the manual grind away: enquiries land in the CRM or Google Sheets, reminders go out to clients, reports build themselves.",
 			"includes": [
-				"An audit of current processes",
-				"Integrations with the CRM and messengers",
-				"Automatic reminders and statuses",
-				"A dashboard and playbooks for the team"
+				"Audit of current workflows and drop-off points",
+				"Integrations with CRM, sheets and messengers",
+				"Automatic notifications, statuses and webhooks",
+				"Clear playbooks and handover of configuration"
 			]
 		},
-		"commerce": {
-			"intro": "An online shop with a catalogue, payments and delivery — easy to buy from and easy to manage.",
+		"web-apps": {
+			"intro": "Interactive web applications and portals when an ordinary website isn’t enough: maps, client accounts, custom logic or Web3.",
 			"includes": [
-				"Catalogue and product pages",
-				"Cart, payments and delivery",
-				"Order and stock management",
-				"SEO and sales analytics"
+				"Application architecture and data model",
+				"Interactive maps, filters or client portal",
+				"API integrations and strict TypeScript typing",
+				"Tests, deployment and handover documentation"
+			]
+		},
+		"redesign": {
+			"intro": "Turn an ageing or slow website into a sharp, fast tool that works effortlessly on mobile phones.",
+			"includes": [
+				"Audit of current structure, speed and mobile UX",
+				"Refreshed visual system and typography",
+				"Image optimisation and Lighthouse tuning",
+				"Careful content migration preserving existing links"
+			]
+		},
+		"local-seo": {
+			"intro": "Put your local presence in order so people in your town immediately find your address, opening hours, reviews and booking link.",
+			"includes": [
+				"Clean listings on Yandex Maps, Google Maps and 2GIS",
+				"JSON-LD structured data (Schema.org) and Open Graph",
+				"Linking the site with DIKIDI, Instagram and Telegram",
+				"Print and digital QR touchpoints for menus or windows"
+			]
+		},
+		"design": {
+			"intro": "A cohesive design system and digital identity without agency bloat: tokens, typography, themes, grid and graphics for a real product.",
+			"includes": [
+				"Colour palette, light/dark themes and CSS tokens",
+				"Typography, pixel/vector icons and component grid",
+				"Photography preparation and web optimisation",
+				"Open Graph cards, favicons and style guide"
 			]
 		},
 		"analytics": {
-			"intro": "We bring the numbers together in one place: where enquiries come from, what works and where money is lost.",
+			"intro": "Bring the numbers together in one place: where enquiries come from, what works and where leads are lost.",
 			"includes": [
-				"Goals and events in analytics",
-				"A dashboard of key metrics",
-				"Reports by channel and enquiries",
-				"Regular reviews of the numbers with the team"
+				"Goals and key events on the site and in the bot",
+				"A clear dashboard without noise",
+				"Reports by channel and cost per enquiry",
+				"Joint review of metrics and next steps"
 			]
 		}
 	}

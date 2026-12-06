@@ -30,7 +30,7 @@ export default async function ServicesPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="SERVICES / 06"
+				kicker="SERVICES / 10"
 				title={pages('services.title')}
 				typeName="page.services"
 				intro={pages('services.intro')}

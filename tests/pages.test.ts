@@ -25,19 +25,33 @@ describe('pages route contracts', () => {
 
 		expect(isCaseSlug('unknown-project')).toBe(false);
 		expect(isServiceSlug('websites')).toBe(true);
+		expect(isServiceSlug('web-apps')).toBe(true);
+		expect(isServiceSlug('redesign')).toBe(true);
+		expect(isServiceSlug('local-seo')).toBe(true);
+		expect(isServiceSlug('design')).toBe(true);
 		expect(isServiceSlug('unknown-service')).toBe(false);
-		expect(SERVICE_SLUGS).toHaveLength(6);
+		expect(SERVICE_SLUGS).toHaveLength(10);
 	});
 
-	it('keeps cases.items aligned across all locale catalogs', () => {
+	it('keeps services and cases.items aligned across all locale catalogs', () => {
 		for (const locale of locales) {
 			const catalog = JSON.parse(
 				readFileSync(join(process.cwd(), 'messages', `${locale}.json`), 'utf8'),
 			) as {
+				services: {
+					items: Array<{id: string}>;
+				};
+				servicePages: Record<string, {intro: string; includes: string[]}>;
 				cases: {
 					items: Array<{kind: string; liveUrl: string}>;
 				};
 			};
+
+			expect(catalog.services.items.map((item) => item.id)).toEqual([...SERVICE_SLUGS]);
+			for (const slug of SERVICE_SLUGS) {
+				expect(catalog.servicePages[slug]?.intro).toBeTruthy();
+				expect(catalog.servicePages[slug]?.includes.length).toBeGreaterThanOrEqual(4);
+			}
 
 			expect(catalog.cases.items).toHaveLength(CASE_SLUGS.length);
 

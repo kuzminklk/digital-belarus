@@ -236,45 +236,57 @@
 		},
 		"service.websites": {
 			"src": "/type/ru/service-websites.png",
-			"width": 662,
-			"height": 78,
-			"cssWidth": 662,
+			"width": 620,
+			"height": 74,
+			"cssWidth": 620,
 			"mobile": {
 				"src": "/type/ru/service-websites-mobile.png",
-				"width": 340,
-				"height": 130,
-				"cssWidth": 340
+				"width": 332,
+				"height": 126,
+				"cssWidth": 332
+			}
+		},
+		"service.commerce": {
+			"src": "/type/ru/service-commerce.png",
+			"width": 834,
+			"height": 156,
+			"cssWidth": 834,
+			"mobile": {
+				"src": "/type/ru/service-commerce-mobile.png",
+				"width": 382,
+				"height": 78,
+				"cssWidth": 382
 			}
 		},
 		"service.bots": {
 			"src": "/type/ru/service-bots.png",
-			"width": 606,
-			"height": 94,
-			"cssWidth": 606,
+			"width": 844,
+			"height": 184,
+			"cssWidth": 844,
 			"mobile": {
 				"src": "/type/ru/service-bots-mobile.png",
-				"width": 382,
-				"height": 64,
-				"cssWidth": 382
+				"width": 384,
+				"height": 128,
+				"cssWidth": 384
 			}
 		},
 		"service.ai": {
 			"src": "/type/ru/service-ai.png",
-			"width": 744,
-			"height": 86,
-			"cssWidth": 744,
+			"width": 892,
+			"height": 62,
+			"cssWidth": 892,
 			"mobile": {
 				"src": "/type/ru/service-ai-mobile.png",
-				"width": 380,
-				"height": 46,
-				"cssWidth": 380
+				"width": 368,
+				"height": 96,
+				"cssWidth": 368
 			}
 		},
 		"service.automation": {
 			"src": "/type/ru/service-automation.png",
-			"width": 942,
-			"height": 78,
-			"cssWidth": 942,
+			"width": 884,
+			"height": 74,
+			"cssWidth": 884,
 			"mobile": {
 				"src": "/type/ru/service-automation-mobile.png",
 				"width": 358,
@@ -282,28 +294,64 @@
 				"cssWidth": 358
 			}
 		},
-		"service.commerce": {
-			"src": "/type/ru/service-commerce.png",
-			"width": 812,
-			"height": 86,
-			"cssWidth": 812,
+		"service.web-apps": {
+			"src": "/type/ru/service-web-apps.png",
+			"width": 708,
+			"height": 184,
+			"cssWidth": 708,
 			"mobile": {
-				"src": "/type/ru/service-commerce-mobile.png",
-				"width": 382,
-				"height": 44,
-				"cssWidth": 382
+				"src": "/type/ru/service-web-apps-mobile.png",
+				"width": 390,
+				"height": 116,
+				"cssWidth": 390
+			}
+		},
+		"service.redesign": {
+			"src": "/type/ru/service-redesign.png",
+			"width": 978,
+			"height": 184,
+			"cssWidth": 978,
+			"mobile": {
+				"src": "/type/ru/service-redesign-mobile.png",
+				"width": 380,
+				"height": 86,
+				"cssWidth": 380
+			}
+		},
+		"service.local-seo": {
+			"src": "/type/ru/service-local-seo.png",
+			"width": 948,
+			"height": 172,
+			"cssWidth": 948,
+			"mobile": {
+				"src": "/type/ru/service-local-seo-mobile.png",
+				"width": 378,
+				"height": 110,
+				"cssWidth": 378
+			}
+		},
+		"service.design": {
+			"src": "/type/ru/service-design.png",
+			"width": 786,
+			"height": 176,
+			"cssWidth": 786,
+			"mobile": {
+				"src": "/type/ru/service-design-mobile.png",
+				"width": 358,
+				"height": 82,
+				"cssWidth": 358
 			}
 		},
 		"service.analytics": {
 			"src": "/type/ru/service-analytics.png",
-			"width": 964,
-			"height": 94,
-			"cssWidth": 964,
+			"width": 906,
+			"height": 90,
+			"cssWidth": 906,
 			"mobile": {
 				"src": "/type/ru/service-analytics-mobile.png",
-				"width": 388,
-				"height": 148,
-				"cssWidth": 388
+				"width": 392,
+				"height": 144,
+				"cssWidth": 392
 			}
 		},
 		"case.tourist-volkovysk": {
@@ -670,45 +718,57 @@
 		},
 		"service.websites": {
 			"src": "/type/be/service-websites.png",
-			"width": 656,
-			"height": 78,
-			"cssWidth": 656,
+			"width": 614,
+			"height": 74,
+			"cssWidth": 614,
 			"mobile": {
 				"src": "/type/be/service-websites-mobile.png",
-				"width": 336,
-				"height": 130,
-				"cssWidth": 336
+				"width": 328,
+				"height": 126,
+				"cssWidth": 328
+			}
+		},
+		"service.commerce": {
+			"src": "/type/be/service-commerce.png",
+			"width": 994,
+			"height": 80,
+			"cssWidth": 994,
+			"mobile": {
+				"src": "/type/be/service-commerce-mobile.png",
+				"width": 374,
+				"height": 96,
+				"cssWidth": 374
 			}
 		},
 		"service.bots": {
 			"src": "/type/be/service-bots.png",
-			"width": 606,
-			"height": 94,
-			"cssWidth": 606,
+			"width": 822,
+			"height": 184,
+			"cssWidth": 822,
 			"mobile": {
 				"src": "/type/be/service-bots-mobile.png",
-				"width": 382,
-				"height": 64,
-				"cssWidth": 382
+				"width": 384,
+				"height": 128,
+				"cssWidth": 384
 			}
 		},
 		"service.ai": {
 			"src": "/type/be/service-ai.png",
-			"width": 724,
-			"height": 84,
-			"cssWidth": 724,
+			"width": 798,
+			"height": 62,
+			"cssWidth": 798,
 			"mobile": {
 				"src": "/type/be/service-ai-mobile.png",
-				"width": 370,
-				"height": 46,
-				"cssWidth": 370
+				"width": 360,
+				"height": 106,
+				"cssWidth": 360
 			}
 		},
 		"service.automation": {
 			"src": "/type/be/service-automation.png",
-			"width": 940,
-			"height": 86,
-			"cssWidth": 940,
+			"width": 882,
+			"height": 82,
+			"cssWidth": 882,
 			"mobile": {
 				"src": "/type/be/service-automation-mobile.png",
 				"width": 370,
@@ -716,28 +776,64 @@
 				"cssWidth": 370
 			}
 		},
-		"service.commerce": {
-			"src": "/type/be/service-commerce.png",
-			"width": 652,
-			"height": 84,
-			"cssWidth": 652,
+		"service.web-apps": {
+			"src": "/type/be/service-web-apps.png",
+			"width": 928,
+			"height": 90,
+			"cssWidth": 928,
 			"mobile": {
-				"src": "/type/be/service-commerce-mobile.png",
+				"src": "/type/be/service-web-apps-mobile.png",
+				"width": 366,
+				"height": 128,
+				"cssWidth": 366
+			}
+		},
+		"service.redesign": {
+			"src": "/type/be/service-redesign.png",
+			"width": 966,
+			"height": 184,
+			"cssWidth": 966,
+			"mobile": {
+				"src": "/type/be/service-redesign-mobile.png",
+				"width": 384,
+				"height": 94,
+				"cssWidth": 384
+			}
+		},
+		"service.local-seo": {
+			"src": "/type/be/service-local-seo.png",
+			"width": 914,
+			"height": 172,
+			"cssWidth": 914,
+			"mobile": {
+				"src": "/type/be/service-local-seo-mobile.png",
 				"width": 372,
-				"height": 52,
+				"height": 110,
 				"cssWidth": 372
+			}
+		},
+		"service.design": {
+			"src": "/type/be/service-design.png",
+			"width": 686,
+			"height": 168,
+			"cssWidth": 686,
+			"mobile": {
+				"src": "/type/be/service-design-mobile.png",
+				"width": 374,
+				"height": 92,
+				"cssWidth": 374
 			}
 		},
 		"service.analytics": {
 			"src": "/type/be/service-analytics.png",
-			"width": 930,
-			"height": 94,
-			"cssWidth": 930,
+			"width": 874,
+			"height": 90,
+			"cssWidth": 874,
 			"mobile": {
 				"src": "/type/be/service-analytics-mobile.png",
-				"width": 376,
-				"height": 148,
-				"cssWidth": 376
+				"width": 364,
+				"height": 144,
+				"cssWidth": 364
 			}
 		},
 		"case.tourist-volkovysk": {
@@ -1104,74 +1200,122 @@
 		},
 		"service.websites": {
 			"src": "/type/en/service-websites.png",
-			"width": 684,
-			"height": 94,
-			"cssWidth": 684,
+			"width": 642,
+			"height": 90,
+			"cssWidth": 642,
 			"mobile": {
 				"src": "/type/en/service-websites-mobile.png",
-				"width": 264,
-				"height": 136,
-				"cssWidth": 264
-			}
-		},
-		"service.bots": {
-			"src": "/type/en/service-bots.png",
-			"width": 558,
-			"height": 94,
-			"cssWidth": 558,
-			"mobile": {
-				"src": "/type/en/service-bots-mobile.png",
-				"width": 288,
-				"height": 136,
-				"cssWidth": 288
-			}
-		},
-		"service.ai": {
-			"src": "/type/en/service-ai.png",
-			"width": 492,
-			"height": 66,
-			"cssWidth": 492,
-			"mobile": {
-				"src": "/type/en/service-ai-mobile.png",
-				"width": 382,
-				"height": 52,
-				"cssWidth": 382
-			}
-		},
-		"service.automation": {
-			"src": "/type/en/service-automation.png",
-			"width": 894,
-			"height": 74,
-			"cssWidth": 894,
-			"mobile": {
-				"src": "/type/en/service-automation-mobile.png",
-				"width": 376,
-				"height": 130,
-				"cssWidth": 376
+				"width": 258,
+				"height": 132,
+				"cssWidth": 258
 			}
 		},
 		"service.commerce": {
 			"src": "/type/en/service-commerce.png",
-			"width": 508,
-			"height": 94,
-			"cssWidth": 508,
+			"width": 966,
+			"height": 90,
+			"cssWidth": 966,
 			"mobile": {
 				"src": "/type/en/service-commerce-mobile.png",
-				"width": 210,
-				"height": 154,
-				"cssWidth": 210
+				"width": 386,
+				"height": 150,
+				"cssWidth": 386
+			}
+		},
+		"service.bots": {
+			"src": "/type/en/service-bots.png",
+			"width": 820,
+			"height": 184,
+			"cssWidth": 820,
+			"mobile": {
+				"src": "/type/en/service-bots-mobile.png",
+				"width": 354,
+				"height": 128,
+				"cssWidth": 354
+			}
+		},
+		"service.ai": {
+			"src": "/type/en/service-ai.png",
+			"width": 770,
+			"height": 62,
+			"cssWidth": 770,
+			"mobile": {
+				"src": "/type/en/service-ai-mobile.png",
+				"width": 374,
+				"height": 126,
+				"cssWidth": 374
+			}
+		},
+		"service.automation": {
+			"src": "/type/en/service-automation.png",
+			"width": 770,
+			"height": 62,
+			"cssWidth": 770,
+			"mobile": {
+				"src": "/type/en/service-automation-mobile.png",
+				"width": 364,
+				"height": 126,
+				"cssWidth": 364
+			}
+		},
+		"service.web-apps": {
+			"src": "/type/en/service-web-apps.png",
+			"width": 724,
+			"height": 90,
+			"cssWidth": 724,
+			"mobile": {
+				"src": "/type/en/service-web-apps-mobile.png",
+				"width": 364,
+				"height": 150,
+				"cssWidth": 364
+			}
+		},
+		"service.redesign": {
+			"src": "/type/en/service-redesign.png",
+			"width": 872,
+			"height": 184,
+			"cssWidth": 872,
+			"mobile": {
+				"src": "/type/en/service-redesign-mobile.png",
+				"width": 386,
+				"height": 116,
+				"cssWidth": 386
+			}
+		},
+		"service.local-seo": {
+			"src": "/type/en/service-local-seo.png",
+			"width": 872,
+			"height": 90,
+			"cssWidth": 872,
+			"mobile": {
+				"src": "/type/en/service-local-seo-mobile.png",
+				"width": 352,
+				"height": 150,
+				"cssWidth": 352
+			}
+		},
+		"service.design": {
+			"src": "/type/en/service-design.png",
+			"width": 952,
+			"height": 90,
+			"cssWidth": 952,
+			"mobile": {
+				"src": "/type/en/service-design-mobile.png",
+				"width": 370,
+				"height": 122,
+				"cssWidth": 370
 			}
 		},
 		"service.analytics": {
 			"src": "/type/en/service-analytics.png",
-			"width": 1002,
-			"height": 94,
-			"cssWidth": 1002,
+			"width": 870,
+			"height": 90,
+			"cssWidth": 870,
 			"mobile": {
 				"src": "/type/en/service-analytics-mobile.png",
-				"width": 376,
-				"height": 122,
-				"cssWidth": 376
+				"width": 354,
+				"height": 132,
+				"cssWidth": 354
 			}
 		},
 		"case.tourist-volkovysk": {

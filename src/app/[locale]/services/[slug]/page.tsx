@@ -52,13 +52,14 @@ export default async function ServiceDetailPage({params}: PageProps) {
 	const pages = await getTranslations('pages');
 	const detailT = await getTranslations('servicePages');
 	const detail = detailT.raw(slug) as ServiceDetail;
+	const serviceNumber = String(index + 1).padStart(2, '0');
 	const related = items.filter((entry) => entry.id !== item.id).slice(0, 4);
 
 	return (
 		<>
 			<PageHero
 				locale={locale}
-				kicker={`SERVICE / 0${index + 1}`}
+				kicker={`SERVICE / ${serviceNumber}`}
 				title={item.title}
 				typeName={`service.${slug}`}
 				intro={detail.intro}
@@ -107,7 +108,7 @@ export default async function ServiceDetailPage({params}: PageProps) {
 					</div>
 
 					<aside className={styles.sidebar}>
-						<p className={styles.eyebrow}>SERVICE / 0{index + 1}</p>
+						<p className={styles.eyebrow}>SERVICE / {serviceNumber}</p>
 						<h3 className={styles.sidebarTitle}>{item.title}</h3>
 						<p className={styles.sidebarText}>{item.description}</p>
 						<dl className={styles.metaList}>
@@ -120,6 +121,7 @@ export default async function ServiceDetailPage({params}: PageProps) {
 								<dd>{item.term}</dd>
 							</div>
 						</dl>
+						<p className={styles.caseNote}>{pages('regionalNote')}</p>
 						<div className={styles.actions}>
 							<Link href="/contact" className="btn btn--ghost btn--small">
 								{pages('startProject')}
@@ -144,7 +146,9 @@ export default async function ServiceDetailPage({params}: PageProps) {
 									className={styles.relatedCard}
 									key={entry.id}
 								>
-									<span className={styles.relatedIndex}>0{relatedIndex + 1}</span>
+									<span className={styles.relatedIndex}>
+										{String(relatedIndex + 1).padStart(2, '0')}
+									</span>
 									<span className={styles.relatedTitle}>{entry.title}</span>
 									<span className={styles.relatedMeta}>{entry.price}</span>
 								</Link>
