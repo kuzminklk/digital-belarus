@@ -1,96 +1,126 @@
 'use client';
 
-import {useId, useState, type FormEvent} from 'react';
+import {useMemo, useState} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import {
 	calculateEstimate,
 	formatInteger,
-	type EstimateCatalog,
+	scalePrice,
 	type EstimateLine,
+	type EstimateScale,
 } from '@/lib/estimate';
 import styles from './PricingCalculator.module.css';
 
+/** Interactive estimator for Belarusian regional/business scale and 10 studio services. */
 export default function CalculatorSheet() {
-	const t = useTranslations('pricing.calculator');
 	const locale = useLocale();
-	const baseId = useId();
+	const t = useTranslations('pricing.calculator');
+	const scales = t.raw('scales') as EstimateScale[];
+	const types = t.raw('types') as EstimateLine[];
+	const options = t.raw('options') as EstimateLine[];
+	const supportOptions = t.raw('supportOptions') as EstimateLine[];
 
-	const catalog: EstimateCatalog = {
-		types: t.raw('types') as EstimateLine[],
-		options: t.raw('options') as EstimateLine[],
-		supportOptions: t.raw('supportOptions') as EstimateLine[],
-	};
+	const defaultScaleId = scales[1]?.id ?? scales[0]?.id ?? 'minsk';
+	const defaultTypeId = types[0]?.id ?? 'websites';
+	const defaultSupportId = supportOptions[0]?.id ?? 'included';
 
-	const [typeId, setTypeId] = useState<string>(catalog.types[0]?.id ?? '');
+	const [scaleId, setScaleId] = useState(defaultScaleId);
+	const [typeId, setTypeId] = useState(defaultTypeId);
 	const [optionIds, setOptionIds] = useState<string[]>([]);
-	const [supportId, setSupportId] = useState<string>(catalog.supportOptions[0]?.id ?? '');
+	const [supportId, setSupportId] = useState(defaultSupportId);
 
-	const estimate = calculateEstimate({typeId, optionIds, supportId}, catalog);
-	const price = formatInteger(estimate.price, locale);
-	const supportSelected = estimate.support.price > 0;
+	const estimate = useMemo(
+		() =>
+			calculateEstimate(
+				{scaleId, typeId, optionIds, supportId},
+				{scales, types, options, supportOptions},
+			),
+		[scales, types, options, supportOptions, scaleId, typeId, optionIds, supportId],
+	);
 
-	const toggleOption = (id: string) => {
-		setOptionIds((current) =>
-			current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+	const currency = t('currency');
+	const multiplier = estimate.scale.multiplier;
+
+	function toggleOption(id: string) {
+		setOptionIds((prev) =>
+			prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
 		);
-	};
+	}
 
-	const reset = () => {
-		setTypeId(catalog.types[0]?.id ?? '');
+	function handleReset() {
+		setScaleId(defaultScaleId);
+		setTypeId(defaultTypeId);
 		setOptionIds([]);
-		setSupportId(catalog.supportOptions[0]?.id ?? '');
-	};
-
-	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-	};
+		setSupportId(defaultSupportId);
+	}
 
 	return (
-		<div className={styles.layout}>
-			<form
-				className={styles.form}
-				onSubmit={handleSubmit}
-				aria-labelledby={`${baseId}-form-title`}
-			>
-				<h3 id={`${baseId}-form-title`} className="sr-only">
-					{t('label')}
-				</h3>
+		<form
+			className={styles.layout}
+			onSubmit={(e) => e.preventDefault()}
+			aria-label={t('label')}
+		>
+			<div className={styles.form}>
+				<fieldset className={styles.group}>
+					<legend className={styles.legend}>
+						<span className={styles.mark} aria-hidden="true" />
+						{t('scaleLabel')}
+					</legend>
+					<div className={styles.scaleList}>
+						{scales.map((item) => {
+							const active = scaleId === item.id;
+							return (
+								<label
+									key={item.id}
+									className={`${styles.scaleRow} ${active ? styles.active : ''}`}
+								>
+									<input
+										type="radio"
+										name="estimate-scale"
+										value={item.id}
+										checked={active}
+										onChange={() => setScaleId(item.id)}
+										className={styles.input}
+									/>
+									<div className={styles.scaleHead}>
+										<span className={styles.scaleBadge}>{item.badge}</span>
+									</div>
+									<span className={styles.rowTitle}>{item.label}</span>
+									<span className={styles.scaleHint}>{item.description}</span>
+								</label>
+							);
+						})}
+					</div>
+				</fieldset>
 
 				<fieldset className={styles.group}>
 					<legend className={styles.legend}>
-						<span className={`mono ${styles.legendIndex}`} aria-hidden="true">
-							01
-						</span>
-						<span className={styles.legendLabel}>{t('typesLabel')}</span>
+						<span className={styles.mark} aria-hidden="true" />
+						{t('typesLabel')}
 					</legend>
 					<div className={styles.typeList}>
-						{catalog.types.map((type) => {
-							const checked = type.id === typeId;
-							const inputId = `${baseId}-type-${type.id}`;
-
+						{types.map((item) => {
+							const active = typeId === item.id;
+							const displayedPrice = scalePrice(item.price, multiplier);
 							return (
 								<label
-									className={styles.typeRow}
-									data-active={checked ? 'true' : 'false'}
-									htmlFor={inputId}
-									key={type.id}
+									key={item.id}
+									className={`${styles.typeRow} ${active ? styles.active : ''}`}
 								>
 									<input
-										className={styles.control}
-										id={inputId}
 										type="radio"
 										name="estimate-type"
-										value={type.id}
-										checked={checked}
-										onChange={() => setTypeId(type.id)}
+										value={item.id}
+										checked={active}
+										onChange={() => setTypeId(item.id)}
+										className={styles.input}
 									/>
-									<span className={styles.mark} aria-hidden="true" />
-									<span className={styles.typeLabel}>{type.label}</span>
-									<span className={styles.typePrice}>
-										{formatInteger(type.price, locale)}
-										<span className={styles.unit}>{t('currency')}</span>
+									<span className={styles.rowTitle}>{item.label}</span>
+									<span className={styles.rowPrice}>
+										{t('fromLabel')} {formatInteger(displayedPrice, locale)}{' '}
+										{currency}
 									</span>
 								</label>
 							);
@@ -100,38 +130,29 @@ export default function CalculatorSheet() {
 
 				<fieldset className={styles.group}>
 					<legend className={styles.legend}>
-						<span className={`mono ${styles.legendIndex}`} aria-hidden="true">
-							02
-						</span>
-						<span className={styles.legendLabel}>{t('optionsLabel')}</span>
+						<span className={styles.mark} aria-hidden="true" />
+						{t('optionsLabel')}
 					</legend>
 					<div className={styles.optionList}>
-						{catalog.options.map((option) => {
-							const checked = optionIds.includes(option.id);
-							const inputId = `${baseId}-option-${option.id}`;
-
+						{options.map((item) => {
+							const active = optionIds.includes(item.id);
+							const displayedPrice = scalePrice(item.price, multiplier);
 							return (
 								<label
-									className={styles.optionRow}
-									data-active={checked ? 'true' : 'false'}
-									htmlFor={inputId}
-									key={option.id}
+									key={item.id}
+									className={`${styles.optionRow} ${active ? styles.active : ''}`}
 								>
 									<input
-										className={styles.control}
-										id={inputId}
 										type="checkbox"
-										name="estimate-options"
-										value={option.id}
-										checked={checked}
-										onChange={() => toggleOption(option.id)}
+										value={item.id}
+										checked={active}
+										onChange={() => toggleOption(item.id)}
+										className={styles.input}
 									/>
-									<span className={styles.mark} aria-hidden="true" />
-									<span className={styles.optionBody}>
-										<span className={styles.optionLabel}>{option.label}</span>
-										<span className={styles.optionPrice}>
-											+ {formatInteger(option.price, locale)} {t('currency')}
-										</span>
+									<span className={styles.check} aria-hidden="true" />
+									<span className={styles.rowTitle}>{item.label}</span>
+									<span className={styles.rowPrice}>
+										+ {formatInteger(displayedPrice, locale)} {currency}
 									</span>
 								</label>
 							);
@@ -141,102 +162,84 @@ export default function CalculatorSheet() {
 
 				<fieldset className={styles.group}>
 					<legend className={styles.legend}>
-						<span className={`mono ${styles.legendIndex}`} aria-hidden="true">
-							03
-						</span>
-						<span className={styles.legendLabel}>{t('supportLabel')}</span>
+						<span className={styles.mark} aria-hidden="true" />
+						{t('supportLabel')}
 					</legend>
 					<div className={styles.supportList}>
-						{catalog.supportOptions.map((support) => {
-							const checked = support.id === supportId;
-							const inputId = `${baseId}-support-${support.id}`;
-
+						{supportOptions.map((item) => {
+							const active = supportId === item.id;
 							return (
 								<label
-									className={styles.supportRow}
-									data-active={checked ? 'true' : 'false'}
-									htmlFor={inputId}
-									key={support.id}
+									key={item.id}
+									className={`${styles.supportRow} ${active ? styles.active : ''}`}
 								>
 									<input
-										className={styles.control}
-										id={inputId}
 										type="radio"
 										name="estimate-support"
-										value={support.id}
-										checked={checked}
-										onChange={() => setSupportId(support.id)}
+										value={item.id}
+										checked={active}
+										onChange={() => setSupportId(item.id)}
+										className={styles.input}
 									/>
-									<span className={styles.mark} aria-hidden="true" />
-									<span className={styles.supportBody}>
-										<span className={styles.supportLabel}>{support.label}</span>
-										<span className={styles.supportPrice}>
-											{support.price > 0
-												? `+ ${formatInteger(support.price, locale)} ${t(
-														'currency',
-													)}`
-												: '—'}
-										</span>
+									<span className={styles.rowTitle}>{item.label}</span>
+									<span className={styles.rowPrice}>
+										{item.price > 0
+											? `+ ${formatInteger(item.price, locale)} ${currency}`
+											: `0 ${currency}`}
 									</span>
 								</label>
 							);
 						})}
 					</div>
 				</fieldset>
-			</form>
+			</div>
 
-			<aside
-				className={`on-paper ${styles.result}`}
-				aria-labelledby={`${baseId}-result-title`}
-			>
+			<aside className={`panel ${styles.result}`} aria-live="polite">
 				<div className={styles.resultHead}>
-					<p className={`mono ${styles.kicker}`}>ESTIMATE / LIVE</p>
-					<span className={styles.statusMark} aria-hidden="true" />
+					<p className={`mono ${styles.resultTitle}`}>{t('resultTitle')}</p>
+					<span className={`mono ${styles.resultBadge}`}>{estimate.scale.badge}</span>
 				</div>
 
-				<h3 id={`${baseId}-result-title`} className={styles.resultTitle}>
-					{t('resultTitle')}
-				</h3>
-
-				<div className={styles.live} aria-live="polite" aria-atomic="true">
-					<div className={styles.totalRow}>
-						<p className={`mono ${styles.totalLabel}`}>{t('totalLabel')}</p>
-						<p className={styles.total}>
-							<span className={styles.totalPrefix}>{t('fromLabel')}</span>
-							<span className={styles.totalAmount}>{price}</span>
-							<span className={styles.totalCurrency}>{t('currency')}</span>
-						</p>
+				<dl className={styles.summary}>
+					<div className={styles.summaryRow}>
+						<dt>{t('scaleSummaryLabel')}</dt>
+						<dd>{estimate.scale.label}</dd>
 					</div>
-
-					<div className={styles.termRow}>
-						<p className={`mono ${styles.totalLabel}`}>{t('termLabel')}</p>
-						<p className={styles.termValue}>{t('term', {days: estimate.days})}</p>
+					<div className={styles.summaryRow}>
+						<dt>{t('selected')}</dt>
+						<dd>
+							{estimate.type.label}
+							{estimate.options.length > 0 ? ` + ${estimate.options.length}` : ''}
+						</dd>
 					</div>
-				</div>
+					<div className={styles.summaryRow}>
+						<dt>{t('termLabel')}</dt>
+						<dd>{t('term', {days: estimate.days})}</dd>
+					</div>
+				</dl>
 
-				<div className={styles.selection}>
-					<p className={`mono ${styles.selectionLabel}`}>{t('selected')}</p>
-					<ul className={styles.selectionList}>
-						<li>{estimate.type.label}</li>
-						{estimate.options.map((option) => (
-							<li key={option.id}>{option.label}</li>
-						))}
-						{supportSelected ? <li>{estimate.support.label}</li> : null}
-					</ul>
+				<div className={styles.totalBlock}>
+					<p className={`mono ${styles.totalLabel}`}>{t('totalLabel')}</p>
+					<p className={styles.totalLine}>
+						<span className={styles.from}>{t('fromLabel')}</span>
+						<strong className={styles.total}>
+							{formatInteger(estimate.price, locale)} {currency}
+						</strong>
+					</p>
 				</div>
 
 				<p className={styles.disclaimer}>{t('disclaimer')}</p>
 
 				<div className={styles.actions}>
-					<Link href="/contact" className={`btn btn--primary ${styles.resultCta}`}>
-						{t('cta')}
-						<ArrowIcon size={13} />
+					<Link href="/contact" className={styles.ctaBtn}>
+						<span>{t('cta')}</span>
+						<ArrowIcon />
 					</Link>
-					<button type="button" className={styles.reset} onClick={reset}>
+					<button type="button" onClick={handleReset} className={styles.resetBtn}>
 						{t('reset')}
 					</button>
 				</div>
 			</aside>
-		</div>
+		</form>
 	);
 }

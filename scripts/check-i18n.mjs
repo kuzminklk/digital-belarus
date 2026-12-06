@@ -16,7 +16,7 @@ const ICU = /\{([a-zA-Z][\w]*)/g;
 
 // Content fields where an empty value is meaningful (concept cases have no
 // external URL; two tiers have no "from" prefix).
-const ALLOWED_EMPTY = [/^cases\.items\[\d+\]\.liveUrl$/, /^pricing\.tiers\[\d+\]\.pricePrefix$/];
+const ALLOWED_EMPTY = [/^cases\.items\[\d+\]\.liveUrl$/];
 
 function readCatalog(locale) {
 	const path = join(root, 'messages', `${locale}.json`);

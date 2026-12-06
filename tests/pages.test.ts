@@ -42,6 +42,13 @@ describe('pages route contracts', () => {
 					items: Array<{id: string}>;
 				};
 				servicePages: Record<string, {intro: string; includes: string[]}>;
+				pricing: {
+					contexts: Array<{id: string}>;
+					calculator: {
+						scales: Array<{id: string; multiplier: number}>;
+						types: Array<{id: string; price: number; days: number}>;
+					};
+				};
 				cases: {
 					items: Array<{kind: string; liveUrl: string}>;
 				};
@@ -52,6 +59,20 @@ describe('pages route contracts', () => {
 				expect(catalog.servicePages[slug]?.intro).toBeTruthy();
 				expect(catalog.servicePages[slug]?.includes.length).toBeGreaterThanOrEqual(4);
 			}
+
+			expect(catalog.pricing.contexts.map((item) => item.id)).toEqual([
+				'regional',
+				'minsk',
+				'social',
+			]);
+			expect(catalog.pricing.calculator.scales.map((item) => item.id)).toEqual([
+				'regional',
+				'minsk',
+				'growth',
+			]);
+			expect(catalog.pricing.calculator.types.map((item) => item.id)).toEqual([
+				...SERVICE_SLUGS,
+			]);
 
 			expect(catalog.cases.items).toHaveLength(CASE_SLUGS.length);
 

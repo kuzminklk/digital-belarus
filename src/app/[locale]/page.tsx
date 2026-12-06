@@ -9,7 +9,6 @@ import Services from '@/components/sections/Services';
 import Process from '@/components/sections/Process';
 import Cases from '@/components/sections/Cases';
 import Pricing from '@/components/sections/Pricing';
-import PricingCalculator from '@/components/sections/PricingCalculator';
 import Why from '@/components/sections/Why';
 import Studio from '@/components/sections/Studio';
 import FAQ from '@/components/sections/FAQ';
@@ -43,7 +42,6 @@ export default async function HomePage({params}: HomePageProps) {
 			<Process />
 			<Cases />
 			<Pricing />
-			<PricingCalculator />
 			<Why />
 			<Studio />
 			<FAQ />

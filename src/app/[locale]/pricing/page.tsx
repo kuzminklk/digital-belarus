@@ -5,7 +5,6 @@ import {pageMetadata} from '@/lib/seo';
 import PageHero from '@/components/layout/PageHero';
 import CtaBand from '@/components/layout/CtaBand';
 import Pricing from '@/components/sections/Pricing';
-import PricingCalculator from '@/components/sections/PricingCalculator';
 
 type PageProps = {params: Promise<{locale: string}>};
 
@@ -30,13 +29,12 @@ export default async function PricingPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="PRICING / 03"
+				kicker="PRICING / 01"
 				title={pages('pricing.title')}
 				typeName="page.pricing"
 				intro={pages('pricing.intro')}
 			/>
 			<Pricing showHeading={false} />
-			<PricingCalculator showHeading={false} />
 			<CtaBand />
 		</>
 	);

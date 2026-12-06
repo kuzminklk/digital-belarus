@@ -80,26 +80,26 @@
 		},
 		"section.pricing": {
 			"src": "/type/ru/section-pricing.png",
-			"width": 468,
-			"height": 150,
-			"cssWidth": 468,
+			"width": 704,
+			"height": 132,
+			"cssWidth": 704,
 			"mobile": {
 				"src": "/type/ru/section-pricing-mobile.png",
-				"width": 356,
-				"height": 130,
-				"cssWidth": 356
+				"width": 340,
+				"height": 180,
+				"cssWidth": 340
 			}
 		},
 		"section.calculator": {
 			"src": "/type/ru/section-calculator.png",
-			"width": 662,
-			"height": 72,
-			"cssWidth": 662,
+			"width": 648,
+			"height": 144,
+			"cssWidth": 648,
 			"mobile": {
 				"src": "/type/ru/section-calculator-mobile.png",
-				"width": 360,
-				"height": 126,
-				"cssWidth": 360
+				"width": 324,
+				"height": 198,
+				"cssWidth": 324
 			}
 		},
 		"section.why": {
@@ -176,14 +176,14 @@
 		},
 		"page.pricing": {
 			"src": "/type/ru/page-pricing.png",
-			"width": 386,
-			"height": 108,
-			"cssWidth": 386,
+			"width": 266,
+			"height": 94,
+			"cssWidth": 266,
 			"mobile": {
 				"src": "/type/ru/page-pricing-mobile.png",
-				"width": 292,
-				"height": 86,
-				"cssWidth": 292
+				"width": 200,
+				"height": 72,
+				"cssWidth": 200
 			}
 		},
 		"page.calculator": {
@@ -562,26 +562,26 @@
 		},
 		"section.pricing": {
 			"src": "/type/be/section-pricing.png",
-			"width": 466,
-			"height": 150,
-			"cssWidth": 466,
+			"width": 674,
+			"height": 126,
+			"cssWidth": 674,
 			"mobile": {
 				"src": "/type/be/section-pricing-mobile.png",
-				"width": 368,
-				"height": 130,
-				"cssWidth": 368
+				"width": 370,
+				"height": 180,
+				"cssWidth": 370
 			}
 		},
 		"section.calculator": {
 			"src": "/type/be/section-calculator.png",
-			"width": 680,
-			"height": 72,
-			"cssWidth": 680,
+			"width": 658,
+			"height": 144,
+			"cssWidth": 658,
 			"mobile": {
 				"src": "/type/be/section-calculator-mobile.png",
-				"width": 386,
-				"height": 126,
-				"cssWidth": 386
+				"width": 320,
+				"height": 198,
+				"cssWidth": 320
 			}
 		},
 		"section.why": {
@@ -658,14 +658,14 @@
 		},
 		"page.pricing": {
 			"src": "/type/be/page-pricing.png",
-			"width": 404,
-			"height": 108,
-			"cssWidth": 404,
+			"width": 270,
+			"height": 94,
+			"cssWidth": 270,
 			"mobile": {
 				"src": "/type/be/page-pricing-mobile.png",
-				"width": 306,
-				"height": 86,
-				"cssWidth": 306
+				"width": 204,
+				"height": 72,
+				"cssWidth": 204
 			}
 		},
 		"page.calculator": {
@@ -1044,26 +1044,26 @@
 		},
 		"section.pricing": {
 			"src": "/type/en/section-pricing.png",
-			"width": 628,
+			"width": 680,
 			"height": 150,
-			"cssWidth": 628,
+			"cssWidth": 680,
 			"mobile": {
 				"src": "/type/en/section-pricing-mobile.png",
-				"width": 342,
-				"height": 200,
-				"cssWidth": 342
+				"width": 384,
+				"height": 204,
+				"cssWidth": 384
 			}
 		},
 		"section.calculator": {
 			"src": "/type/en/section-calculator.png",
 			"width": 726,
-			"height": 54,
+			"height": 118,
 			"cssWidth": 726,
 			"mobile": {
 				"src": "/type/en/section-calculator-mobile.png",
-				"width": 362,
-				"height": 116,
-				"cssWidth": 362
+				"width": 358,
+				"height": 174,
+				"cssWidth": 358
 			}
 		},
 		"section.why": {

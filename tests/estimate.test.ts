@@ -1,62 +1,137 @@
 import {describe, expect, it} from 'vitest';
-import {calculateEstimate, formatInteger, type EstimateCatalog} from '../src/lib/estimate';
+import {
+	calculateEstimate,
+	formatInteger,
+	scalePrice,
+	type EstimateCatalog,
+} from '../src/lib/estimate';
 
 const catalog: EstimateCatalog = {
+	scales: [
+		{
+			id: 'regional',
+			label: 'Regions / small business',
+			badge: '−25%',
+			description: 'Regional rate',
+			multiplier: 0.75,
+		},
+		{
+			id: 'minsk',
+			label: 'Minsk / standard',
+			badge: '1.0×',
+			description: 'Standard rate',
+			multiplier: 1,
+		},
+		{
+			id: 'growth',
+			label: 'Complex / scale',
+			badge: '1.3×',
+			description: 'Complex systems',
+			multiplier: 1.3,
+		},
+	],
 	types: [
-		{id: 'landing', label: 'Landing', price: 1500, days: 10},
-		{id: 'bot', label: 'Bot', price: 2000, days: 7},
+		{id: 'websites', label: 'Websites & landings', price: 1200, days: 10},
+		{id: 'bots', label: 'Telegram bots', price: 1000, days: 8},
 	],
 	options: [
-		{id: 'design', label: 'Design', price: 800, days: 5},
-		{id: 'copy', label: 'Copy', price: 500, days: 3},
+		{id: 'design', label: 'Custom graphics', price: 400, days: 4},
+		{id: 'crm', label: 'CRM integration', price: 450, days: 3},
 	],
 	supportOptions: [
-		{id: 'none', label: 'None', price: 0, days: 0},
-		{id: '3m', label: 'Three months', price: 700, days: 0},
+		{id: 'included', label: '30 days included', price: 0, days: 0},
+		{id: 'care', label: 'Extended care (3m)', price: 450, days: 0},
 	],
 };
 
+describe('scalePrice', () => {
+	it('returns base price unrounded at 1x multiplier', () => {
+		expect(scalePrice(1230, 1)).toBe(1230);
+	});
+
+	it('rounds scaled prices to nearest 50 BYN', () => {
+		expect(scalePrice(1200, 0.75)).toBe(900);
+		expect(scalePrice(450, 0.75)).toBe(350);
+		expect(scalePrice(1200, 1.3)).toBe(1550);
+	});
+});
+
 describe('calculateEstimate', () => {
-	it('returns the base price for a bare selection', () => {
+	it('sums base service, scaled add-ons, and unscaled support', () => {
 		const result = calculateEstimate(
-			{typeId: 'landing', optionIds: [], supportId: 'none'},
+			{scaleId: 'minsk', typeId: 'websites', optionIds: ['design', 'crm'], supportId: 'care'},
 			catalog,
 		);
-		expect(result.price).toBe(1500);
-		expect(result.days).toBe(10);
-		expect(result.type.id).toBe('landing');
+
+		expect(result.scale.id).toBe('minsk');
+		expect(result.price).toBe(1200 + 400 + 450 + 450);
+		expect(result.days).toBe(10 + 4 + 3);
 	});
 
-	it('adds options and support', () => {
+	it('applies regional 0.75x multiplier to service and add-ons only', () => {
 		const result = calculateEstimate(
-			{typeId: 'bot', optionIds: ['design', 'copy'], supportId: '3m'},
+			{scaleId: 'regional', typeId: 'websites', optionIds: ['design'], supportId: 'care'},
 			catalog,
 		);
-		expect(result.price).toBe(2000 + 800 + 500 + 700);
-		expect(result.days).toBe(7 + 5 + 3);
+
+		expect(result.scale.multiplier).toBe(0.75);
+		expect(result.price).toBe(scalePrice(1200, 0.75) + scalePrice(400, 0.75) + 450);
+		expect(result.days).toBe(14);
 	});
 
-	it('falls back to the first support option', () => {
+	it('applies 1.3x multiplier for complex projects', () => {
 		const result = calculateEstimate(
-			{typeId: 'landing', optionIds: [], supportId: 'unknown'},
+			{scaleId: 'growth', typeId: 'bots', optionIds: [], supportId: 'included'},
 			catalog,
 		);
-		expect(result.support.id).toBe('none');
+
+		expect(result.price).toBe(scalePrice(1000, 1.3));
+		expect(result.days).toBe(8);
 	});
 
-	it('fails loudly for unknown ids', () => {
+	it('throws on unknown scale, type, or option id', () => {
 		expect(() =>
-			calculateEstimate({typeId: 'nope', optionIds: [], supportId: 'none'}, catalog),
-		).toThrow(/Unknown estimate type/);
+			calculateEstimate(
+				{scaleId: 'enterprise', typeId: 'websites', optionIds: [], supportId: 'included'},
+				catalog,
+			),
+		).toThrow('Unknown estimate scale');
+
 		expect(() =>
-			calculateEstimate({typeId: 'landing', optionIds: ['nope'], supportId: 'none'}, catalog),
-		).toThrow(/Unknown estimate option/);
+			calculateEstimate(
+				{scaleId: 'minsk', typeId: 'unknown', optionIds: [], supportId: 'included'},
+				catalog,
+			),
+		).toThrow('Unknown estimate type');
+
+		expect(() =>
+			calculateEstimate(
+				{scaleId: 'minsk', typeId: 'websites', optionIds: ['nope'], supportId: 'included'},
+				catalog,
+			),
+		).toThrow('Unknown estimate option');
+	});
+
+	it('falls back to 1x default scale when catalog omits scales', () => {
+		const minimalCatalog: EstimateCatalog = {
+			types: catalog.types,
+			options: catalog.options,
+			supportOptions: catalog.supportOptions,
+		};
+		const result = calculateEstimate(
+			{typeId: 'bots', optionIds: ['design'], supportId: 'included'},
+			minimalCatalog,
+		);
+
+		expect(result.scale.multiplier).toBe(1);
+		expect(result.price).toBe(1400);
 	});
 });
 
 describe('formatInteger', () => {
-	it('formats using the locale grouping', () => {
-		expect(formatInteger(7900, 'ru')).toMatch(/7[.\s\u00a0]?900/);
-		expect(formatInteger(1000, 'en')).toBe('1,000');
+	it('formats BYN integers according to locale rules', () => {
+		expect(formatInteger(2400, 'en')).toBe('2,400');
+		expect(formatInteger(2400, 'ru').replace(/\s/g, ' ')).toBe('2 400');
+		expect(formatInteger(2400, 'be').replace(/\s/g, ' ')).toBe('2 400');
 	});
 });
