@@ -2,9 +2,9 @@
 
 ### Description
 
-«Цифровая Беларусь» is the website of an independent digital studio in Minsk. It sells websites, Telegram bots, AI assistants and automation to Belarusian businesses: a fast multi-page site in Russian, Belarusian and English with a transparent pricing calculator and a brief that is handed off to Telegram.
+«Цифровая Беларусь» is the website of an independent digital studio in Minsk. It builds websites, Telegram bots, AI assistants and automation for Belarusian businesses — and takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a fast statically pre-rendered multi-page site in Russian, Belarusian and English with a transparent pricing calculator and a brief handed off to Telegram.
 
-The visual language is a warm two-colour observatory: near-black ink and archival cream paper, a pixel-serif display face generated from Cormorant Garamond, a pixel mono (Handjet) for the interface and body, and 1-bit dithered imagery (NASA lunar photography, archival star charts, Belarusian craft, a pixel-art bot interface). Sections alternate full ink and full cream surfaces; there is no accent hue anywhere. Belarus is still present through the pixel rushnyk mark, ornament rules and the Minsk/53.9006°N read-outs.
+The visual language is a warm observatory in two modes — **Night Ink** (`#12100d` / `#ebe2d1`) and **Daylight Paper** (`#f5efe2` / `#e6dcc8` / `#12100d`) — seasoned with one restrained **solar-yellow** spice accent (`#f0c419`, paired with burnished ochre `#7a5600` for light-surface text), pixel-serif display masks generated from Cormorant Garamond, Handjet pixel mono for interface and body copy, and 1-bit dithered imagery (NASA lunar photography, archival star charts, Belarusian craft and studio project photography). Belarus is present through the pixel rushnyk mark, ornament rules and Minsk/53.9006°N read-outs.
 
 ![Digital Belarus landing page](docs/qa/screenshots/desktop-hero.jpg)
 
@@ -43,22 +43,23 @@ Built with DeepSeek Harness and an Agent Team (lead, designer, frontend, content
 5. Added SEO (per-locale metadata, hreflang, sitemap, OG images), accessibility and reduced-motion support
 6. Documented the architecture, design system, content policy and deployment
 7. Published the repository on GitHub and launched production on Vercel with automatic deploys from `main`
+8. **v3 upgrade:** added the Mission, Vision & Vibe section (including pro-bono / interest-driven social projects), implemented the Daylight Paper light theme with a solar-yellow spice accent and zero-flash `ThemeSwitcher`, and expanded the portfolio to eight cases with Tourist Volkovysk, Happy People, Day Night and Reforma
 
 ### Pages
 
-| Route                                                                 | Contents                                                                                |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `/{locale}`                                                           | Home: hero, manifesto, services, process, cases, pricing, reasons, studio, FAQ, contact |
-| `/{locale}/services`                                                  | Services hub                                                                            |
-| `/{locale}/services/{websites,bots,ai,automation,commerce,analytics}` | Six service detail pages                                                                |
-| `/{locale}/cases`                                                     | Projects hub                                                                            |
-| `/{locale}/cases/{yasna,central-park,spadchyna,prabot}`               | Four case-study pages                                                                   |
-| `/{locale}/pricing`                                                   | Pricing and calculator                                                                  |
-| `/{locale}/calculator`                                                | Standalone calculator                                                                   |
-| `/{locale}/about`                                                     | Studio, approach, principles and founder                                                |
-| `/{locale}/faq`                                                       | All questions                                                                           |
-| `/{locale}/contact`                                                   | Contact channels and brief form                                                         |
-| `/{locale}/privacy`                                                   | Data policy                                                                             |
+| Route                                                                                                    | Contents                                                                                                    |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/{locale}`                                                                                              | Home: hero, approach, mission, services, process, cases, pricing, calculator, reasons, studio, FAQ, contact |
+| `/{locale}/services`                                                                                     | Services hub                                                                                                |
+| `/{locale}/services/{websites,bots,ai,automation,commerce,analytics}`                                    | Six service detail pages                                                                                    |
+| `/{locale}/cases`                                                                                        | Projects hub (filterable by live, social, concept)                                                          |
+| `/{locale}/cases/{tourist-volkovysk,happy-people,day-night,reforma,yasna,central-park,spadchyna,prabot}` | Eight case-study pages                                                                                      |
+| `/{locale}/pricing`                                                                                      | Pricing and calculator                                                                                      |
+| `/{locale}/calculator`                                                                                   | Standalone calculator                                                                                       |
+| `/{locale}/about`                                                                                        | Studio, approach, mission, principles and founder                                                           |
+| `/{locale}/faq`                                                                                          | All questions                                                                                               |
+| `/{locale}/contact`                                                                                      | Contact channels and brief form                                                                             |
+| `/{locale}/privacy`                                                                                      | Data policy                                                                                                 |
 
 ### To-dos
 

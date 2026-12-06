@@ -1,82 +1,43 @@
 # Visual language
 
-Status: implemented (v2 — warm two-tone)
+Status: implemented (v3 — Night & Daylight observatory + yellow spice)
 Owner: designer
-Related: [ornament](ornament.md) | [typography](typography.md) | [image credits](image-credits.md) | [tokens](../../src/styles/tokens.css)
+Related: [ornament](ornament.md) | [typography](typography.md) | [image credits](image-credits.md) | [tokens](../../src/styles/tokens.css) | [ADR 0010](../decisions/0010-daylight-theme-yellow-accent-and-mission.md)
 
-> A warm monochrome observatory: ink, paper, pixel serif and dithered light.
+> A warm observatory in two modes — night ink and daylight paper — seasoned with one sharp yellow spice.
 
-The v2 direction replaces the cold dark-blue/serif/red/green system with a
-strict, warm, two-colour world inspired by the NOCTRA observatory reference. It
-reads as an archival astronomy journal printed in two inks: near-black ink and
-warm cream paper, with pixel-art typography and 1-bit dithered imagery.
+V3 keeps the archival astronomy journal character of v2 (near-black ink, archival cream/daylight paper, pixel-serif masks and 1-bit dithered imagery) and adds a calibrated light mode plus a single restrained yellow accent used sparingly on interactive highlights, indices, status dots and social tags.
 
 ## Principles
 
-1. **Exactly two colours.** Warm near-black ink `#12100d` and archival cream
-   `#ebe2d1`. There is no red, green, gold or blue anywhere — not in text, not
-   in hover states, not in imagery, not in the favicon. Hierarchy comes from
-   scale, case, density, texture and inversion, never from hue.
-2. **Ink and paper, not dark mode.** Sections alternate full ink and full cream
-   surfaces. The page should feel printed: cream can dominate a whole section,
-   and the ink sections are warm-black, not blue-black.
-3. **Pixel art is the craft.** The display face is a pixel-serif mask, the UI and
-   body face is Handjet (a pixel mono), the mark is a pixel stamp, the imagery is
-   dithered to visible square pixels. Nothing is smooth-bezelled or glossy.
-4. **Archival, not sci-fi.** Celestial engravings, orbit labels, coordinates,
-   figure numbers and hairline rules give the instrument feeling. No glow, no
-   gradients, no neon, no "space" clip-art.
-5. **Restraint.** One idea per screen. Large empty ink, hairline grammar, slow
-   reveals. Dense pixel texture is reserved for imagery and display type.
+1. **Ink, paper, and one yellow spice.** Warm near-black ink `#12100d`, archival paper tones (`#f5efe2` / `#ebe2d1` / `#e6dcc8`), and solar yellow (`#f0c419`, paired with `#7a5600` burnished ochre for text/indices on light surfaces). There is no red, green, blue or multi-hue gradient anywhere.
+2. **Night and Daylight modes.** Sections alternate primary surface (`--bg`) and paper alternation (`--bg-alt` via `.on-paper`). In Night mode, primary sections are ink `#12100d` and `.on-paper` sections are `#ebe2d1`. In Daylight mode, primary sections are warm archival paper `#f5efe2` and `.on-paper` sections step to `#e6dcc8`.
+3. **Pixel art is the craft.** The display face is a pixel-serif mask, the UI and body face is Handjet (a pixel mono), the mark is a pixel stamp, the imagery is dithered to visible square pixels. Nothing is smooth-bezelled or glossy.
+4. **Archival, not sci-fi.** Celestial engravings, orbit labels, coordinates, figure numbers and hairline rules give the instrument feeling. No glow, no neon, no "space" clip-art.
+5. **Restraint.** Yellow is a spice, not a coat of paint — reserved for the reading progress bar, status dot, active focus/checkbox marks, primary hover stamps, section indices, social badges and the pro-bono callout border.
 
 ## Palette
 
-The palette lives in [`src/styles/tokens.css`](../../src/styles/tokens.css) and
-contains two source colours plus alpha steps of the same two inks. No other hue
-is allowed.
+The palette lives in [`src/styles/tokens.css`](../../src/styles/tokens.css) and maps raw ink/paper constants plus solar yellow (`#f0c419`) / burnished ochre (`#7a5600`) onto semantic surface tokens (`--bg`, `--bg-raised`, `--bg-alt`, `--fg`, `--fg-strong`, `--fg-dim`, `--muted`, `--muted-strong`, `--accent`, `--accent-text`, `--accent-ink`).
 
-| Token            | Hex                      | Role                                 |
-| ---------------- | ------------------------ | ------------------------------------ |
-| `--ink-1000`     | `#0a0806`                | deepest vignette, overlay wash       |
-| `--ink-950`      | `#12100d`                | primary ink surface, page background |
-| `--ink-900`      | `#171410`                | ink section variation                |
-| `--ink-850`      | `#1c1813`                | raised ink panel                     |
-| `--ink-800`      | `#231e18`                | inset ink well                       |
-| `--ink-750`      | `#2a241d`                | ink card / control                   |
-| `--ink-700`      | `#322b22`                | ink hairline on cream, scrollbar     |
-| `--ink-600`      | `#3d3529`                | strongest ink line                   |
-| `--paper`        | `#ebe2d1`                | cream surface, paper text on ink     |
-| `--paper-warm`   | `#f7f0e0`                | cream highlight, paper surfaces      |
-| `--paper-dim`    | `#cfc3ae`                | secondary text on ink                |
-| `--muted`        | `#9d907b`                | metadata, labels                     |
-| `--muted-strong` | `#b9ac95`                | stronger metadata                    |
-| `--line`         | `rgb(235 226 209 / 15%)` | default hairline (ink surface)       |
-| `--line-strong`  | `rgb(235 226 209 / 32%)` | interactive borders                  |
-| `--line-faint`   | `rgb(235 226 209 / 8%)`  | chart/background rules               |
-
-### Contrast on ink
-
-| Pair                            | Ratio   | Use                      |
-| ------------------------------- | ------- | ------------------------ |
-| `--paper` on `--ink-950`        | 14.77:1 | primary text             |
-| `--paper-warm` on `--ink-950`   | 16.73:1 | display / emphasis       |
-| `--paper-dim` on `--ink-950`    | 10.92:1 | secondary text           |
-| `--muted-strong` on `--ink-950` | 8.50:1  | metadata                 |
-| `--muted` on `--ink-950`        | 6.07:1  | least important labels   |
-| `--ink-950` on `--paper`        | 14.77:1 | primary text on cream    |
-| `--ink-950` on `--paper-dim`    | 12.4:1  | text inside cream panels |
-
-All text pairs pass WCAG AA. Because there are only two colours, do not invent a
-"disabled grey": use an alpha step of the current ink/paper, or reduce weight and
-size instead. Legibility on cream is ensured by `.on-paper` component styles
-(buttons, panels, links) that flip ink and paper.
+| Token           | Night (`:root`) | Daylight (`[data-theme='light']`) | Role                                                          |
+| --------------- | --------------- | --------------------------------- | ------------------------------------------------------------- |
+| `--bg`          | `#12100d`       | `#f5efe2`                         | primary page surface                                          |
+| `--bg-raised`   | `#171410`       | `#ebe2d1`                         | raised panel surface                                          |
+| `--bg-alt`      | `#ebe2d1`       | `#e6dcc8`                         | `.on-paper` alternating surface & light footer                |
+| `--fg`          | `#ebe2d1`       | `#12100d`                         | primary text                                                  |
+| `--fg-strong`   | `#f7f0e0`       | `#0a0806`                         | emphasis                                                      |
+| `--fg-dim`      | `#cfc3ae`       | `#3d3529`                         | secondary copy                                                |
+| `--muted`       | `#9d907b`       | `#635848`                         | metadata, labels                                              |
+| `--accent`      | `#f0c419`       | `#f0c419`                         | yellow spice fills (hover stamps, progress rail, social pill) |
+| `--accent-ink`  | `#12100d`       | `#12100d`                         | ink text on `--accent` fill (11.6:1 contrast)                 |
+| `--accent-text` | `#f0c419`       | `#7a5600`                         | yellow/ochre text & indices (≥ 5.1:1 WCAG AA everywhere)      |
 
 ### Forbidden
 
-- Any third hue, including tints/shadings with colour temperature change.
-- Gradients, glow, coloured shadows, glass blur, noise in colours.
-- Opacity lowered so far that a mid-tone appears; keep either ink or paper
-  readable.
+- Any additional accent hue (no red, green, blue or multi-colour gradients).
+- Raw `#f0c419` text on light/cream backgrounds (use `--accent-text`).
+- Glow, coloured shadows, glass blur or rounded cards.
 
 ## Typography
 

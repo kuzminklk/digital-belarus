@@ -50,6 +50,12 @@ Sync history:
   labels) and `servicePages.*` (intro + `includes` array per service), plus the hub link labels
   `services.openPage`, `services.otherServices`, `cases.openPage`, `cases.otherCases`. That update
   also fixed the three Russian copy issues recorded in §11.
+- **7 December 2026 (v3)** — added `mission.*` (mission, vision, vibe, disciplines, pro-bono callout),
+  `a11y` theme-switcher labels, `cases` social kind and filter labels, four new portfolio entries
+  (`Туристический Волковыск` / `Турыстычны Ваўкавыск` / `Tourist Volkovysk`, `Счастливые люди` /
+  `Шчаслівыя людзі` / `Happy People`, `День Ночь` / `Дзень Ноч` / `Day Night`, `Reforma`), updated
+  `studio.*` multidisciplinary bio, added the 10th FAQ item and pro-bono contact form options, and
+  updated `privacy.sections[2]` for local theme preference storage.
 
 If `ru.json` changes again, repeat the workflow above.
 
@@ -79,14 +85,14 @@ The three files are **structurally identical** and must stay that way:
 
 Explicit, documented exceptions where values differ between locales:
 
-| Key                                                   | ru                     | be                     | en                       | Why                                                 |
-| ----------------------------------------------------- | ---------------------- | ---------------------- | ------------------------ | --------------------------------------------------- |
-| `common.brand`                                        | Цифровая Беларусь      | Цыфровая Беларусь      | Digital Belarus          | Brand localization                                  |
-| `common.brandShort`                                   | `ЦБ`                   | `ЦБ`                   | `DB`                     | Brand abbreviation may be localized (Lead decision) |
-| `meta.*`, all prose                                   | RU                     | BE                     | EN                       | Translation                                         |
-| `pricing` price strings, `contact.form.budgetOptions` | `2 500`                | `2 500`                | `2,500`                  | Locale number formatting                            |
-| `privacy.updated`                                     | 26 ноября 2026         | 26 лістапада 2026      | 26 November 2026         | Date formatting                                     |
-| project names                                         | Ясна, Спадчына, ПраБот | Ясна, Спадчына, ПраБот | Yasna, Spadchyna, PraBot | English transliteration of names                    |
+| Key                                                   | ru                                                                                   | be                                                                                | en                                                                            | Why                                                 |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------- |
+| `common.brand`                                        | Цифровая Беларусь                                                                    | Цыфровая Беларусь                                                                 | Digital Belarus                                                               | Brand localization                                  |
+| `common.brandShort`                                   | `ЦБ`                                                                                 | `ЦБ`                                                                              | `DB`                                                                          | Brand abbreviation may be localized (Lead decision) |
+| `meta.*`, all prose                                   | RU                                                                                   | BE                                                                                | EN                                                                            | Translation                                         |
+| `pricing` price strings, `contact.form.budgetOptions` | `2 500`                                                                              | `2 500`                                                                           | `2,500`                                                                       | Locale number formatting                            |
+| `privacy.updated`                                     | 26 ноября 2026                                                                       | 26 лістапада 2026                                                                 | 26 November 2026                                                              | Date formatting                                     |
+| project names                                         | Ясна, Спадчына, ПраБот, Туристический Волковыск, Счастливые люди, День Ночь, Reforma | Ясна, Спадчына, ПраБот, Турыстычны Ваўкавыск, Шчаслівыя людзі, Дзень Ноч, Reforma | Yasna, Spadchyna, PraBot, Tourist Volkovysk, Happy People, Day Night, Reforma | Localised / transliterated project titles           |
 
 > The current parity script (`scripts/check-i18n.mjs`) compares structure, numeric/boolean literals,
 > ICU placeholder names and empty-string rules, but not prose values, so `ЦБ` vs `DB` passes as-is.
@@ -322,11 +328,11 @@ Additional rules:
 
 ## 9. Known decisions and edge cases
 
-1. **"Concept" cases.** `cases.items[].kind` stays the machine value `concept` in every locale.
-   The visible label is «Концепт» / «Канцэпт» / "Concept", and category strings read
-   «Концепт · E-commerce» / «Канцэпт · E-commerce» / "Concept · E-commerce".
-   The disclaimer note ("not commercial studio projects") is translated in full; never imply a
-   concept is a client project.
+1. **"Concept" and "Social" cases.** `cases.items[].kind` stays the machine value `concept`, `live`,
+   or `social` in every locale. The visible labels are «Концепт» / «Канцэпт» / "Concept", «Живой
+   проект» / «Жывы праект» / "Live project", and «Социальный проект» / «Сацыяльны праект» / "Social
+   project". The disclaimer note explains that concepts are non-commercial design showcases while
+   live and social projects open via external links.
 2. **Case names.** Belarusian keeps the Cyrillic names «Ясна», «Спадчына», «ПраБот»; English
    transliterates them as **Yasna**, **Spadchyna**, **PraBot** so Latin-script readers can search for
    them. "Central Park" is a proper name and stays unchanged in all locales.

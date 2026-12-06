@@ -2,7 +2,7 @@
 
 ## Goal
 
-Maintain and extend «Цифровая Беларусь» — a trilingual (ru, be, en) marketing site for a digital services studio in Minsk. It sells websites, Telegram bots, AI assistants, e-commerce and automation. It is a statically rendered multi-page site: home, services hub + six service pages, cases hub + four case pages, pricing, calculator, studio, FAQ, contact and privacy. No backend or customer data storage.
+Maintain and extend «Цифровая Беларусь» — a trilingual (ru, be, en) site for a digital services and technology studio in Minsk. It builds websites, Telegram bots, AI assistants, e-commerce and automation for businesses, and also takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a statically rendered multi-page site: home, services hub + six service pages, cases hub + eight case pages, pricing, calculator, studio, FAQ, contact and privacy. No backend or customer data storage.
 
 ## Stack
 
@@ -42,14 +42,14 @@ python3 scripts/generate-brand-assets.py  # regenerate favicon/app icons
 
 **Pages.** Hub pages live at `src/app/[locale]/{services,cases,pricing,calculator,about,faq,contact}/page.tsx`. They use the shared `PageHero` (breadcrumb, mask title, intro, aside) and `CtaBand`. Detail routes are `services/[slug]` and `cases/[slug]`, statically generated from `SERVICE_SLUGS` / `CASE_SLUGS` in `src/content/pages.ts`; add the slug to that file before adding a page. Reused home sections accept `showHeading={false}` when a page hero already provides the h1. Every page exports localized metadata through `pageMetadata()` and appears in `src/app/sitemap.ts`. Dynamic slugs are validated and return the localized 404 for unknown values.
 
-**Design rules — v2 warm two-tone.**
+**Design rules — v3 Night & Daylight observatory + yellow spice.**
 
-- Exactly two colours: warm ink `#12100d` and cream `#ebe2d1`. **No red, green, gold, blue or grey-blue accents.** Hierarchy comes from scale, inversion, texture and hairlines.
-- Sections alternate full ink and full cream (`.on-paper`). Header/footer stay ink.
+- Base palette: warm ink `#12100d` and archival paper tones (`#ebe2d1`, `#f5efe2`, `#e6dcc8`) across Night (`data-theme="dark"`) and Daylight (`data-theme="light"`) modes, plus one restrained yellow accent (`--accent: #f0c419`, `--accent-text: #7a5600` on light/cream) used like a spice on interactive marks, indices, status dots and social badges. **No red, green, blue or multi-hue gradients.**
+- Sections alternate primary (`--bg`) and paper alternation (`--bg-alt` via `.on-paper`) surfaces. Use semantic CSS tokens (`--bg`, `--fg`, `--fg-dim`, `--muted`, `--accent`, `--accent-text`, `--accent-ink`) instead of hardcoded colours.
 - Display headings use the generated pixel-serif masks through `PixelType` / `SectionHeading` `typeName`; never substitute a smooth display font or letter-spaced serif text.
 - Interface and body copy use Handjet (pixel mono), uppercase for labels/buttons/navigation, sentence case for paragraphs. Body sizes ~17–19 px, line-height 1.5–1.6.
-- Imagery is dithered 1-bit pixel art. Never add stock photos, gradients, glow, soft shadows or rounded cards. Use 0–2 px corners, 1 px hairlines.
-- The pixel stamp (cream square + ink star) is the only logo. Decorative SVG is `aria-hidden`.
+- Imagery is 1-bit dithered pixel art (`--raw-paper` / `--plate-bg` frames). Never add stock photos, gradients, glow, soft shadows or rounded cards. Use 0–2 px corners, 1 px hairlines.
+- The pixel stamp (square + opposing pixel star) is the only logo. Decorative SVG is `aria-hidden`.
 - Motion is restrained: reveal fades, a short underline draw, the tiny scroll cue. Respect `prefers-reduced-motion`.
 
 **Accessibility.** Semantic landmarks, one `h1` per page, visible focus states, keyboard-operable dialogs and accordions, `aria-live` for async feedback, WCAG AA contrast, `prefers-reduced-motion` respected for every non-essential animation. Do not remove the skip link. Generated heading masks must always have real text in the DOM (PixelType emits an `.sr-only` copy).
@@ -58,9 +58,11 @@ python3 scripts/generate-brand-assets.py  # regenerate favicon/app icons
 
 **i18n.** Locale routing uses `localePrefix: 'always'`, default locale `ru`. Add a key to all three catalogues at once and run `pnpm check:i18n`. Preserve ICU placeholders and array lengths across locales. Metadata must be locale-specific and include canonical + hreflang alternates. If a heading changes, regenerate the pixel-type manifest. Route slugs live in `src/content/pages.ts` (language-independent); page copy lives under `pages.*` and `servicePages.*` in the catalogs.
 
-**Security and privacy.** No cookies, analytics or storage besides the language in the URL. The brief form builds a message in the browser, copies it and opens Telegram; it never posts data to a server. Never commit secrets; deployment credentials live outside the repository.
+**Security and privacy.** No cookies, analytics or server storage. The chosen language lives in the URL, the chosen theme (`db-theme`) lives only in browser `localStorage`, and the brief form builds a message in the browser, copies it and opens Telegram. Never commit secrets; deployment credentials live outside the repository.
 
-**Git.** Work is committed in small, descriptive commits in English. Do not commit `.next`, `node_modules`, `.env*`, `.cache`, local screenshots or generated test output. The repository is a submodule of `kuzminklk/artificial-intelligence` at `web/digital-belarus`.
+**Git.** Work is committed in **atomic, revertible commit blocks** in English: split multi-feature tasks into independent logical commits (for example: theme/styles, portfolio/cases, new section/copy, documentation) so any particular change can be discarded cleanly via `git revert <sha>`. Every commit must leave the codebase building and passing `pnpm check` on its own. Do not commit `.next`, `node_modules`, `.env*`, `.cache`, local screenshots or generated test output. The repository is a submodule of `kuzminklk/artificial-intelligence` at `web/digital-belarus`.
+
+**Deployment (Vercel).** Follow [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md): push verified commits to `origin main` to trigger automatic Git-integrated production builds for `https://digital-belarus.vercel.app` (fallback if Git integration does not start a build: POST `~/.config/digital-belarus/vercel-deploy-hook`). Never print, log or commit `~/.config/digital-belarus/` credentials. After deploying, wait for the deployment to reach `READY` and verify HTTP 200 responses across `/ru`, `/be`, `/en` and any newly added routes.
 
 **Commit trailers.** Every commit authored by an AI agent must end with two Git trailers, after a blank line:
 
@@ -69,19 +71,12 @@ Agent: <harness name>
 Model: <model id>
 ```
 
-Use the actual harness and model that produced the commit. For this session that is:
-
-```
-Agent: DeepSeek Harness
-Model: DeepSeek V4.1 Flash Max
-```
-
-Other agents must use their own identifiers, for example `Agent: Claude Code` / `Model: claude-sonnet-4-5`. Add them with:
+Use the actual harness and model that produced the commit (for example `Agent: Antigravity` / `Model: Gemini 4 Neon (High)`, or `Agent: Claude Code` / `Model: claude-sonnet-4-5`). Add them with:
 
 ```bash
 git commit -m "type(scope): summary" \
-  --trailer "Agent: DeepSeek Harness" \
-  --trailer "Model: DeepSeek V4.1 Flash Max"
+  --trailer "Agent: <harness name>" \
+  --trailer "Model: <model id>"
 ```
 
 Trailers are the final block of the message; never put a signature after them. Human-authored commits may omit trailers, and agents must not add trailers on behalf of a human author. Do not duplicate trailers when amending. Rewriting published history to add missing trailers is allowed only when the repository owner explicitly requests it.
