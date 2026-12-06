@@ -294,6 +294,54 @@
 				"cssWidth": 388
 			}
 		},
+		"case.tourist-volkovysk": {
+			"src": "/type/ru/case-tourist-volkovysk.png",
+			"width": 616,
+			"height": 168,
+			"cssWidth": 616,
+			"mobile": {
+				"src": "/type/ru/case-tourist-volkovysk-mobile.png",
+				"width": 350,
+				"height": 98,
+				"cssWidth": 350
+			}
+		},
+		"case.happy-people": {
+			"src": "/type/ru/case-happy-people.png",
+			"width": 714,
+			"height": 78,
+			"cssWidth": 714,
+			"mobile": {
+				"src": "/type/ru/case-happy-people-mobile.png",
+				"width": 376,
+				"height": 140,
+				"cssWidth": 376
+			}
+		},
+		"case.day-night": {
+			"src": "/type/ru/case-day-night.png",
+			"width": 436,
+			"height": 82,
+			"cssWidth": 436,
+			"mobile": {
+				"src": "/type/ru/case-day-night-mobile.png",
+				"width": 342,
+				"height": 64,
+				"cssWidth": 342
+			}
+		},
+		"case.reforma": {
+			"src": "/type/ru/case-reforma.png",
+			"width": 342,
+			"height": 74,
+			"cssWidth": 342,
+			"mobile": {
+				"src": "/type/ru/case-reforma-mobile.png",
+				"width": 266,
+				"height": 58,
+				"cssWidth": 266
+			}
+		},
 		"case.yasna": {
 			"src": "/type/ru/case-yasna.png",
 			"width": 200,
@@ -668,6 +716,54 @@
 				"cssWidth": 376
 			}
 		},
+		"case.tourist-volkovysk": {
+			"src": "/type/be/case-tourist-volkovysk.png",
+			"width": 990,
+			"height": 88,
+			"cssWidth": 990,
+			"mobile": {
+				"src": "/type/be/case-tourist-volkovysk-mobile.png",
+				"width": 368,
+				"height": 136,
+				"cssWidth": 368
+			}
+		},
+		"case.happy-people": {
+			"src": "/type/be/case-happy-people.png",
+			"width": 702,
+			"height": 76,
+			"cssWidth": 702,
+			"mobile": {
+				"src": "/type/be/case-happy-people-mobile.png",
+				"width": 356,
+				"height": 138,
+				"cssWidth": 356
+			}
+		},
+		"case.day-night": {
+			"src": "/type/be/case-day-night.png",
+			"width": 434,
+			"height": 82,
+			"cssWidth": 434,
+			"mobile": {
+				"src": "/type/be/case-day-night-mobile.png",
+				"width": 338,
+				"height": 64,
+				"cssWidth": 338
+			}
+		},
+		"case.reforma": {
+			"src": "/type/be/case-reforma.png",
+			"width": 342,
+			"height": 74,
+			"cssWidth": 342,
+			"mobile": {
+				"src": "/type/be/case-reforma-mobile.png",
+				"width": 266,
+				"height": 58,
+				"cssWidth": 266
+			}
+		},
 		"case.yasna": {
 			"src": "/type/be/case-yasna.png",
 			"width": 200,
@@ -1040,6 +1136,54 @@
 				"width": 376,
 				"height": 122,
 				"cssWidth": 376
+			}
+		},
+		"case.tourist-volkovysk": {
+			"src": "/type/en/case-tourist-volkovysk.png",
+			"width": 724,
+			"height": 94,
+			"cssWidth": 724,
+			"mobile": {
+				"src": "/type/en/case-tourist-volkovysk-mobile.png",
+				"width": 316,
+				"height": 148,
+				"cssWidth": 316
+			}
+		},
+		"case.happy-people": {
+			"src": "/type/en/case-happy-people.png",
+			"width": 544,
+			"height": 94,
+			"cssWidth": 544,
+			"mobile": {
+				"src": "/type/en/case-happy-people-mobile.png",
+				"width": 202,
+				"height": 146,
+				"cssWidth": 202
+			}
+		},
+		"case.day-night": {
+			"src": "/type/en/case-day-night.png",
+			"width": 402,
+			"height": 94,
+			"cssWidth": 402,
+			"mobile": {
+				"src": "/type/en/case-day-night-mobile.png",
+				"width": 312,
+				"height": 76,
+				"cssWidth": 312
+			}
+		},
+		"case.reforma": {
+			"src": "/type/en/case-reforma.png",
+			"width": 342,
+			"height": 74,
+			"cssWidth": 342,
+			"mobile": {
+				"src": "/type/en/case-reforma-mobile.png",
+				"width": 266,
+				"height": 58,
+				"cssWidth": 266
 			}
 		},
 		"case.yasna": {

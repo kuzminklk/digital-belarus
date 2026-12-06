@@ -4,7 +4,7 @@ import Reveal from '@/components/ui/Reveal';
 import CaseGallery from './CaseGallery';
 import styles from './Cases.module.css';
 
-export type CaseKind = 'live' | 'concept';
+export type CaseKind = 'live' | 'social' | 'concept';
 
 export type CaseItem = {
 	name: string;

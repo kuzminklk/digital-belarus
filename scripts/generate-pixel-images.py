@@ -21,6 +21,7 @@ Run: python3 scripts/generate-pixel-images.py
 
 from __future__ import annotations
 
+import argparse
 import os
 import urllib.request
 from pathlib import Path
@@ -73,6 +74,26 @@ SOURCES = {
     "pottery": {
         "path": "/tmp/noctra-src/2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg",
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg",
+    },
+    # Tourist Volkovysk case: Swedish Hill in Volkovysk (CC BY-SA 3.0 by Валацуга).
+    "tourist-volkovysk": {
+        "path": str(WORLD / "tourist-volkovysk" / "public" / "images" / "places" / "swedish-hill-1200.jpg"),
+        "url": None,
+    },
+    # Happy People café case: lunch combo photograph from @s4l_cafe_volkovysk.
+    "happy-people": {
+        "path": str(WORLD / "happy-people" / "public" / "images" / "lunch-combo.jpg"),
+        "url": None,
+    },
+    # Day Night salon case: sunlit interior with blinds.
+    "day-night": {
+        "path": str(WORLD / "day-night" / "public" / "images" / "home" / "hero-day.jpg"),
+        "url": None,
+    },
+    # Reforma salon case: editorial hair monochrome portrait.
+    "reforma": {
+        "path": str(WORLD / "reforma" / "public" / "images" / "v2" / "editorial" / "hair-bw.jpg"),
+        "url": None,
     },
 }
 
@@ -358,106 +379,172 @@ def draw_chat() -> None:
     )
 
 
+def parse_args() -> set[str] | None:
+    parser = argparse.ArgumentParser(description="Generate 1-bit dithered assets in public/pixel/.")
+    parser.add_argument(
+        "--only",
+        help="Comma-separated list of asset names to regenerate (e.g. case-tourist-volkovysk,case-reforma).",
+    )
+    args = parser.parse_args()
+    if not args.only:
+        return None
+    return {item.strip() for item in args.only.split(",") if item.strip()}
+
+
 def main() -> None:
+    only = parse_args()
     print(f"ink #12100d · cream #ebe2d1 · output {OUT}")
+
+    def wanted(name: str) -> bool:
+        return only is None or name in only
 
     # Hero: wide lunar band with the astronaut silhouette on the left and the
     # rover tracks on the right. Crop is in source pixels (21067 x 3575).
-    save_asset(
-        name="hero-lunar",
-        source_key="moon",
-        crop=(5700, 0, 18468, 3575),
-        grid=(500, 140),
-        upscale=4,
-        target_dark=0.50,
-        blur=0.6,
-    )
-    save_asset(
-        name="hero-lunar-mobile",
-        source_key="moon",
-        crop=(5000, 400, 7600, 2740),
-        grid=(250, 225),
-        upscale=4,
-        target_dark=0.50,
-        blur=0.5,
-    )
+    if wanted("hero-lunar"):
+        save_asset(
+            name="hero-lunar",
+            source_key="moon",
+            crop=(5700, 0, 18468, 3575),
+            grid=(500, 140),
+            upscale=4,
+            target_dark=0.50,
+            blur=0.6,
+        )
+    if wanted("hero-lunar-mobile"):
+        save_asset(
+            name="hero-lunar-mobile",
+            source_key="moon",
+            crop=(5000, 400, 7600, 2740),
+            grid=(250, 225),
+            upscale=4,
+            target_dark=0.50,
+            blur=0.5,
+        )
 
     # Archival star atlas rendered as ink-on-cream engraving (cream-dominant:
     # ~25-30% ink coverage so it can sit behind content).
-    save_asset(
-        name="atlas",
-        source_key="atlas",
-        crop=(0, 80, 1920, 1400),
-        grid=(533, 367),
-        upscale=3,
-        target_dark=0.30,
-        blur=0.0,
-        levels=(60, 190),
-    )
-    save_asset(
-        name="atlas-square",
-        source_key="atlas",
-        crop=(150, 60, 1600, 1510),
-        grid=(333, 333),
-        upscale=3,
-        target_dark=0.28,
-        blur=0.0,
-        levels=(60, 190),
-    )
+    if wanted("atlas"):
+        save_asset(
+            name="atlas",
+            source_key="atlas",
+            crop=(0, 80, 1920, 1400),
+            grid=(533, 367),
+            upscale=3,
+            target_dark=0.30,
+            blur=0.0,
+            levels=(60, 190),
+        )
+    if wanted("atlas-square"):
+        save_asset(
+            name="atlas-square",
+            source_key="atlas",
+            crop=(150, 60, 1600, 1510),
+            grid=(333, 333),
+            upscale=3,
+            target_dark=0.28,
+            blur=0.0,
+            levels=(60, 190),
+        )
 
     # Founder portrait, both readings of the same dither.
-    save_asset(
-        name="portrait",
-        source_key="portrait",
-        crop=(0, 0, 460, 460),
-        grid=(300, 300),
-        upscale=3,
-        target_dark=0.42,
-        blur=0.5,
-        invert=False,
-    )
-    save_asset(
-        name="portrait-inverted",
-        source_key="portrait",
-        crop=(0, 0, 460, 460),
-        grid=(300, 300),
-        upscale=3,
-        target_dark=0.58,
-        blur=0.5,
-        invert=True,
-    )
+    if wanted("portrait"):
+        save_asset(
+            name="portrait",
+            source_key="portrait",
+            crop=(0, 0, 460, 460),
+            grid=(300, 300),
+            upscale=3,
+            target_dark=0.42,
+            blur=0.5,
+            invert=False,
+        )
+    if wanted("portrait-inverted"):
+        save_asset(
+            name="portrait-inverted",
+            source_key="portrait",
+            crop=(0, 0, 460, 460),
+            grid=(300, 300),
+            upscale=3,
+            target_dark=0.58,
+            blur=0.5,
+            invert=True,
+        )
 
     # Case covers: cream highlights on ink, deep density so they read as
     # engravings rather than photographs.
-    save_asset(
-        name="case-yasna",
-        source_key="yasna",
-        crop=(0, 200, 1200, 1100),
-        grid=(400, 300),
-        upscale=3,
-        target_dark=0.70,
-        blur=0.5,
-    )
-    save_asset(
-        name="case-central-park",
-        source_key="cafe",
-        crop=(0, 1400, 2268, 3101),
-        grid=(400, 300),
-        upscale=3,
-        target_dark=0.62,
-        blur=0.5,
-    )
-    save_asset(
-        name="case-spadchyna",
-        source_key="pottery",
-        crop=(400, 700, 3000, 2650),
-        grid=(400, 300),
-        upscale=3,
-        target_dark=0.70,
-        blur=0.5,
-    )
+    if wanted("case-tourist-volkovysk"):
+        save_asset(
+            name="case-tourist-volkovysk",
+            source_key="tourist-volkovysk",
+            crop=(66, 0, 1133, 800),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.64,
+            blur=0.5,
+        )
+    if wanted("case-happy-people"):
+        save_asset(
+            name="case-happy-people",
+            source_key="happy-people",
+            crop=(0, 350, 1200, 1250),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.64,
+            blur=0.5,
+        )
+    if wanted("case-day-night"):
+        save_asset(
+            name="case-day-night",
+            source_key="day-night",
+            crop=(0, 315, 1080, 1125),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.62,
+            blur=0.5,
+        )
+    if wanted("case-reforma"):
+        save_asset(
+            name="case-reforma",
+            source_key="reforma",
+            crop=(0, 300, 1200, 1200),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.66,
+            blur=0.5,
+        )
+    if wanted("case-yasna"):
+        save_asset(
+            name="case-yasna",
+            source_key="yasna",
+            crop=(0, 200, 1200, 1100),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.70,
+            blur=0.5,
+        )
+    if wanted("case-central-park"):
+        save_asset(
+            name="case-central-park",
+            source_key="cafe",
+            crop=(0, 1400, 2268, 3101),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.62,
+            blur=0.5,
+        )
+    if wanted("case-spadchyna"):
+        save_asset(
+            name="case-spadchyna",
+            source_key="pottery",
+            crop=(400, 700, 3000, 2650),
+            grid=(400, 300),
+            upscale=3,
+            target_dark=0.70,
+            blur=0.5,
+        )
 
-    draw_chat()
+    if wanted("case-prabot"):
+        draw_chat()
 
 
 if __name__ == "__main__":

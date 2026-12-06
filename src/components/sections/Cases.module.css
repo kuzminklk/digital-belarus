@@ -3,6 +3,46 @@
 	border-top: 1px solid var(--line);
 }
 
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.filter {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.45rem 0.85rem;
+	border: 1px solid var(--line);
+	color: var(--muted);
+	font-family: var(--font-pixel);
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	transition:
+		border-color var(--dur) var(--ease-out),
+		color var(--dur) var(--ease-out),
+		background-color var(--dur) var(--ease-out);
+}
+
+.filter:hover {
+	border-color: var(--line-strong);
+	color: var(--fg);
+}
+
+.filter[data-active='true'] {
+	border-color: var(--accent-line);
+	background: var(--accent-soft);
+	color: var(--fg);
+}
+
+.filterCount {
+	color: var(--accent-text);
+}
+
 .grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -58,6 +98,13 @@
 	background: var(--plate-bg);
 	color: var(--plate-fg);
 	font-size: 0.68rem;
+}
+
+.kind[data-kind='social'],
+.dialogKind[data-kind='social'] {
+	padding: 0.22rem 0.5rem;
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 .kind::before,

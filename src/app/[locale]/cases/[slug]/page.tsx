@@ -48,7 +48,9 @@ export default async function CaseDetailPage({params}: PageProps) {
 	const item = items[index];
 	if (!item) notFound();
 
-	const kindLabel = item.kind === 'live' ? t('live') : t('concept');
+	const kindLabel =
+		item.kind === 'social' ? t('social') : item.kind === 'live' ? t('live') : t('concept');
+	const caseNumber = String(index + 1).padStart(2, '0');
 	const related = items
 		.map((entry, entryIndex) => ({entry, entryIndex}))
 		.filter(({entryIndex}) => entryIndex !== index)
@@ -58,7 +60,7 @@ export default async function CaseDetailPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker={`CASE / 0${index + 1}`}
+				kicker={`CASE / ${caseNumber}`}
 				title={item.name}
 				typeName={`case.${slug}`}
 				intro={item.summary}
@@ -83,7 +85,7 @@ export default async function CaseDetailPage({params}: PageProps) {
 					</div>
 				</div>
 				<div className={styles.actions}>
-					{item.kind === 'live' && item.liveUrl ? (
+					{item.liveUrl ? (
 						<a
 							href={item.liveUrl}
 							target="_blank"
@@ -172,7 +174,9 @@ export default async function CaseDetailPage({params}: PageProps) {
 								href={`/cases/${CASE_SLUGS[entryIndex]}`}
 								className={styles.relatedCard}
 							>
-								<span className={styles.relatedIndex}>0{entryIndex + 1}</span>
+								<span className={styles.relatedIndex}>
+									{String(entryIndex + 1).padStart(2, '0')}
+								</span>
 								<span className={styles.relatedTitle}>{entry.name}</span>
 								<span className={styles.relatedMeta}>{entry.category}</span>
 							</Link>

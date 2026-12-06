@@ -6,37 +6,51 @@ import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import PixelIcon from '@/components/brand/PixelIcon';
-import type {CaseItem} from './Cases';
-import {CASE_SLUGS} from '@/content/pages';
+import type {CaseItem, CaseKind} from './Cases';
+import {CASE_IMAGES, CASE_SLUGS} from '@/content/pages';
 import styles from './Cases.module.css';
 
 type CaseGalleryProps = {
 	items: CaseItem[];
 };
 
-const CASE_IMAGES: string[] = [
-	'/pixel/case-yasna.png',
-	'/pixel/case-central-park.png',
-	'/pixel/case-spadchyna.png',
-	'/pixel/case-prabot.png',
-];
+type FilterValue = 'all' | CaseKind;
 
 const DIALOG_TITLE_ID = 'case-dialog-title';
 const DIALOG_SUMMARY_ID = 'case-dialog-summary';
 
 function caseImage(index: number): string {
-	return CASE_IMAGES[index % CASE_IMAGES.length];
+	const slug = CASE_SLUGS[index];
+	return slug ? CASE_IMAGES[slug] : '/pixel/case-yasna.png';
 }
 
 export default function CaseGallery({items}: CaseGalleryProps) {
 	const t = useTranslations('cases');
 	const tCommon = useTranslations('common');
+	const [filter, setFilter] = useState<FilterValue>('all');
 	const [active, setActive] = useState<number | null>(null);
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const triggersRef = useRef<Array<HTMLButtonElement | null>>([]);
 	const returnFocusRef = useRef<HTMLButtonElement | null>(null);
 
 	const activeCase = active === null ? null : (items[active] ?? null);
+
+	const kindLabel = (kind: CaseKind): string => {
+		if (kind === 'social') return t('social');
+		if (kind === 'live') return t('live');
+		return t('concept');
+	};
+
+	const counts: Record<FilterValue, number> = {
+		all: items.length,
+		live: items.filter((item) => item.kind === 'live').length,
+		social: items.filter((item) => item.kind === 'social').length,
+		concept: items.filter((item) => item.kind === 'concept').length,
+	};
+
+	const visibleEntries = items
+		.map((item, originalIndex) => ({item, originalIndex}))
+		.filter(({item}) => filter === 'all' || item.kind === filter);
 
 	useEffect(() => {
 		if (active === null) return;
@@ -69,62 +83,77 @@ export default function CaseGallery({items}: CaseGalleryProps) {
 		if (event.target === dialogRef.current) closeDialog();
 	};
 
+	const filterOptions: Array<{value: FilterValue; label: string}> = [
+		{value: 'all', label: t('filterAll')},
+		{value: 'live', label: t('filterLive')},
+		{value: 'social', label: t('filterSocial')},
+		{value: 'concept', label: t('filterConcept')},
+	];
+
 	return (
 		<>
+			<div className={styles.filters} role="group" aria-label={t('filterLabel')}>
+				{filterOptions.map((option) => (
+					<button
+						key={option.value}
+						type="button"
+						className={styles.filter}
+						data-active={filter === option.value ? 'true' : 'false'}
+						aria-pressed={filter === option.value}
+						onClick={() => setFilter(option.value)}
+					>
+						<span>{option.label}</span>
+						<span className={styles.filterCount}>{counts[option.value]}</span>
+					</button>
+				))}
+			</div>
+
 			<ul className={styles.grid}>
-				{items.map((item, index) => {
-					const kindLabel = item.kind === 'live' ? t('live') : t('concept');
-
-					return (
-						<li className={styles.cell} key={item.name}>
-							<button
-								type="button"
-								className={styles.card}
-								onClick={() => openCase(index)}
-								aria-haspopup="dialog"
-								ref={(node) => {
-									triggersRef.current[index] = node;
-								}}
-							>
-								<span className={styles.imageFrame}>
-									<Image
-										src={caseImage(index)}
-										alt=""
-										fill
-										unoptimized
-										sizes="(max-width: 900px) 100vw, 50vw"
-										className={styles.image}
-									/>
-									<span className={`mono ${styles.kind}`} data-kind={item.kind}>
-										{kindLabel}
-									</span>
+				{visibleEntries.map(({item, originalIndex}) => (
+					<li className={styles.cell} key={item.name}>
+						<button
+							type="button"
+							className={styles.card}
+							onClick={() => openCase(originalIndex)}
+							aria-haspopup="dialog"
+							ref={(node) => {
+								triggersRef.current[originalIndex] = node;
+							}}
+						>
+							<span className={styles.imageFrame}>
+								<Image
+									src={caseImage(originalIndex)}
+									alt=""
+									fill
+									unoptimized
+									sizes="(max-width: 900px) 100vw, 50vw"
+									className={styles.image}
+								/>
+								<span className={`mono ${styles.kind}`} data-kind={item.kind}>
+									{kindLabel(item.kind)}
 								</span>
+							</span>
 
-								<span className={styles.caption}>
-									<span className={styles.metaRow}>
-										<span className={`mono ${styles.meta}`}>
-											{item.category}
-										</span>
-										<span className={`mono ${styles.meta}`}>{item.year}</span>
-									</span>
-									<span className={styles.name}>{item.name}</span>
-									<span className={styles.summary}>{item.summary}</span>
-									<span className={styles.metricRow}>
-										<span className={`mono ${styles.metric}`}>
-											{item.metric}
-										</span>
-										<span className={`mono ${styles.view}`}>
-											{t('viewCase')}
-											<span className={styles.bracket} aria-hidden="true">
-												<ArrowIcon size={12} />
-											</span>
+							<span className={styles.caption}>
+								<span className={styles.metaRow}>
+									<span className={`mono ${styles.meta}`}>{item.category}</span>
+									<span className={`mono ${styles.meta}`}>{item.year}</span>
+								</span>
+								<span className={styles.name}>{item.name}</span>
+								<span className={styles.summary}>{item.summary}</span>
+								<span className={styles.metricRow}>
+									<span className={`mono ${styles.metric}`}>{item.metric}</span>
+									<span className={`mono ${styles.view}`}>
+										{t('viewCase')}
+										<span className={styles.bracket} aria-hidden="true">
+											<ArrowIcon size={12} />
 										</span>
 									</span>
 								</span>
-							</button>
-						</li>
-					);
-				})}
+							</span>
+						</button>
+					</li>
+				))}
 			</ul>
 
 			<dialog
@@ -143,7 +172,7 @@ export default function CaseGallery({items}: CaseGalleryProps) {
 									className={`mono ${styles.dialogKind}`}
 									data-kind={activeCase.kind}
 								>
-									{activeCase.kind === 'live' ? t('live') : t('concept')}
+									{kindLabel(activeCase.kind)}
 								</span>
 								<span className={`mono ${styles.dialogContext}`}>
 									{activeCase.category} · {activeCase.year}
@@ -220,7 +249,7 @@ export default function CaseGallery({items}: CaseGalleryProps) {
 								{t('openPage')}
 								<ArrowIcon size={12} />
 							</Link>
-							{activeCase.kind === 'live' && activeCase.liveUrl ? (
+							{activeCase.liveUrl ? (
 								<a
 									className="btn btn--primary btn--small"
 									href={activeCase.liveUrl}

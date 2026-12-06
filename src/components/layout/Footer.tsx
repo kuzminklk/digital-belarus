@@ -118,8 +118,9 @@ export default async function Footer() {
 				<p className={styles.imageCredits}>
 					<span>
 						IMAGERY — NASA / APOLLO 17 (PUBLIC DOMAIN) · A. CELLARIUS / BRITISH LIBRARY
-						(PUBLIC DOMAIN) · T. MARKINA / WIKIMEDIA COMMONS, CC BY-SA 4.0; DITHERED
-						ADAPTATION BY DIGITAL BELARUS, CC BY-SA 4.0 · PORTRAIT: D. KUZMIN
+						(PUBLIC DOMAIN) · T. MARKINA / WIKIMEDIA COMMONS, CC BY-SA 4.0 · ВАЛАЦУГА /
+						WIKIMEDIA COMMONS, CC BY-SA 3.0; DITHERED ADAPTATION BY DIGITAL BELARUS ·
+						PORTRAIT: D. KUZMIN
 					</span>
 					<a
 						href="https://commons.wikimedia.org/wiki/File:2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg"
