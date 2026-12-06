@@ -4,6 +4,7 @@ import type {Locale} from '@/i18n/routing';
 import {pageMetadata} from '@/lib/seo';
 import Hero from '@/components/sections/Hero';
 import Approach from '@/components/sections/Approach';
+import Mission from '@/components/sections/Mission';
 import Services from '@/components/sections/Services';
 import Process from '@/components/sections/Process';
 import Cases from '@/components/sections/Cases';
@@ -37,6 +38,7 @@ export default async function HomePage({params}: HomePageProps) {
 		<>
 			<Hero />
 			<Approach />
+			<Mission />
 			<Services />
 			<Process />
 			<Cases />

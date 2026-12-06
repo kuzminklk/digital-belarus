@@ -5,6 +5,7 @@ import {pageMetadata} from '@/lib/seo';
 import PageHero from '@/components/layout/PageHero';
 import CtaBand from '@/components/layout/CtaBand';
 import Approach from '@/components/sections/Approach';
+import Mission from '@/components/sections/Mission';
 import Studio from '@/components/sections/Studio';
 import Why from '@/components/sections/Why';
 
@@ -31,12 +32,13 @@ export default async function AboutPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="STUDIO / 07"
+				kicker="STUDIO / 08"
 				title={pages('about.title')}
 				typeName="page.about"
 				intro={pages('about.intro')}
 			/>
 			<Approach />
+			<Mission />
 			<Studio />
 			<Why />
 			<CtaBand />

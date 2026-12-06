@@ -9,7 +9,7 @@ export const site = {
 	telegram: 'https://t.me/kuzminklk',
 	telegramHandle: '@kuzminklk',
 	github: 'https://github.com/kuzminklk',
-	personal: 'https://kuzminklk.vercel.app',
+	personal: 'https://kuzminklk.vercel.app/about',
 	founderGithub: 'https://github.com/kuzminklk',
 	coordinates: {lat: 53.9006, lon: 27.559, label: 'Minsk'},
 	foundingYear: 2024,
@@ -17,6 +17,7 @@ export const site = {
 
 export const sectionIds = {
 	approach: 'approach',
+	mission: 'mission',
 	services: 'services',
 	process: 'process',
 	cases: 'cases',

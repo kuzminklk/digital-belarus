@@ -81,6 +81,7 @@ DISPLAY: dict[str, dict] = {
 		"runs": [("hero.titleLine2", "italic")],
 	},
 	"section.approach": {"height": 46, "block": 2, "max": 760, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("approach.title", "roman"), ("raw: ", "roman"), ("approach.titleAccent", "italic")]},
+	"section.mission": {"height": 46, "block": 2, "max": 760, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("mission.title", "roman"), ("raw: ", "roman"), ("mission.titleAccent", "italic")]},
 	"section.services": {"height": 46, "block": 2, "max": 760, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("services.title", "roman"), ("raw: ", "roman"), ("services.titleAccent", "italic")]},
 	"section.process": {"height": 46, "block": 2, "max": 760, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("process.title", "roman")]},
 	"section.cases": {"height": 46, "block": 2, "max": 760, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("cases.title", "roman"), ("raw: ", "roman"), ("cases.titleAccent", "italic")]},

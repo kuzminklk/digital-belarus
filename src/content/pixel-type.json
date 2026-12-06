@@ -30,6 +30,18 @@
 				"cssWidth": 360
 			}
 		},
+		"section.mission": {
+			"src": "/type/ru/section-mission.png",
+			"width": 520,
+			"height": 144,
+			"cssWidth": 520,
+			"mobile": {
+				"src": "/type/ru/section-mission-mobile.png",
+				"width": 222,
+				"height": 198,
+				"cssWidth": 222
+			}
+		},
 		"section.services": {
 			"src": "/type/ru/section-services.png",
 			"width": 706,
@@ -452,6 +464,18 @@
 				"cssWidth": 388
 			}
 		},
+		"section.mission": {
+			"src": "/type/be/section-mission.png",
+			"width": 704,
+			"height": 68,
+			"cssWidth": 704,
+			"mobile": {
+				"src": "/type/be/section-mission-mobile.png",
+				"width": 364,
+				"height": 130,
+				"cssWidth": 364
+			}
+		},
 		"section.services": {
 			"src": "/type/be/section-services.png",
 			"width": 672,
@@ -872,6 +896,18 @@
 				"width": 368,
 				"height": 170,
 				"cssWidth": 368
+			}
+		},
+		"section.mission": {
+			"src": "/type/en/section-mission.png",
+			"width": 696,
+			"height": 68,
+			"cssWidth": 696,
+			"mobile": {
+				"src": "/type/en/section-mission-mobile.png",
+				"width": 388,
+				"height": 112,
+				"cssWidth": 388
 			}
 		},
 		"section.services": {

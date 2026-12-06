@@ -20,7 +20,7 @@
 		"telegram": "@kuzminklk",
 		"telegramUrl": "https://t.me/kuzminklk",
 		"githubUrl": "https://github.com/kuzminklk",
-		"personalUrl": "https://kuzminklk.vercel.app",
+		"personalUrl": "https://kuzminklk.vercel.app/about",
 		"minsk": "Minsk, Belarus",
 		"workingHours": "Mon–Fri · 9:00–20:00",
 		"responseTime": "We reply within the hour",
@@ -74,7 +74,7 @@
 		"titleLine1": "The digital",
 		"titleAccent": "outline",
 		"titleLine2": "of your business",
-		"description": "Websites, Telegram bots and AI workflows that bring in clients, take enquiries and give your team its hours back. No agency mark-ups, no surprises in the quote.",
+		"description": "Bringing new technology to Belarus: websites, Telegram bots and AI systems that bring order to operations, help people and serve businesses — plus special terms for meaningful social ideas.",
 		"primaryCta": "Discuss a project",
 		"secondaryCta": "Explore services",
 		"status": "Open for new projects",
@@ -82,18 +82,9 @@
 		"scroll": "Enter the orbit",
 		"mapCaption": "The Belarus constellation. Our point of origin — Minsk.",
 		"metrics": [
-			{
-				"value": "1 week",
-				"label": "to first version"
-			},
-			{
-				"value": "30 days",
-				"label": "of edits after handover"
-			},
-			{
-				"value": "100%",
-				"label": "fixed quote"
-			}
+			{"value": "1 week", "label": "to first version"},
+			{"value": "30 days", "label": "of edits after handover"},
+			{"value": "100%", "label": "fixed quote"}
 		]
 	},
 	"marquee": {
@@ -130,8 +121,50 @@
 		],
 		"quote": "A good digital tool never shouts about itself. It simply works — and you can see it in the enquiries."
 	},
-	"services": {
+	"mission": {
 		"index": "02",
+		"label": "Mission & vibe",
+		"title": "Mission, vision and",
+		"titleAccent": "vibe",
+		"intro": "Commercial client work is only part of the story. We build technology with clear purpose, wide curiosity and respect for people and the world around us.",
+		"pillars": [
+			{
+				"code": "01 / MISSION",
+				"title": "New technology for Belarus",
+				"text": "Our mission is to bring modern software, AI and thoughtful interfaces to local businesses, towns and communities across Belarus — without waiting years for trends to arrive."
+			},
+			{
+				"code": "02 / VISION",
+				"title": "Order, clarity and care",
+				"text": "We believe technology should bring order and efficiency, cut needless routine and arrange the world a little better — so software genuinely helps people."
+			},
+			{
+				"code": "03 / VIBE",
+				"title": "AI with a wide horizon",
+				"text": "We don’t live inside one narrow tech silo. Computer science, mathematics and artificial intelligence sit alongside music, art, photography, retro craft, history, culture and social engagement."
+			}
+		],
+		"disciplinesLabel": "Fields & craft",
+		"disciplines": [
+			"Artificial intelligence",
+			"Computer science",
+			"Mathematics",
+			"Music & sound",
+			"Art & photography",
+			"Retro & craft",
+			"History & culture",
+			"Social engagement"
+		],
+		"proBono": {
+			"kicker": "PRO BONO / OPEN INTEREST",
+			"title": "We also take on projects not for money — when they carry social meaning or genuine interest",
+			"text": "Alongside commercial commissions, we build non-commercial and exploratory work whenever an initiative brings real social or cultural value to Belarus, or when a challenge is simply compelling to engineer. That’s how Tourist Volkovysk was born.",
+			"exampleCta": "Explore Tourist Volkovysk",
+			"pitchCta": "Pitch an idea"
+		}
+	},
+	"services": {
+		"index": "03",
 		"label": "Services",
 		"title": "From idea to a working",
 		"titleAccent": "tool",
@@ -199,7 +232,7 @@
 		"otherServices": "Other services"
 	},
 	"process": {
-		"index": "03",
+		"index": "04",
 		"label": "Process",
 		"title": "Four steps — and everything in plain sight",
 		"intro": "No forty-page specifications, no middlemen. You talk directly to the people who do the work.",
@@ -231,7 +264,7 @@
 		]
 	},
 	"cases": {
-		"index": "04",
+		"index": "05",
 		"label": "Work",
 		"title": "Selected",
 		"titleAccent": "work",
@@ -362,7 +395,7 @@
 		"otherCases": "Other projects"
 	},
 	"pricing": {
-		"index": "05",
+		"index": "06",
 		"label": "Pricing",
 		"title": "Transparent, with no",
 		"titleAccent": "surprises",
@@ -425,7 +458,7 @@
 			}
 		],
 		"calculator": {
-			"index": "05.1",
+			"index": "06.1",
 			"label": "Calculator",
 			"title": "Get a sense of the",
 			"titleAccent": "numbers",
@@ -444,99 +477,29 @@
 			"reset": "Reset",
 			"selected": "Selected",
 			"types": [
-				{
-					"id": "landing",
-					"label": "Landing page",
-					"price": 1500,
-					"days": 10
-				},
-				{
-					"id": "corporate",
-					"label": "Corporate website",
-					"price": 3500,
-					"days": 25
-				},
-				{
-					"id": "shop",
-					"label": "Online shop",
-					"price": 6000,
-					"days": 40
-				},
-				{
-					"id": "bot",
-					"label": "Telegram bot",
-					"price": 2000,
-					"days": 10
-				},
-				{
-					"id": "ai",
-					"label": "AI assistant",
-					"price": 2500,
-					"days": 14
-				},
-				{
-					"id": "automation",
-					"label": "Automation",
-					"price": 1800,
-					"days": 10
-				}
+				{"id": "landing", "label": "Landing page", "price": 1500, "days": 10},
+				{"id": "corporate", "label": "Corporate website", "price": 3500, "days": 25},
+				{"id": "shop", "label": "Online shop", "price": 6000, "days": 40},
+				{"id": "bot", "label": "Telegram bot", "price": 2000, "days": 10},
+				{"id": "ai", "label": "AI assistant", "price": 2500, "days": 14},
+				{"id": "automation", "label": "Automation", "price": 1800, "days": 10}
 			],
 			"options": [
-				{
-					"id": "design",
-					"label": "Original design",
-					"price": 800,
-					"days": 5
-				},
-				{
-					"id": "copy",
-					"label": "Turnkey copy",
-					"price": 500,
-					"days": 3
-				},
-				{
-					"id": "lang",
-					"label": "Second language",
-					"price": 400,
-					"days": 2
-				},
-				{
-					"id": "crm",
-					"label": "CRM integration",
-					"price": 600,
-					"days": 3
-				},
-				{
-					"id": "analytics",
-					"label": "Analytics and goals",
-					"price": 400,
-					"days": 2
-				}
+				{"id": "design", "label": "Original design", "price": 800, "days": 5},
+				{"id": "copy", "label": "Turnkey copy", "price": 500, "days": 3},
+				{"id": "lang", "label": "Second language", "price": 400, "days": 2},
+				{"id": "crm", "label": "CRM integration", "price": 600, "days": 3},
+				{"id": "analytics", "label": "Analytics and goals", "price": 400, "days": 2}
 			],
 			"supportOptions": [
-				{
-					"id": "none",
-					"label": "No support",
-					"price": 0,
-					"days": 0
-				},
-				{
-					"id": "3m",
-					"label": "3 months",
-					"price": 700,
-					"days": 0
-				},
-				{
-					"id": "12m",
-					"label": "12 months",
-					"price": 2200,
-					"days": 0
-				}
+				{"id": "none", "label": "No support", "price": 0, "days": 0},
+				{"id": "3m", "label": "3 months", "price": 700, "days": 0},
+				{"id": "12m", "label": "12 months", "price": 2200, "days": 0}
 			]
 		}
 	},
 	"why": {
-		"index": "06",
+		"index": "07",
 		"label": "Why us",
 		"title": "Six reasons to work",
 		"titleAccent": "directly",
@@ -574,34 +537,22 @@
 		]
 	},
 	"studio": {
-		"index": "07",
+		"index": "08",
 		"label": "Studio",
 		"title": "A small studio with a large",
 		"titleAccent": "toolkit",
-		"body1": "Digital Belarus is an independent studio in Minsk. We build websites, bots and AI workflows for businesses that care less about “being online” and more about bringing in clients.",
-		"body2": "We work as a small core team and bring in proven specialists for each job: designers, copywriters, developers. You always know who is accountable for your project.",
+		"body1": "Digital Belarus is an independent studio bringing developers and designers together. We build websites, bots and AI systems that bring order to operations, help businesses grow and make everyday work simpler for people.",
+		"body2": "We work as a tight-knit team across Russian, Belarusian and English — and alongside commercial work we take on social, cultural and genuinely intriguing exploratory projects.",
 		"founderName": "Daniil Kuzmin",
-		"founderRole": "Founder · developer and designer",
-		"founderBio": "I design and build digital products: from design system to back end and deployment. I work with clients directly, without middlemen.",
+		"founderRole": "Founder · engineer, developer and designer",
+		"founderBio": "Computer science engineer (Daniel Cosmo / kuzminklk): I design and build web interfaces, Web3 tools and AI systems from architecture to launch. Outside code I explore photography, guitar, wrestling, history and literature — a wide curiosity that shapes the craft and precision of every product.",
 		"portraitAlt": "Daniil Kuzmin, founder of the Digital Belarus studio",
 		"wave": "Hover or tap to say hello",
 		"facts": [
-			{
-				"label": "Base",
-				"value": "Minsk, Belarus"
-			},
-			{
-				"label": "Format",
-				"value": "remote, across Belarus"
-			},
-			{
-				"label": "Languages",
-				"value": "RU · BE · EN"
-			},
-			{
-				"label": "Payment",
-				"value": "under contract, BYN"
-			}
+			{"label": "Base", "value": "Minsk, Belarus"},
+			{"label": "Format", "value": "remote, across Belarus"},
+			{"label": "Languages", "value": "RU · BE · EN"},
+			{"label": "Payment", "value": "under contract, BYN"}
 		],
 		"links": {
 			"telegram": "Telegram",
@@ -610,7 +561,7 @@
 		}
 	},
 	"faq": {
-		"index": "08",
+		"index": "09",
 		"label": "FAQ",
 		"title": "Short and",
 		"titleAccent": "to the point",
@@ -652,11 +603,15 @@
 			{
 				"question": "Which languages can the site be in?",
 				"answer": "Russian, Belarusian and English — with switching and a shared codebase. We can write the copy ourselves or translate yours."
+			},
+			{
+				"question": "Do you take on non-commercial or social projects?",
+				"answer": "Yes. If an idea carries real social or cultural value for Belarus, or if a problem is genuinely compelling from an engineering or artistic perspective, we’re open to building it pro bono or on special terms."
 			}
 		]
 	},
 	"contact": {
-		"index": "09",
+		"index": "10",
 		"label": "Contact",
 		"title": "Write to us — let’s talk",
 		"titleAccent": "today",
@@ -675,6 +630,7 @@
 				"AI assistant",
 				"Automation",
 				"Online shop",
+				"Social or interesting project",
 				"Not sure yet"
 			],
 			"budgetLabel": "Budget",
@@ -684,6 +640,7 @@
 				"3,000 — 7,000 BYN",
 				"7,000 — 15,000 BYN",
 				"over 15,000 BYN",
+				"Non-commercial / pro bono",
 				"not sure yet"
 			],
 			"messageLabel": "About the project",
@@ -719,8 +676,8 @@
 		"status": "Open for new projects"
 	},
 	"footer": {
-		"tagline": "A digital observatory for Belarusian business.",
-		"description": "Websites, Telegram bots and AI workflows for companies that are growing.",
+		"tagline": "A digital observatory for technology and business in Belarus.",
+		"description": "Websites, Telegram bots, AI systems and civic projects built to bring order and help people.",
 		"navLabel": "Navigation",
 		"servicesLabel": "Services",
 		"contactsLabel": "Contact",
@@ -793,7 +750,7 @@
 		},
 		"about": {
 			"title": "Studio",
-			"intro": "An independent studio in Minsk: design, development, bots and AI. We work directly, without middlemen or extra mark-ups."
+			"intro": "An independent technology, design and AI studio: bringing order to business workflows, bringing modern tools to Belarus and supporting meaningful social projects."
 		},
 		"faq": {
 			"title": "FAQ",
