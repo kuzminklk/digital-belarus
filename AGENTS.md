@@ -2,7 +2,7 @@
 
 ## Goal
 
-Maintain and extend «Цифровая Беларусь» — a trilingual (ru, be, en) site for a digital services and technology studio in Minsk. It builds websites, Telegram bots, AI assistants, e-commerce and automation for businesses, and also takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a statically rendered multi-page site: home, services hub + six service pages, cases hub + eight case pages, pricing, calculator, studio, FAQ, contact and privacy. No backend or customer data storage.
+Maintain and extend «Цифровая Беларусь» — a trilingual (ru, be, en) site for a digital services and technology studio in Minsk. It builds websites, Telegram bots, AI assistants, e-commerce and automation for businesses, and also takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a statically rendered multi-page site: home, services hub + ten service pages, cases hub + eight case pages, pricing, calculator, studio, FAQ, contact and privacy. No backend or customer data storage.
 
 ## Stack
 

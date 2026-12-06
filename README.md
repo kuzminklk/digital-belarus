@@ -44,22 +44,23 @@ Built with DeepSeek Harness and an Agent Team (lead, designer, frontend, content
 6. Documented the architecture, design system, content policy and deployment
 7. Published the repository on GitHub and launched production on Vercel with automatic deploys from `main`
 8. **v3 upgrade:** added the Mission, Vision & Vibe section (including pro-bono / interest-driven social projects), implemented the Daylight Paper light theme with a solar-yellow spice accent and zero-flash `ThemeSwitcher`, and expanded the portfolio to eight cases with Tourist Volkovysk, Happy People, Day Night and Reforma
+9. **v3.1 pricing & toolkit alignment:** unified the tier cards and interactive estimator into one regional/scale pricing model (`−25%` for small local businesses outside Minsk, `1.0×` standard, `1.3×` complex, `0 BYN` pro bono) with 2026 Belarusian BYN rates, and expanded the studio toolkit from six to ten services
 
 ### Pages
 
-| Route                                                                                                    | Contents                                                                                                    |
-| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `/{locale}`                                                                                              | Home: hero, approach, mission, services, process, cases, pricing, calculator, reasons, studio, FAQ, contact |
-| `/{locale}/services`                                                                                     | Services hub                                                                                                |
-| `/{locale}/services/{websites,bots,ai,automation,commerce,analytics}`                                    | Six service detail pages                                                                                    |
-| `/{locale}/cases`                                                                                        | Projects hub (filterable by live, social, concept)                                                          |
-| `/{locale}/cases/{tourist-volkovysk,happy-people,day-night,reforma,yasna,central-park,spadchyna,prabot}` | Eight case-study pages                                                                                      |
-| `/{locale}/pricing`                                                                                      | Pricing and calculator                                                                                      |
-| `/{locale}/calculator`                                                                                   | Standalone calculator                                                                                       |
-| `/{locale}/about`                                                                                        | Studio, approach, mission, principles and founder                                                           |
-| `/{locale}/faq`                                                                                          | All questions                                                                                               |
-| `/{locale}/contact`                                                                                      | Contact channels and brief form                                                                             |
-| `/{locale}/privacy`                                                                                      | Data policy                                                                                                 |
+| Route                                                                                                    | Contents                                                                                                             |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `/{locale}`                                                                                              | Home: hero, approach, mission, services, process, cases, unified pricing & calculator, reasons, studio, FAQ, contact |
+| `/{locale}/services`                                                                                     | Services hub (ten directions)                                                                                        |
+| `/{locale}/services/{websites,commerce,bots,ai,automation,web-apps,redesign,local-seo,design,analytics}` | Ten service detail pages                                                                                             |
+| `/{locale}/cases`                                                                                        | Projects hub (filterable by live, social, concept)                                                                   |
+| `/{locale}/cases/{tourist-volkovysk,happy-people,day-night,reforma,yasna,central-park,spadchyna,prabot}` | Eight case-study pages                                                                                               |
+| `/{locale}/pricing`                                                                                      | Unified regional/scale pricing and calculator                                                                        |
+| `/{locale}/calculator`                                                                                   | Standalone calculator                                                                                                |
+| `/{locale}/about`                                                                                        | Studio, approach, mission, principles and founder                                                                    |
+| `/{locale}/faq`                                                                                          | All questions                                                                                                        |
+| `/{locale}/contact`                                                                                      | Contact channels and brief form                                                                                      |
+| `/{locale}/privacy`                                                                                      | Data policy                                                                                                          |
 
 ### To-dos
 

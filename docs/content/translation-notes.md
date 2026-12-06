@@ -22,7 +22,7 @@ Rules:
 1. **Russian is the source catalogue.** Every key is authored in `ru.json` first; `be` and `en`
    are complete translations — no partial locales, no runtime fallback, no untranslated strings.
 2. **Every locale is first-class.** A visitor must be able to read the entire site (landing page,
-   services hub and the six service pages, work hub and the four case pages, pricing, calculator,
+   services hub and the ten service pages, work hub and the eight case pages, pricing, calculator,
    studio, FAQ, contact, case dialogs, form errors, privacy page, 404) in their language without
    losing meaning.
 3. **Translations are adaptations.** Belarusian and English copy must read as if written natively for
@@ -56,6 +56,12 @@ Sync history:
   `Шчаслівыя людзі` / `Happy People`, `День Ночь` / `Дзень Ноч` / `Day Night`, `Reforma`), updated
   `studio.*` multidisciplinary bio, added the 10th FAQ item and pro-bono contact form options, and
   updated `privacy.sections[2]` for local theme preference storage.
+- **7 December 2026 (v3.1)** — expanded `services.items` and `servicePages.*` from 6 to 10 services
+  (added `web-apps`, `redesign`, `local-seo`, `design`) with actualised 2026 BYN entry rates and
+  `pages.regionalNote`; replaced `pricing.tiers` with `pricing.contexts` (`regional`, `minsk`,
+  `social`), added `pricing.calculator.scales` (`regional` `0.75×`, `minsk` `1.0×`, `growth` `1.3×`),
+  aligned all 10 `pricing.calculator.types` 1-to-1 with `SERVICE_SLUGS`, updated `nav.pricing`,
+  `faq.items[0]`, `contact.form` budget brackets, and `pages.pricing` / `pages.calculator`.
 
 If `ru.json` changes again, repeat the workflow above.
 
@@ -65,22 +71,21 @@ The three files are **structurally identical** and must stay that way:
 
 - identical key paths, in the same nesting; no extra or missing keys;
 - identical array lengths and order (services items, service-page `includes` lists, cases items,
-  tiers and their `features`, calculator types/options/support options, FAQ items, principles, steps,
+  pricing contexts, calculator scales/types/options/support options, FAQ items, principles, steps,
   hero metrics, marquee items, form option lists, privacy sections);
 - identical `pages.*` and `servicePages.*` vocabulary: every route has a title/intro pair, and the
   shared labels (`openCase`, `openService`, `otherServices`, `otherCases`, `allServices`, `allCases`,
-  `included`, `priceFrom`, `termLabel`, `whatNext`, `startProject`, `ctaIntro`, eyebrow labels) are
-  reused across pages rather than duplicated;
+  `included`, `priceFrom`, `regionalNote`, `termLabel`, `whatNext`, `startProject`, `ctaIntro`,
+  eyebrow labels) are reused across pages rather than duplicated;
 - identical values for language-independent data:
     - `id`, `icon`, `kind`, `year`, `index`, `num`, `code`;
     - `liveUrl`, `telegram`, `telegramUrl`, `githubUrl`, `personalUrl`, `coordinates`;
     - `brandLatin`, `currency`;
-    - numeric `price` and `days` fields in `pricing.calculator`;
+    - numeric `multiplier`, `price` and `days` fields in `pricing.calculator`;
     - stack/tag product names (`Next.js`, `TypeScript`, `LLM`, `RAG`, `CRM`, …);
 - identical ICU placeholders: `{year}` in `footer.rights` and
   `{days, plural, …}` in `pricing.calculator.term`;
-- preserved intentional empty strings: `cases.items[].liveUrl` for concepts and
-  `tiers[].pricePrefix` for the Start and Business tiers are empty **by contract**,
+- preserved intentional empty strings: `cases.items[].liveUrl` for concepts is empty **by contract**,
   not missing copy.
 
 Explicit, documented exceptions where values differ between locales:

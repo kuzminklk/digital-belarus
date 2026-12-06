@@ -12,5 +12,6 @@
 | [0008](0008-warm-two-tone-pixel-serif-redesign.md)       | Warm two-tone pixel-serif redesign (v2)                         | accepted |
 | [0009](0009-multi-page-static-routes.md)                 | Multi-page static routes across three locales                   | accepted |
 | [0010](0010-daylight-theme-yellow-accent-and-mission.md) | Daylight theme, yellow spice accent, mission and portfolio (v3) | accepted |
+| [0011](0011-unified-pricing-and-expanded-toolkit.md)     | Unified pricing, regional/scale rates and 10-service toolkit    | accepted |
 
 Format: context, decision, consequences. Superseding an ADR means adding a new record and marking the old one superseded.
