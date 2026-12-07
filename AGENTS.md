@@ -71,7 +71,7 @@ Agent: <harness name>
 Model: <model id>
 ```
 
-Use the actual harness and model that produced the commit (for example `Agent: Antigravity` / `Model: Gemini 4 Neon (High)`, or `Agent: Claude Code` / `Model: claude-sonnet-4-5`). Add them with:
+Use the actual harness and model that produced the commit — noting the role such as `Orchestrator` when running in plan/execute mode (for example `Agent: Antigravity` / `Model: Gemini 4 Neon (High, Orchestrator)`, or `Agent: Claude Code` / `Model: claude-sonnet-4-5`). Add them with:
 
 ```bash
 git commit -m "type(scope): summary" \
