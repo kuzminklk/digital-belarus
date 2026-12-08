@@ -76,18 +76,28 @@
 	display: block;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
+	border: 1px solid var(--line);
 	background: var(--plate-bg);
+	transition: border-color var(--dur) var(--ease-out);
 }
 
 .image {
 	object-fit: cover;
 	image-rendering: pixelated;
-	transition: filter var(--dur-slow) var(--ease-out);
+	transition:
+		transform var(--dur) var(--ease-out),
+		filter var(--dur) var(--ease-out);
+}
+
+.card:hover .imageFrame,
+.card:focus-visible .imageFrame {
+	border-color: var(--accent);
 }
 
 .card:hover .image,
 .card:focus-visible .image {
-	filter: invert(1);
+	transform: scale(1.03);
+	filter: contrast(1.06) saturate(1.1);
 }
 
 .kind {
@@ -414,8 +424,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.imageFrame,
 	.image,
 	.close {
 		transition: none;
+	}
+
+	.card:hover .image,
+	.card:focus-visible .image {
+		transform: none;
 	}
 }

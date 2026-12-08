@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""Generate the v2 1-bit dithered image set for public/pixel/.
+"""Generate the pixel-art image set for public/pixel/.
 
-The identity direction is a warm two-tone monochrome system: near-black ink
-(#12100d) and warm cream (#ebe2d1), no other colours. Every photograph is
-converted to a low-resolution grayscale grid, density-tuned, Floyd–Steinberg
-dithered to 1 bit and then upscaled with nearest-neighbour so the pixels stay
-square and crisp.
-
-Pipeline per asset:
-    open source -> grayscale -> autocontrast -> crop -> resize to pixel grid
-    -> optional light blur -> gamma search to hit the target ink coverage
-    -> Floyd–Steinberg 1-bit dither -> palette (ink / cream) -> nearest upscale
+- Observatory plates (`hero-lunar*`, `atlas*`): 1-bit Floyd–Steinberg dithered
+  engravings in warm ink (#12100d) and archival cream (#ebe2d1).
+- Founder portrait (`portrait*`): 1-bit ink/cream engraving spiced with solar
+  yellow (#f0c419) and burnished ochre (#8a6008) pulled from the founder's
+  yellow jacket in the source photograph.
+- Portfolio case covers (`case-*`): 16-colour retro pixel art (240x180 grid
+  upscaled 5x with nearest-neighbour and ordered Bayer 4x4 dithering).
 
 Sources: assets are cached in .cache/pixel-src/ and downloaded from the URLs in
 SOURCES when absent. Licences and authors are recorded in
@@ -22,20 +19,36 @@ Run: python3 scripts/generate-pixel-images.py
 from __future__ import annotations
 
 import argparse
+import colorsys
 import os
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "pixel"
 CACHE = ROOT / ".cache" / "pixel-src"
 FONT_CACHE = ROOT / ".cache" / "og-fonts"
 
-# The two and only two colours of the v2 identity.
+# Core studio palette constants.
 INK = (18, 16, 13)  # #12100d
+INK_RAISED = (28, 24, 19)  # #1c1813
+INK_PANEL = (42, 36, 29)  # #2a241d
+INK_LINE = (61, 53, 41)  # #3d3529
 CREAM = (235, 226, 209)  # #ebe2d1
+CREAM_DIM = (185, 172, 149)  # #b9ac95
+SOLAR = (240, 196, 25)  # #f0c419
+OCHRE = (138, 96, 8)  # #8a6008
+ONLINE_GREEN = (82, 183, 136)  # #52b788
+CHECK_BLUE = (93, 169, 233)  # #5da9e9
+
+BAYER_4X4 = (
+    (0, 8, 2, 10),
+    (12, 4, 14, 6),
+    (3, 11, 1, 9),
+    (15, 7, 13, 5),
+)
 
 WORLD = Path("/home/kuzminklk/computer-science/artificial-intelligence/web")
 
@@ -90,9 +103,9 @@ SOURCES = {
         "path": str(WORLD / "day-night" / "public" / "images" / "home" / "hero-day.jpg"),
         "url": None,
     },
-    # Reforma salon case: editorial hair monochrome portrait.
+    # Reforma salon case: warm editorial portrait.
     "reforma": {
-        "path": str(WORLD / "reforma" / "public" / "images" / "v2" / "editorial" / "hair-bw.jpg"),
+        "path": str(WORLD / "reforma" / "public" / "images" / "v2" / "studio" / "hero-portrait.jpg"),
         "url": None,
     },
 }
@@ -239,6 +252,131 @@ def save_asset(
     )
 
 
+def save_portrait_spiced(
+    *,
+    name: str,
+    source_key: str,
+    crop: tuple[int, int, int, int],
+    grid: tuple[int, int],
+    upscale: int,
+    target_dark: float,
+    blur: float = 0.4,
+    invert: bool = False,
+) -> None:
+    """Render founder portrait as ink/cream engraving spiced with solar yellow.
+
+    Preserves the 1-bit ink/cream Floyd-Steinberg engraving across the face,
+    trees and sky, while detecting the founder's real yellow jacket via HSV
+    and dithering it across a 4-tone ink -> ochre -> solar-yellow -> cream
+    ramp using ordered 4x4 Bayer dithering.
+    """
+    source = Image.open(ensure_source(source_key)).convert("RGB").crop(crop)
+    bitmap, dark = dither(source, grid, target_dark=target_dark, blur=blur)
+    bw_pixels = bitmap.convert("L").load()
+    rgb_small = source.resize(grid, Image.LANCZOS)
+    rgb_pixels = rgb_small.load()
+
+    width, height = grid
+    indices = bytearray(width * height)
+    yellow_count = 0
+
+    for y in range(height):
+        bayer_row = BAYER_4X4[y & 3]
+        row_offset = y * width
+        for x in range(width):
+            r, g, b = rgb_pixels[x, y]
+            h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+            # Match only the vivid golden-yellow windbreaker, excluding skin, hair & grass.
+            if 0.085 <= h <= 0.145 and s >= 0.62 and v >= 0.42:
+                yellow_count += 1
+                threshold = (bayer_row[x & 3] + 0.5) / 16.0
+                # Map brightness onto 4-tone ramp: 0=INK, 2=OCHRE, 3=SOLAR, 1=CREAM
+                tone = max(0.0, min(1.0, (v - 0.35) / 0.62)) * 3.0
+                step = int(tone)
+                frac = tone - step
+                level = min(3, step + (1 if frac > threshold else 0))
+                ramp = (0, 2, 3, 1)
+                indices[row_offset + x] = ramp[level]
+            else:
+                bit = 0 if bw_pixels[x, y] < 128 else 1
+                indices[row_offset + x] = (1 - bit) if invert else bit
+
+    output = Image.new("P", grid)
+    palette_data = list(INK) + list(CREAM) + list(OCHRE) + list(SOLAR) + [0, 0, 0] * 252
+    output.putpalette(palette_data)
+    output.frombytes(bytes(indices))
+    output = output.resize((width * upscale, height * upscale), Image.NEAREST)
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"{name}.png"
+    output.save(path, optimize=True)
+    size_kb = path.stat().st_size / 1024
+    yellow_pct = yellow_count / (width * height)
+    print(
+        f"{name:22s} {width * upscale}x{height * upscale}  "
+        f"grid {width}x{height} x{upscale}  ink {dark:.0%}  yellow {yellow_pct:.0%}  {size_kb:.0f} KB"
+    )
+
+
+def save_pixel_case(
+    *,
+    name: str,
+    source_key: str,
+    crop: tuple[int, int, int, int] | None = None,
+    grid: tuple[int, int] = (240, 180),
+    upscale: int = 5,
+    colors: int = 16,
+    contrast: float = 1.12,
+    saturation: float = 1.18,
+    sharpness: float = 1.15,
+    bayer_spread: int = 24,
+) -> None:
+    """Render a portfolio cover as authentic 16-colour Bayer-dithered pixel art."""
+    source = Image.open(ensure_source(source_key)).convert("RGB")
+    image = source.crop(crop) if crop is not None else source
+    if contrast != 1.0:
+        image = ImageEnhance.Contrast(image).enhance(contrast)
+    if saturation != 1.0:
+        image = ImageEnhance.Color(image).enhance(saturation)
+    if sharpness != 1.0:
+        image = ImageEnhance.Sharpness(image).enhance(sharpness)
+
+    width, height = grid
+    small = image.resize(grid, Image.LANCZOS)
+
+    # Extract a crisp adaptive N-colour palette via median-cut.
+    palette_img = small.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+
+    # Apply ordered 4x4 Bayer threshold offset before nearest-palette lookup
+    # so shading forms clean retro pixel-art crosshatching rather than noise.
+    if bayer_spread > 0:
+        src_pixels = small.load()
+        dithered = Image.new("RGB", grid)
+        dst_pixels = dithered.load()
+        for y in range(height):
+            bayer_row = BAYER_4X4[y & 3]
+            for x in range(width):
+                offset = int((bayer_row[x & 3] / 16.0 - 0.5) * bayer_spread)
+                r, g, b = src_pixels[x, y]
+                dst_pixels[x, y] = (
+                    0 if r + offset < 0 else (255 if r + offset > 255 else r + offset),
+                    0 if g + offset < 0 else (255 if g + offset > 255 else g + offset),
+                    0 if b + offset < 0 else (255 if b + offset > 255 else b + offset),
+                )
+        quantized = dithered.quantize(palette=palette_img, dither=Image.Dither.NONE)
+    else:
+        quantized = palette_img
+
+    output = quantized.resize((width * upscale, height * upscale), Image.NEAREST)
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"{name}.png"
+    output.save(path, optimize=True)
+    size_kb = path.stat().st_size / 1024
+    print(
+        f"{name:22s} {width * upscale}x{height * upscale}  "
+        f"grid {width}x{height} x{upscale}  {colors}c-bayer  {size_kb:.0f} KB"
+    )
+
+
 # ---------------------------------------------------------------------------
 # PraBot — pixel-art Telegram chat, drawn in 1:1 pixel blocks, no photograph.
 # ---------------------------------------------------------------------------
@@ -290,7 +428,7 @@ def mark_mask(size: int) -> Image.Image:
 
 
 def draw_chat() -> None:
-    """Hand-built Telegram chat UI: 600 x 450 modules at 2x = 1200 x 900."""
+    """Hand-built multi-colour pixel-art Telegram chat UI: 600 x 450 at 2x = 1200 x 900."""
     grid = (600, 450)
     scale = 2
     image = Image.new("RGB", grid, INK)
@@ -300,82 +438,95 @@ def draw_chat() -> None:
     font_body = load_font(font_path, 12, 400)
     font_small = load_font(font_path, 10, 400)
 
-    def outline(box: tuple[int, int, int, int]) -> None:
+    def outline(box: tuple[int, int, int, int], colour=INK_LINE, fill=None) -> None:
         x0, y0, x1, y1 = box
-        draw.rectangle([x0, y0, x1, y0], fill=CREAM)
-        draw.rectangle([x0, y1, x1, y1], fill=CREAM)
-        draw.rectangle([x0, y0, x0, y1], fill=CREAM)
-        draw.rectangle([x1, y0, x1, y1], fill=CREAM)
+        if fill is not None:
+            draw.rectangle([x0, y0, x1, y1], fill=fill)
+        draw.rectangle([x0, y0, x1, y0], fill=colour)
+        draw.rectangle([x0, y1, x1, y1], fill=colour)
+        draw.rectangle([x0, y0, x0, y1], fill=colour)
+        draw.rectangle([x1, y0, x1, y1], fill=colour)
 
     def text(x: int, y: int, value: str, font: ImageFont.FreeTypeFont, colour=CREAM) -> None:
         draw.text((x, y), value, font=font, fill=colour)
 
-    # Chat frame and header.
-    outline((14, 14, 586, 436))
-    draw.rectangle([15, 84, 585, 84], fill=CREAM)
+    # Chat frame and raised header bar.
+    outline((14, 14, 586, 428), colour=INK_LINE, fill=INK_RAISED)
+    draw.rectangle([15, 15, 585, 83], fill=INK_PANEL)
+    draw.rectangle([15, 84, 585, 84], fill=OCHRE)
 
     # Back arrow.
     for index in range(7):
         draw.point((40 + index, 44 - index), fill=CREAM)
         draw.point((40 + index, 44 + index), fill=CREAM)
 
-    # Avatar: cream square with the ink star.
-    draw.rectangle([66, 26, 110, 70], fill=CREAM)
+    # Avatar: solar-yellow square with the ink star.
+    draw.rectangle([66, 26, 110, 70], fill=SOLAR)
     image.paste(INK, (74, 34, 104, 64), mark_mask(30))
 
-    text(126, 32, "PRABOT", font_title)
-    text(128, 58, "AI ADMINISTRATOR · ONLINE", font_small)
+    text(126, 30, "PRABOT", font_title, CREAM)
+    draw.rectangle([128, 60, 133, 65], fill=ONLINE_GREEN)
+    text(140, 56, "AI ADMINISTRATOR · ONLINE", font_small, CREAM_DIM)
 
     # Menu dots.
     for y in (38, 46, 54):
-        draw.rectangle([550, y, 553, y + 3], fill=CREAM)
+        draw.rectangle([550, y, 553, y + 3], fill=SOLAR)
 
-    # User message (filled bubble, ink text).
+    # User message (warm cream bubble, ink text, blue read-check marks).
     draw.rectangle([290, 102, 566, 164], fill=CREAM)
-    text(308, 116, "I NEED A WEBSITE", font_body, INK)
-    text(308, 136, "FOR MY CAFÉ", font_body, INK)
-    text(510, 146, "10:42", font_small, INK)
+    text(308, 114, "I NEED A WEBSITE", font_body, INK)
+    text(308, 134, "FOR MY CAFÉ", font_body, INK)
+    text(494, 144, "10:42", font_small, OCHRE)
+    # Crisp double pixel ticks.
+    for dx in (0, 6):
+        draw.line([(536 + dx, 150), (539 + dx, 153), (545 + dx, 147)], fill=CHECK_BLUE, width=1)
 
-    # Bot message (outline bubble, cream text).
-    outline((40, 178, 432, 272))
-    text(58, 188, "PRABOT · AI ADMINISTRATOR", font_small)
-    text(58, 208, "LANDING PAGE + MENU", font_body)
-    text(58, 228, "TELEGRAM BOOKING", font_body)
-    text(58, 248, "READY TO START", font_body)
+    # Bot message (dark panel bubble, solar accent left bar).
+    outline((40, 178, 432, 272), colour=INK_LINE, fill=INK_PANEL)
+    draw.rectangle([40, 178, 43, 272], fill=SOLAR)
+    text(58, 188, "PRABOT · AI ADMINISTRATOR", font_small, SOLAR)
+    text(58, 208, "LANDING PAGE + MENU", font_body, CREAM)
+    text(58, 228, "TELEGRAM BOOKING", font_body, CREAM)
+    text(58, 248, "READY TO START", font_body, ONLINE_GREEN)
 
-    # Bot estimate.
-    outline((40, 286, 400, 346))
-    text(58, 296, "ESTIMATE: 21 DAYS · 3 900 BYN", font_body)
-    text(58, 320, "FIXED SCOPE · NO AGENCY MARKUP", font_small)
+    # Bot estimate card.
+    outline((40, 286, 412, 346), colour=OCHRE, fill=INK_PANEL)
+    text(58, 296, "ESTIMATE: 10 DAYS · 1 200 BYN", font_body, SOLAR)
+    text(58, 320, "FIXED SCOPE · REGIONAL −25% AVAILABLE", font_small, CREAM_DIM)
 
-    # Quick actions.
+    # Quick actions (primary solar-yellow + secondary outlined).
     x = 40
-    for label in BUTTONS:
+    for idx, label in enumerate(BUTTONS):
         width = int(font_body.getlength(label)) + 26
-        outline((x, 360, x + width, 394))
-        text(x + 13, 368, label, font_body)
+        if idx == 0:
+            draw.rectangle([x, 360, x + width, 394], fill=SOLAR)
+            text(x + 13, 368, label, font_body, INK)
+        else:
+            outline((x, 360, x + width, 394), colour=CREAM_DIM, fill=INK)
+            text(x + 13, 368, label, font_body, CREAM)
         x += width + 14
 
-    # Composer.
-    outline((40, 410, 512, 436))
-    draw.rectangle([58, 417, 62, 429], fill=CREAM)
-    text(74, 414, "MESSAGE", font_body)
-    draw.rectangle([522, 410, 566, 436], fill=CREAM)
-    # Send arrow (ink on the cream button).
-    draw.rectangle([532, 422, 546, 425], fill=INK)
+    # Composer bar.
+    outline((40, 398, 512, 422), colour=INK_LINE, fill=INK)
+    draw.rectangle([58, 404, 61, 416], fill=SOLAR)
+    text(74, 402, "MESSAGE", font_body, CREAM_DIM)
+    draw.rectangle([522, 398, 566, 422], fill=SOLAR)
+    # Send arrow (ink on solar-yellow button).
+    draw.rectangle([532, 409, 546, 412], fill=INK)
     for index in range(6):
-        draw.point((546 + index, 423 - index), fill=INK)
-        draw.point((546 + index, 423 + index), fill=INK)
+        draw.point((546 + index, 410 - index), fill=INK)
+        draw.point((546 + index, 410 + index), fill=INK)
 
     # Instrument caption inside the footer margin.
-    text(40, 440, "TELEGRAM · CASE 04 · 1:1 PIXEL · 1200 × 900", font_small)
+    text(40, 433, "TELEGRAM · PIXEL UI · 16 COLOURS · 1200 × 900", font_small, CREAM_DIM)
 
-    output = image.resize((grid[0] * scale, grid[1] * scale), Image.NEAREST)
+    quantized = image.quantize(colors=16, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    output = quantized.resize((grid[0] * scale, grid[1] * scale), Image.NEAREST)
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "case-prabot.png"
     output.save(path, optimize=True)
     print(
-        f"{'case-prabot':22s} {grid[0] * scale}x{grid[1] * scale}  drawn  {path.stat().st_size / 1024:.0f} KB"
+        f"{'case-prabot':22s} {grid[0] * scale}x{grid[1] * scale}  drawn-16c  {path.stat().st_size / 1024:.0f} KB"
     )
 
 
@@ -446,101 +597,79 @@ def main() -> None:
             levels=(60, 190),
         )
 
-    # Founder portrait, both readings of the same dither.
+    # Founder portrait, spiced with solar yellow from the founder's jacket.
     if wanted("portrait"):
-        save_asset(
+        save_portrait_spiced(
             name="portrait",
             source_key="portrait",
             crop=(0, 0, 460, 460),
             grid=(300, 300),
             upscale=3,
             target_dark=0.42,
-            blur=0.5,
+            blur=0.4,
             invert=False,
         )
     if wanted("portrait-inverted"):
-        save_asset(
+        save_portrait_spiced(
             name="portrait-inverted",
             source_key="portrait",
             crop=(0, 0, 460, 460),
             grid=(300, 300),
             upscale=3,
             target_dark=0.58,
-            blur=0.5,
+            blur=0.4,
             invert=True,
         )
 
-    # Case covers: cream highlights on ink, deep density so they read as
-    # engravings rather than photographs.
+    # Case covers: 16-colour Bayer-dithered pixel art (240x180 grid x5 = 1200x900).
     if wanted("case-tourist-volkovysk"):
-        save_asset(
+        save_pixel_case(
             name="case-tourist-volkovysk",
             source_key="tourist-volkovysk",
             crop=(66, 0, 1133, 800),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.64,
-            blur=0.5,
+            colors=16,
         )
     if wanted("case-happy-people"):
-        save_asset(
+        save_pixel_case(
             name="case-happy-people",
             source_key="happy-people",
             crop=(0, 350, 1200, 1250),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.64,
-            blur=0.5,
+            colors=16,
         )
     if wanted("case-day-night"):
-        save_asset(
+        save_pixel_case(
             name="case-day-night",
             source_key="day-night",
             crop=(0, 315, 1080, 1125),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.62,
-            blur=0.5,
+            colors=16,
         )
     if wanted("case-reforma"):
-        save_asset(
+        save_pixel_case(
             name="case-reforma",
             source_key="reforma",
-            crop=(0, 300, 1200, 1200),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.66,
-            blur=0.5,
+            crop=(0, 40, 960, 760),
+            colors=16,
         )
     if wanted("case-yasna"):
-        save_asset(
+        save_pixel_case(
             name="case-yasna",
             source_key="yasna",
             crop=(0, 200, 1200, 1100),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.70,
-            blur=0.5,
+            colors=16,
         )
     if wanted("case-central-park"):
-        save_asset(
+        save_pixel_case(
             name="case-central-park",
             source_key="cafe",
             crop=(0, 1400, 2268, 3101),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.62,
-            blur=0.5,
+            colors=16,
         )
     if wanted("case-spadchyna"):
-        save_asset(
+        save_pixel_case(
             name="case-spadchyna",
             source_key="pottery",
             crop=(400, 700, 3000, 2650),
-            grid=(400, 300),
-            upscale=3,
-            target_dark=0.70,
-            blur=0.5,
+            colors=16,
         )
 
     if wanted("case-prabot"):
