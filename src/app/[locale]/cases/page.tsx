@@ -29,7 +29,7 @@ export default async function CasesPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="CASES / 08"
+				kicker="CASES / 10"
 				title={pages('cases.title')}
 				typeName="page.cases"
 				intro={pages('cases.intro')}

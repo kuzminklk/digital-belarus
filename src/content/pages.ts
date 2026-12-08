@@ -16,6 +16,8 @@ export const SERVICE_SLUGS = [
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
 export const CASE_SLUGS = [
+	'rubens',
+	'accounting-volkovysk',
 	'tourist-volkovysk',
 	'happy-people',
 	'day-night',
@@ -30,6 +32,8 @@ export type CaseSlug = (typeof CASE_SLUGS)[number];
 
 /** Case images follow the order of `cases.items` in the message catalogs. */
 export const CASE_IMAGES: Record<CaseSlug, string> = {
+	rubens: '/pixel/case-rubens.png',
+	'accounting-volkovysk': '/pixel/case-accounting-volkovysk.png',
 	'tourist-volkovysk': '/pixel/case-tourist-volkovysk.png',
 	'happy-people': '/pixel/case-happy-people.png',
 	'day-night': '/pixel/case-day-night.png',

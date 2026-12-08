@@ -354,6 +354,30 @@
 				"cssWidth": 392
 			}
 		},
+		"case.rubens": {
+			"src": "/type/ru/case-rubens.png",
+			"width": 278,
+			"height": 94,
+			"cssWidth": 278,
+			"mobile": {
+				"src": "/type/ru/case-rubens-mobile.png",
+				"width": 214,
+				"height": 76,
+				"cssWidth": 214
+			}
+		},
+		"case.accounting-volkovysk": {
+			"src": "/type/ru/case-accounting-volkovysk.png",
+			"width": 864,
+			"height": 84,
+			"cssWidth": 864,
+			"mobile": {
+				"src": "/type/ru/case-accounting-volkovysk-mobile.png",
+				"width": 368,
+				"height": 122,
+				"cssWidth": 368
+			}
+		},
 		"case.tourist-volkovysk": {
 			"src": "/type/ru/case-tourist-volkovysk.png",
 			"width": 616,
@@ -836,6 +860,30 @@
 				"cssWidth": 364
 			}
 		},
+		"case.rubens": {
+			"src": "/type/be/case-rubens.png",
+			"width": 278,
+			"height": 94,
+			"cssWidth": 278,
+			"mobile": {
+				"src": "/type/be/case-rubens-mobile.png",
+				"width": 214,
+				"height": 76,
+				"cssWidth": 214
+			}
+		},
+		"case.accounting-volkovysk": {
+			"src": "/type/be/case-accounting-volkovysk.png",
+			"width": 868,
+			"height": 84,
+			"cssWidth": 868,
+			"mobile": {
+				"src": "/type/be/case-accounting-volkovysk-mobile.png",
+				"width": 386,
+				"height": 134,
+				"cssWidth": 386
+			}
+		},
 		"case.tourist-volkovysk": {
 			"src": "/type/be/case-tourist-volkovysk.png",
 			"width": 990,
@@ -1316,6 +1364,30 @@
 				"width": 354,
 				"height": 132,
 				"cssWidth": 354
+			}
+		},
+		"case.rubens": {
+			"src": "/type/en/case-rubens.png",
+			"width": 290,
+			"height": 74,
+			"cssWidth": 290,
+			"mobile": {
+				"src": "/type/en/case-rubens-mobile.png",
+				"width": 226,
+				"height": 58,
+				"cssWidth": 226
+			}
+		},
+		"case.accounting-volkovysk": {
+			"src": "/type/en/case-accounting-volkovysk.png",
+			"width": 1002,
+			"height": 94,
+			"cssWidth": 1002,
+			"mobile": {
+				"src": "/type/en/case-accounting-volkovysk-mobile.png",
+				"width": 360,
+				"height": 116,
+				"cssWidth": 360
 			}
 		},
 		"case.tourist-volkovysk": {

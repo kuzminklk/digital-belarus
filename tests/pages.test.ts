@@ -12,9 +12,9 @@ import {
 const locales = ['ru', 'be', 'en'] as const;
 
 describe('pages route contracts', () => {
-	it('exposes 8 unique case slugs with existing pixel covers', () => {
-		expect(CASE_SLUGS).toHaveLength(8);
-		expect(new Set(CASE_SLUGS).size).toBe(8);
+	it('exposes 10 unique case slugs with existing pixel covers', () => {
+		expect(CASE_SLUGS).toHaveLength(10);
+		expect(new Set(CASE_SLUGS).size).toBe(10);
 
 		for (const slug of CASE_SLUGS) {
 			expect(isCaseSlug(slug)).toBe(true);
@@ -23,6 +23,8 @@ describe('pages route contracts', () => {
 			expect(existsSync(join(process.cwd(), 'public', imagePath))).toBe(true);
 		}
 
+		expect(isCaseSlug('rubens')).toBe(true);
+		expect(isCaseSlug('accounting-volkovysk')).toBe(true);
 		expect(isCaseSlug('unknown-project')).toBe(false);
 		expect(isServiceSlug('websites')).toBe(true);
 		expect(isServiceSlug('web-apps')).toBe(true);

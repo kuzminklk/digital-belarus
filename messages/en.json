@@ -323,6 +323,32 @@
 		"note": "Concepts were created to showcase design and are not commercial studio projects. Live and social projects can be opened via the link.",
 		"items": [
 			{
+				"name": "Rubens",
+				"category": "Website · Travel agency",
+				"year": "2026",
+				"kind": "live",
+				"liveUrl": "https://rubens-eight.vercel.app",
+				"summary": "A trilingual classical-gallery website for the Rubens travel agency in Volkovysk — built around “the art of travel”.",
+				"challenge": "Set a local agency operating since 2012 apart from generic tour widgets, presenting curated trips, excursions and visa support with calm authority.",
+				"solution": "Museum-catalogue visual language pairing public-domain paintings by Rubens, Aivazovsky and Napoleon Orda with six destination pages, The Portal emblem, a 23-icon SVG set and a streamlined enquiry flow.",
+				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
+				"result": "Statically pre-rendered multi-page site in RU, BE and EN complete with print-ready brand assets and full local business data.",
+				"metric": "6 destinations · 3 languages"
+			},
+			{
+				"name": "Accounting Consultation",
+				"category": "Website · Accounting",
+				"year": "2026",
+				"kind": "live",
+				"liveUrl": "https://accounting-volkovysk.vercel.app",
+				"summary": "Trilingual website for an accounting and tax consultation practice in Volkovysk with a BYN fee calculator and Belarus tax calendar.",
+				"challenge": "Translate the practice’s signature yellow-and-black street signboard into a crisp digital hub for sole proprietors and companies under Belarusian tax regimes.",
+				"solution": "Signal Ledger visual system with daylight and night modes, six bookkeeping & tax directions, an interactive monthly BYN estimator, filterable statutory tax calendar (IMNS, FSZN, e-VAT) and zero-backend consultation brief.",
+				"stack": ["Next.js", "TypeScript", "next-intl", "BYN Calculator"],
+				"result": "27 statically pre-rendered pages across RU, BE and EN with live BYN pricing and 10 statutory Belarusian filing deadlines.",
+				"metric": "10 tax deadlines · BYN calculator"
+			},
+			{
 				"name": "Tourist Volkovysk",
 				"category": "Social · Heritage",
 				"year": "2026",

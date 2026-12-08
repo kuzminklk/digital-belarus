@@ -88,6 +88,16 @@ SOURCES = {
         "path": "/tmp/noctra-src/2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg",
         "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg",
     },
+    # Rubens travel agency case: Peter Paul Rubens, Landscape with a Rainbow (PD).
+    "rubens": {
+        "path": str(WORLD / "rubens" / "public" / "art" / "hero-1600.jpg"),
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Rubens_Peter_Paul_-_Landscape_with_a_Rainbow.jpg",
+    },
+    # Accounting Consultation Volkovysk case: Signal Ledger signboard graphic.
+    "accounting-volkovysk": {
+        "path": str(WORLD / "legal-consultation" / "public" / "og" / "og-ru.png"),
+        "url": None,
+    },
     # Tourist Volkovysk case: Swedish Hill in Volkovysk (CC BY-SA 3.0 by Валацуга).
     "tourist-volkovysk": {
         "path": str(WORLD / "tourist-volkovysk" / "public" / "images" / "places" / "swedish-hill-1200.jpg"),
@@ -377,6 +387,59 @@ def save_pixel_case(
     )
 
 
+def save_accounting_case(
+    *,
+    name: str,
+    source_key: str,
+    grid: tuple[int, int] = (240, 180),
+    upscale: int = 5,
+    colors: int = 16,
+) -> None:
+    """Mount the 1200x630 Signal Ledger signboard cleanly into a 1200x900 4:3 pixel plate."""
+    source = Image.open(ensure_source(source_key)).convert("RGB")
+    canvas = Image.new("RGB", (1200, 900), (11, 11, 12))
+    draw = ImageDraw.Draw(canvas)
+    # Match the subtle dark architectural ledger grid across top & bottom bands.
+    grid_colour = (24, 24, 26)
+    for x in range(0, 1200, 48):
+        draw.line([(x, 0), (x, 900)], fill=grid_colour, width=1)
+    for y in range(0, 900, 48):
+        draw.line([(0, y), (1200, y)], fill=grid_colour, width=1)
+
+    # Paste main signboard body centered vertically and anchor hazard stripe at bottom.
+    body = source.crop((0, 0, 1200, 600))
+    stripe = source.crop((0, 604, 1200, 630))
+    canvas.paste(body, (0, 126))
+    canvas.paste(stripe, (0, 874))
+
+    small = ImageEnhance.Sharpness(canvas).enhance(1.15).resize(grid, Image.LANCZOS)
+    palette_img = small.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    width, height = grid
+    src_pixels = small.load()
+    dithered = Image.new("RGB", grid)
+    dst_pixels = dithered.load()
+    for y in range(height):
+        bayer_row = BAYER_4X4[y & 3]
+        for x in range(width):
+            offset = int((bayer_row[x & 3] / 16.0 - 0.5) * 10)
+            r, g, b = src_pixels[x, y]
+            dst_pixels[x, y] = (
+                0 if r + offset < 0 else (255 if r + offset > 255 else r + offset),
+                0 if g + offset < 0 else (255 if g + offset > 255 else g + offset),
+                0 if b + offset < 0 else (255 if b + offset > 255 else b + offset),
+            )
+    quantized = dithered.quantize(palette=palette_img, dither=Image.Dither.NONE)
+    output = quantized.resize((width * upscale, height * upscale), Image.NEAREST)
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"{name}.png"
+    output.save(path, optimize=True)
+    size_kb = path.stat().st_size / 1024
+    print(
+        f"{name:22s} {width * upscale}x{height * upscale}  "
+        f"grid {width}x{height} x{upscale}  {colors}c-plate  {size_kb:.0f} KB"
+    )
+
+
 # ---------------------------------------------------------------------------
 # PraBot — pixel-art Telegram chat, drawn in 1:1 pixel blocks, no photograph.
 # ---------------------------------------------------------------------------
@@ -622,6 +685,19 @@ def main() -> None:
         )
 
     # Case covers: 16-colour Bayer-dithered pixel art (240x180 grid x5 = 1200x900).
+    if wanted("case-rubens"):
+        save_pixel_case(
+            name="case-rubens",
+            source_key="rubens",
+            crop=(100, 0, 1500, 1050),
+            colors=16,
+        )
+    if wanted("case-accounting-volkovysk"):
+        save_accounting_case(
+            name="case-accounting-volkovysk",
+            source_key="accounting-volkovysk",
+            colors=16,
+        )
     if wanted("case-tourist-volkovysk"):
         save_pixel_case(
             name="case-tourist-volkovysk",
