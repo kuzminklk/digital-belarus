@@ -57,8 +57,8 @@ function subscribe(callback: () => void): () => void {
 }
 
 function PixelThemeGlyph({theme}: {theme: Theme}) {
-	if (theme === 'dark') {
-		/* Crisp 14x14 pixel sun (switches to daylight) */
+	if (theme === 'light') {
+		/* Crisp 14x14 pixel sun (active daylight theme) */
 		return (
 			<svg
 				className={styles.glyph}
@@ -83,7 +83,7 @@ function PixelThemeGlyph({theme}: {theme: Theme}) {
 		);
 	}
 
-	/* Crisp 14x14 pixel crescent moon (switches to night) */
+	/* Crisp 14x14 pixel crescent moon (active night theme) */
 	return (
 		<svg
 			className={styles.glyph}
