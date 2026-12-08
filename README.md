@@ -34,7 +34,7 @@ Version control: Git, GitHub
 
 ### Path
 
-Built with DeepSeek Harness and an Agent Team (lead, designer, frontend, content, deployment).
+Initially built with DeepSeek Harness (`DeepSeek V4.1 Flash (Max)`) and an Agent Team (lead, designer, frontend, content, deployment), then extended in Antigravity (`Gemini 4 Neon (High)`).
 
 1. Defined the studio positioning, services, packages, cases and FAQ based on the "website, bots and AI for local business" model
 2. Built the first observatory identity and launched the trilingual site
