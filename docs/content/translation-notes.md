@@ -22,7 +22,7 @@ Rules:
 1. **Russian is the source catalogue.** Every key is authored in `ru.json` first; `be` and `en`
    are complete translations — no partial locales, no runtime fallback, no untranslated strings.
 2. **Every locale is first-class.** A visitor must be able to read the entire site (landing page,
-   services hub and the ten service pages, work hub and the eight case pages, pricing, calculator,
+   services hub and the ten service pages, work hub and the ten case pages, pricing, calculator,
    studio, FAQ, contact, case dialogs, form errors, privacy page, 404) in their language without
    losing meaning.
 3. **Translations are adaptations.** Belarusian and English copy must read as if written natively for
@@ -62,6 +62,9 @@ Sync history:
   `social`), added `pricing.calculator.scales` (`regional` `0.75×`, `minsk` `1.0×`, `growth` `1.3×`),
   aligned all 10 `pricing.calculator.types` 1-to-1 with `SERVICE_SLUGS`, updated `nav.pricing`,
   `faq.items[0]`, `contact.form` budget brackets, and `pages.pricing` / `pages.calculator`.
+- **9 December 2026 (v3.2)** — added two new live portfolio entries (`Рубенс` / `Рубенс` / `Rubens`
+  and `Бухгалтерские услуги` / `Бухгалтарскія паслугі` / `Accounting Consultation`) bringing
+  `cases.items` to 10 entries across all three locales.
 
 If `ru.json` changes again, repeat the workflow above.
 
@@ -90,14 +93,14 @@ The three files are **structurally identical** and must stay that way:
 
 Explicit, documented exceptions where values differ between locales:
 
-| Key                                                   | ru                                                                                   | be                                                                                | en                                                                            | Why                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------- |
-| `common.brand`                                        | Цифровая Беларусь                                                                    | Цыфровая Беларусь                                                                 | Digital Belarus                                                               | Brand localization                                  |
-| `common.brandShort`                                   | `ЦБ`                                                                                 | `ЦБ`                                                                              | `DB`                                                                          | Brand abbreviation may be localized (Lead decision) |
-| `meta.*`, all prose                                   | RU                                                                                   | BE                                                                                | EN                                                                            | Translation                                         |
-| `pricing` price strings, `contact.form.budgetOptions` | `2 500`                                                                              | `2 500`                                                                           | `2,500`                                                                       | Locale number formatting                            |
-| `privacy.updated`                                     | 26 ноября 2026                                                                       | 26 лістапада 2026                                                                 | 26 November 2026                                                              | Date formatting                                     |
-| project names                                         | Ясна, Спадчына, ПраБот, Туристический Волковыск, Счастливые люди, День Ночь, Reforma | Ясна, Спадчына, ПраБот, Турыстычны Ваўкавыск, Шчаслівыя людзі, Дзень Ноч, Reforma | Yasna, Spadchyna, PraBot, Tourist Volkovysk, Happy People, Day Night, Reforma | Localised / transliterated project titles           |
+| Key                                                   | ru                                                                                                                 | be                                                                                                               | en                                                                                                             | Why                                                 |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `common.brand`                                        | Цифровая Беларусь                                                                                                  | Цыфровая Беларусь                                                                                                | Digital Belarus                                                                                                | Brand localization                                  |
+| `common.brandShort`                                   | `ЦБ`                                                                                                               | `ЦБ`                                                                                                             | `DB`                                                                                                           | Brand abbreviation may be localized (Lead decision) |
+| `meta.*`, all prose                                   | RU                                                                                                                 | BE                                                                                                               | EN                                                                                                             | Translation                                         |
+| `pricing` price strings, `contact.form.budgetOptions` | `2 500`                                                                                                            | `2 500`                                                                                                          | `2,500`                                                                                                        | Locale number formatting                            |
+| `privacy.updated`                                     | 26 ноября 2026                                                                                                     | 26 лістапада 2026                                                                                                | 26 November 2026                                                                                               | Date formatting                                     |
+| project names                                         | Рубенс, Бухгалтерские услуги, Туристический Волковыск, Счастливые люди, День Ночь, Reforma, Ясна, Спадчына, ПраБот | Рубенс, Бухгалтарскія паслугі, Турыстычны Ваўкавыск, Шчаслівыя людзі, Дзень Ноч, Reforma, Ясна, Спадчына, ПраБот | Rubens, Accounting Consultation, Tourist Volkovysk, Happy People, Day Night, Reforma, Yasna, Spadchyna, PraBot | Localised / transliterated project titles           |
 
 > The current parity script (`scripts/check-i18n.mjs`) compares structure, numeric/boolean literals,
 > ICU placeholder names and empty-string rules, but not prose values, so `ЦБ` vs `DB` passes as-is.

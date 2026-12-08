@@ -2,7 +2,7 @@
 
 ## Goal
 
-Maintain and extend «Цифровая Беларусь» — a trilingual (ru, be, en) site for a digital services and technology studio in Minsk. It builds websites, Telegram bots, AI assistants, e-commerce and automation for businesses, and also takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a statically rendered multi-page site: home, services hub + ten service pages, cases hub + eight case pages, pricing, calculator, studio, FAQ, contact and privacy. No backend or customer data storage.
+Maintain and extend «Цифровая Беларусь» — a trilingual (ru, be, en) site for a digital services and technology studio in Minsk. It builds websites, Telegram bots, AI assistants, e-commerce and automation for businesses, and also takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a statically rendered multi-page site: home, services hub + ten service pages, cases hub + ten case pages, pricing, calculator, studio, FAQ, contact and privacy. No backend or customer data storage.
 
 ## Stack
 
@@ -48,7 +48,7 @@ python3 scripts/generate-brand-assets.py  # regenerate favicon/app icons
 - Sections alternate primary (`--bg`) and paper alternation (`--bg-alt` via `.on-paper`) surfaces. Use semantic CSS tokens (`--bg`, `--fg`, `--fg-dim`, `--muted`, `--accent`, `--accent-text`, `--accent-ink`) instead of hardcoded colours.
 - Display headings use the generated pixel-serif masks through `PixelType` / `SectionHeading` `typeName`; never substitute a smooth display font or letter-spaced serif text.
 - Interface and body copy use Handjet (pixel mono), uppercase for labels/buttons/navigation, sentence case for paragraphs. Body sizes ~17–19 px, line-height 1.5–1.6.
-- Imagery is 1-bit dithered pixel art (`--raw-paper` / `--plate-bg` frames). Never add stock photos, gradients, glow, soft shadows or rounded cards. Use 0–2 px corners, 1 px hairlines.
+- Imagery is generated pixel art (`--raw-paper` / `--plate-bg` frames): 1-bit dithered observatory plates (`hero-lunar*`, `atlas*`), a 4-tone yellow-spiced founder portrait (`portrait*`), and 16-colour Bayer-dithered pixel-art case covers (`case-*`). Never add stock photos, gradients, glow, soft shadows or rounded cards. Use 0–2 px corners, 1 px hairlines.
 - The pixel stamp (square + opposing pixel star) is the only logo. Decorative SVG is `aria-hidden`.
 - Motion is restrained: reveal fades, a short underline draw, the tiny scroll cue. Respect `prefers-reduced-motion`.
 
