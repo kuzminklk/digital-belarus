@@ -77,6 +77,8 @@ Use the actual harness and model that produced the commit, placing effort/tier a
 - Plan/execute (orchestrated) runs: `Agent: Antigravity` / `Model: Gemini 4 Neon (High, Orchestrator)`
 - Plain model IDs when no qualifier applies: `Agent: Claude Code` / `Model: claude-sonnet-4-5`
 
+Keep effort/tier qualifiers in parentheses (e.g. `(Max)`, never `Flash Max`). `Orchestrator` is reserved for Antigravity plan/execute runs and is never added to DeepSeek Harness trailers.
+
 Add them with:
 
 ```bash
