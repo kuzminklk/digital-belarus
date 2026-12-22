@@ -13,7 +13,7 @@ secret values** — credentials live outside the repository (see [Authentication
   root directory is the repository root (`./`). The parent monorepo path
   `web/digital-belarus` is _not_ used as a Vercel root directory (see
   [Root directory](#root-directory)).
-- **Status (2026-12-23): v4 "Observatory, Edited" live.** `main` is pushed (v4 code commit `f95b374`; docs follow), the Vercel project
+- **Status (2026-12-23): v4 "Observatory, Edited" live.** `main` is pushed (v4 code commit `f95b374`; docs/QA commit `57805ec` on top), the Vercel project
   `digital-belarus` (`prj_jua02NLjr9ebxOy1y25nY52QdavS`, framework Next.js) was created in
   team `kuzminklk-projects`, the GitHub repository is connected as the project's Git source
   (production branch `main`), and production deployment `dpl_BD4JnUfyfWDyqNafYC1Bv84ftUqa`
@@ -161,7 +161,7 @@ fresh environments.
 
 ### Option A — GitHub integration + push (recommended, token-free)
 
-1. Ensure `main` is pushed (done for this project; v4 code `f95b374`):
+1. Ensure `main` is pushed (done for this project; v4 code `f95b374`, docs `57805ec`):
 
     ```bash
     cd web/digital-belarus
