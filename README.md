@@ -2,7 +2,7 @@
 
 ### Description
 
-«Цифровая Беларусь» is the website of an independent, founder-led engineering studio in Minsk. It builds websites, Telegram bots, AI assistants and automation for Belarusian businesses — and takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a fast statically pre-rendered multi-page site in Russian, Belarusian and English: a short editorial home, full service and price pages, 13 honestly labelled demo projects, a transparent calculator and a brief handed off to Telegram.
+«Цифровая Беларусь» is the website of an independent, founder-led engineering studio in Minsk. It builds websites, Telegram bots, AI assistants and automation for Belarusian businesses — and takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a fast statically pre-rendered multi-page site in Russian, Belarusian and English: a short editorial home, full service and price pages, 13 honestly labelled demo projects, a transparent calculator, a brief handed off to Telegram, and a public image-credits page. Contact: kuzminkdk@gmail.com · +375 29 850-79-80 · @kuzminklk.
 
 The visual language is a warm observatory in two modes — **Night Ink** (`#12100d` / `#ebe2d1`) and **Daylight Paper** (`#f5efe2` / `#e6dcc8` / `#12100d`) — seasoned with one restrained **solar-yellow** spice accent (`#f0c419`, paired with burnished ochre `#7a5600` for light-surface text), pixel-serif display masks generated from Cormorant Garamond, Handjet pixel mono for interface and body copy, 1-bit dithered observatory plates (NASA lunar photography, archival star charts), a solar-yellow spiced founder portrait, and 16-colour Bayer-dithered pixel-art portfolio covers. Belarus is present through the pixel rushnyk mark, ornament rules and Minsk/53.9006°N read-outs.
 
@@ -47,6 +47,7 @@ Initially built with DeepSeek Harness (`DeepSeek V4.1 Flash (Max)`) and an Agent
 9. **v3.1 pricing & toolkit alignment:** unified the tier cards and interactive estimator into one regional/scale pricing model (`−25%` for small local businesses outside Minsk, `1.0×` standard, `1.3×` complex, `0 BYN` pro bono) with 2026 Belarusian BYN rates, and expanded the studio toolkit from six to ten services
 10. **v3.2 pixel-art upgrade & 10 cases:** aligned `ThemeSwitcher` to display the active theme icon and label, upgraded all project covers to 16-colour Bayer-dithered pixel art, added solar-yellow spice to the founder portrait, and expanded the portfolio to ten cases with Rubens and Accounting Consultation
 11. **v4 "Observatory, Edited" reset:** reviewed the project against the private business research (regional small-business focus, no paid proof yet, future LLC → government → own products path) and the sibling reduction lessons; cut the home from 11 sections / 19,768 px to five parts / 6,892 px, added Tavkor Plus, Mell and Ох Брови as demo projects, replaced live/social/concept labels and case dialogs with honest demo labels and case-page links, removed page kickers and inherited indices, separated the base price list (`/pricing`) from the calculator (`/calculator`), fixed the back-to-top link and theme/calculator accessibility, and rewrote key copy in a founder-led voice
+12. **v4.1 contact and credits:** published the founder's real phone (`+375 29 850-79-80`) and e-mail (`kuzminkdk@gmail.com`) on `/contact`, in the footer and in `ProfessionalService` JSON-LD; updated the privacy policy for e-mail/phone correspondence; moved the full image credits to a public `/credits` page and replaced the long footer string with the two required CC BY-SA credits plus a link to that page
 
 ### Pages
 
@@ -69,7 +70,7 @@ Every portfolio item is currently a **demo project**: 10 from the internal proje
 ### To-dos
 
 - Deliver the first paid projects and publish real commercial cases (with permission); replace demo-only proof project by project
-- Add real phone, e-mail, legal details/УНП and a `.by` domain when they exist — never invent them
+- Add legal details/УНП and a `.by` domain when they exist — never invent them (phone and e-mail are now published)
 - Move toward the vision in [positioning](docs/design/positioning.md): LLC when clients or tenders require it, then business/government work and own products
 - Add automated visual regression and Lighthouse checks to CI
 - Wire the brief form to a serverless Telegram delivery endpoint (optional; the current flow uses a safe client-side handoff)
@@ -164,7 +165,7 @@ The user-facing content is Russian, Belarusian and English; code, comments and d
 
 ## Credits
 
-Design direction adapted from the [NOCTRA Observatory website concept](https://www.behance.net/gallery/248063485/NOCTRA-Observatory-Website-Design-UXUI); the early content structure was inspired by [Volga Digital](https://volga-digital.ru/) and was restructured in v4 around the studio's own research and positioning ([positioning](docs/design/positioning.md), [ADR 0013](docs/decisions/0013-honest-demo-portfolio-and-founder-led-positioning.md), [ADR 0014](docs/decisions/0014-home-reset-and-editorial-restraint.md)). Imagery: NASA Apollo 17 (public domain), Cellarius _Atlas Coelestis_ (public domain), CC0 and CC BY-SA 4.0 sources plus project photography from the studio's demo sites, all documented in [docs/design/image-credits.md](docs/design/image-credits.md). Typefaces: Cormorant Garamond and Handjet, SIL Open Font License. Founder portrait: the founder's own photograph.
+Design direction adapted from the [NOCTRA Observatory website concept](https://www.behance.net/gallery/248063485/NOCTRA-Observatory-Website-Design-UXUI); the early content structure was inspired by [Volga Digital](https://volga-digital.ru/) and was restructured in v4 around the studio's own research and positioning ([positioning](docs/design/positioning.md), [ADR 0013](docs/decisions/0013-honest-demo-portfolio-and-founder-led-positioning.md), [ADR 0014](docs/decisions/0014-home-reset-and-editorial-restraint.md)). Imagery: NASA Apollo 17 (public domain), Cellarius _Atlas Coelestis_ (public domain), CC0 and CC BY-SA 4.0/3.0 sources plus project photography from the studio's demo sites, all documented in [docs/design/image-credits.md](docs/design/image-credits.md) and on the public `/credits` page; the footer keeps a compact CC BY-SA attribution line linking there. Typefaces: Cormorant Garamond and Handjet, SIL Open Font License. Founder portrait: the founder's own photograph.
 
 ## License
 

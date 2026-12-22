@@ -120,7 +120,7 @@ The current display set:
 | `footer.brand`                             | 98        | 7     | oversized footer wordmark                                                                   |
 | `page.privacy`, `page.notFound`            | 52 / 58   | 2 / 3 | inner pages; narrower mobile variants                                                       |
 
-The current manifest carries **50 entries per locale** (some legacy `section.*` and `page.*` masks are kept for future reuse even though hubs no longer render section headings). Generated masks are committed assets: run `python3 scripts/generate-pixel-type.py` after any heading copy change, for all three locales.
+The current manifest carries **51 entries per locale** (some legacy `section.*` and `page.*` masks are kept for future reuse even though hubs no longer render section headings). Generated masks are committed assets: run `python3 scripts/generate-pixel-type.py` after any heading copy change, for all three locales.
 
 ### Rendering the mask
 

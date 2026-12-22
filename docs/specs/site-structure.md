@@ -40,12 +40,13 @@ Keep every route statically generated across three locales while giving each pag
 8. `/services` lists base Minsk prices; the regional −25% is explained on `/pricing`, `/services` and every service detail aside.
 9. All routes have locale-specific metadata, canonical URLs, hreflang alternates and sitemap entries: 32 paths × 3 locales = **96 URLs**.
 10. Back-to-top uses a layout `#top` sentinel (not the fixed header); theme, locale and mobile menu state are preserved across pages.
+11. `/credits` renders the structured record in `src/content/credits.ts`: CC BY-SA cards (work, author, source, licence, changes, adaptation licence), public-domain/CC0, demo-project, studio, typeface and code records. The footer links to it and keeps only the CC BY-SA credit summary.
 
 ## Acceptance
 
-- [x] All 96 URLs return 200 for ru/be/en with the correct `lang`, title, canonical, hreflang and one h1.
+- [x] All 99 URLs return 200 for ru/be/en with the correct `lang`, title, canonical, hreflang and one h1.
 - [x] Unknown service/case slugs return 404 with the localized not-found page.
-- [x] Sitemap lists all 32 paths in all three locales.
+- [x] Sitemap lists all 33 paths in all three locales.
 - [x] Header/footer navigation and active states work from every page.
 - [x] No horizontal overflow at 390 px or 1440 px on any route.
 - [x] axe-core WCAG 2.1 AA: 0 violations on all 32 Russian routes and 20 sampled BE/EN routes.

@@ -21,7 +21,7 @@ A visitor should understand who the studio is, see its strongest work, learn the
 4. The home page does **not** show the full services list, process, case dialogs/filters, full pricing table, calculator, FAQ or contact form. Those live on their hubs.
 5. The fixed header exposes the logo, five hub links (Services, Projects, Prices, Studio, FAQ), RU/BE/EN switcher, theme switcher, primary Contact CTA and mobile menu; it stays solid in both themes with a thin scroll-progress line.
 6. Every case opens `/cases/{slug}`; no modal dialog duplicates the case page. Every price row opens its service page.
-7. The footer repeats navigation, services, contacts, language switching, legal link, image credits and a working back-to-top anchor (`#top`).
+7. The footer repeats navigation, services and contacts (including the published phone and e-mail), language switching, links to `/credits` and `/privacy`, a compact CC BY-SA attribution line linking to `/credits`, and a working back-to-top anchor (`#top`).
 8. A 404 page and a localized privacy page exist in all locales.
 
 ## Content

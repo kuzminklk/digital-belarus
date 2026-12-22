@@ -13,7 +13,7 @@ secret values** — credentials live outside the repository (see [Authentication
   root directory is the repository root (`./`). The parent monorepo path
   `web/digital-belarus` is _not_ used as a Vercel root directory (see
   [Root directory](#root-directory)).
-- **Status (2026-12-23): v4 "Observatory, Edited" live.** `main` is pushed (v4 code commit `f95b374`; docs/QA commit `57805ec` on top), the Vercel project
+- **Status (2026-12-23): v4.1 live.** `main` is pushed (v4.1 commits `30f3ef0` contact details, `f56939f` credits page; v4 code `f95b374`), the Vercel project
   `digital-belarus` (`prj_jua02NLjr9ebxOy1y25nY52QdavS`, framework Next.js) was created in
   team `kuzminklk-projects`, the GitHub repository is connected as the project's Git source
   (production branch `main`), and production deployment `dpl_BD4JnUfyfWDyqNafYC1Bv84ftUqa`
@@ -124,13 +124,13 @@ required for command-line deploys, rollbacks and automation.
 
 ## Live deployment
 
-Production was deployed and verified for v4 on 2026-12-23; the previous v2.1 deployment was verified 2026-11-26.
+Production was deployed and verified for v4.1 on 2026-12-23 (99 URLs, axe 0); the previous v4/v2.1 deployments were verified 2026-12-23 and 2026-11-26.
 
 | Item                | Value                                                                                                                                                                                                                  |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Project             | `digital-belarus` — `prj_jua02NLjr9ebxOy1y25nY52QdavS`, team `kuzminklk-projects`                                                                                                                                      |
 | Deployment          | `dpl_BD4JnUfyfWDyqNafYC1Bv84ftUqa` — **READY**, target `production`, source `git` (triggered through the `production-main` deploy hook, which builds the latest commit of `main` from the connected GitHub repository) |
-| Deployed commit     | `f95b374` — "feat(v4): reset home, portfolio and pricing around honest demo work" (`main`); v2.1 deployments `489567f`, `30ccb72`, `77bb5ba`                                                                           |
+| Deployed commit     | `30f3ef0` (contacts) + `f56939f` (credits) + docs — v4.1; v4/v2.1 deployments `f95b374`, `57805ec`, `489567f`, `30ccb72`, `77bb5ba`                                                                                    |
 | Canonical URL       | **<https://digital-belarus.vercel.app>** (project production domain)                                                                                                                                                   |
 | All aliases         | `digital-belarus.vercel.app`, `digital-belarus-kuzminklk-projects.vercel.app`, `digital-belarus-git-main-kuzminklk-projects.vercel.app`                                                                                |
 | Immutable build URL | `digital-belarus-qykf5vq4k-kuzminklk-projects.vercel.app`                                                                                                                                                              |
@@ -161,7 +161,7 @@ fresh environments.
 
 ### Option A — GitHub integration + push (recommended, token-free)
 
-1. Ensure `main` is pushed (done for this project; v4 code `f95b374`, docs `57805ec`):
+1. Ensure `main` is pushed (done for this project; v4.1 code `30f3ef0`/`f56939f`):
 
     ```bash
     cd web/digital-belarus

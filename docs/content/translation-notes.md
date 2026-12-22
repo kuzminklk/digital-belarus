@@ -1,6 +1,6 @@
 # Translation notes — «Цифровая Беларусь»
 
-Status: complete (home reset, demo portfolio + multi-page routes)
+Status: complete (home reset, contact, credits and privacy update + multi-page routes)
 Owner: content
 Related: [i18n spec](../specs/i18n.md) | [ADR 0002](../decisions/0002-next-intl-three-locales.md) | [ADR 0003](../decisions/0003-message-catalogs-as-content.md)
 
@@ -23,7 +23,8 @@ Rules:
    are complete translations — no partial locales, no runtime fallback, no untranslated strings.
 2. **Every locale is first-class.** A visitor must be able to read the entire site (home page,
    services hub and the ten service pages, work hub and the thirteen case pages, pricing, calculator,
-   studio, FAQ, contact, form errors, privacy page, 404) in their language without losing meaning.
+   studio, FAQ, contact, form errors, privacy page, credits page, 404) in their language without
+   losing meaning.
 3. **Translations are adaptations.** Belarusian and English copy must read as if written natively for
    the studio: same facts, same promises, same level of detail, but natural syntax and rhythm.
    Do not shorten away meaningful detail; do not add claims that are not in `ru.json`.
@@ -76,7 +77,15 @@ Sync history:
 - **23 December 2026 (v4 follow-up)** — Lead corrected the three case `result` lines that still
   claimed live status (`tourist-volkovysk`, `yasna`, `central-park`); mirrored verbatim in be/en
   (`Дэманстрацыйны сацыяльны праект.` / "A demo social project.", `Дэма-праект.` / "A demo
-  project.", and the demo-site sentence for `central-park`).
+  project.", and the demo-site sentence for `central-park`). The same follow-up brought `cases.intro`
+  and the `spadchyna` / `prabot` results into the demo framing, and `ru.json` is now Prettier-clean.
+- **23 December 2026 (v4.1 — contact channels, privacy update and credits page)** — published the
+  founder's phone and e-mail in `contact.intro` and `pages.contact.intro` (kept identical),
+  `contact.channels.phoneLabel` / `emailLabel`, the three `contact.form.*` fallback strings and
+  `privacy.*`; added `footer.creditsLink`, `pages.credits.*` and the new `credits` namespace for
+  `/credits`; refreshed `privacy.updated` (23 December 2026), `privacy.intro`,
+  `privacy.sections[0,3,4,5].body` for phone/e-mail/Gmail and processors. A Lead follow-up added
+  `credits.fields.work` (`Произведение` / `Твор` / "Work") at the end of `fields`.
 
 If `ru.json` changes again, repeat the workflow above.
 
@@ -91,7 +100,8 @@ The three files are **structurally identical** and must stay that way:
 - identical `pages.*` and `servicePages.*` vocabulary: every route has a title/intro pair, and the
   shared labels (`openCase`, `openService`, `otherServices`, `otherCases`, `allServices`, `allCases`,
   `included`, `priceFrom`, `regionalNote`, `termLabel`, `whatNext`, `startProject`, `ctaIntro`,
-  eyebrow labels) are reused across pages rather than duplicated;
+  eyebrow labels) are reused across pages rather than duplicated; `pages.credits` carries the
+  `/credits` title/intro pair;
 - identical values for language-independent data:
     - `id`, `icon`, `kind`, `year`, `slug`, `index`, `num`, `code`;
     - `liveUrl`, `telegram`, `telegramUrl`, `githubUrl`, `personalUrl`, `coordinates`;
@@ -99,8 +109,12 @@ The three files are **structurally identical** and must stay that way:
     - numeric `multiplier`, `price` and `days` fields in `pricing.calculator`;
     - stack/tag product names (`Next.js`, `TypeScript`, `LLM`, `RAG`, `CRM`, …);
     - `cases.items[].kind` is `demo` for all 13 items; `mission.pillars[2].code` is `03 / TASTE`;
-- identical ICU placeholders: `{year}` in `footer.rights` and
-  `{days, plural, …}` in `pricing.calculator.term`;
+    - published contact identifiers `kuzminkdk@gmail.com`, `+375 29 850-79-80`, `@kuzminklk` and
+      `kuzminklk` (mirrored from `src/lib/site.ts`);
+    - standard licence and copyright labels in `credits.licenses.*`: `CC0 1.0`, `CC BY-SA 4.0`,
+      `CC BY-SA 3.0`, `© Digital Belarus`, `SIL Open Font License 1.1`;
+- identical ICU placeholders: `{year}` in `footer.rights`, `{days, plural, …}` in
+  `pricing.calculator.term`, and `{license}` in `credits.adaptationLicense`;
 - preserved intentional empty strings: `cases.items[].liveUrl` is empty **by contract** for
   `spadchyna` and `prabot` (no public deployment URL yet), not missing copy;
 - `cases.items[].slug` must match `CASE_SLUGS` in `src/content/pages.ts`. The three new items are
@@ -115,8 +129,8 @@ Explicit, documented exceptions where values differ between locales:
 | `common.brandShort`                                   | `ЦБ`                                                                                                                                            | `ЦБ`                                                                                                                                          | `DB`                                                                                                                                        | Brand abbreviation may be localized (Lead decision)                                           |
 | `meta.*`, all prose                                   | RU                                                                                                                                              | BE                                                                                                                                            | EN                                                                                                                                          | Translation                                                                                   |
 | `pricing` price strings, `contact.form.budgetOptions` | `2 500`                                                                                                                                         | `2 500`                                                                                                                                       | `2,500`                                                                                                                                     | Locale number formatting                                                                      |
-| `privacy.updated`                                     | 26 ноября 2026                                                                                                                                  | 26 лістапада 2026                                                                                                                             | 26 November 2026                                                                                                                            | Date formatting                                                                               |
-| project names                                         | Рубенс, Бухгалтерские услуги, Туристический Волковыск, Счастливые люди, День Ночь, Reforma, Ясна, Спадчына, ПраБот, Тавкор Плюс, Mell, Ох Брови | Рубенс, Бухгалтарскія паслугі, Турыстычны Ваўкавыск, Шчаслівыя людзі, Дзень Ноч, Reforma, Ясна, Спадчына, ПраБот, Таўкар Плюс, Mell, Ох Бровы | Rubens, Accounting Consultation, Tourist Volkovysk, Happy People, Day Night, Reforma, Yasna, Spadchyna, PraBot, Tavkor Plus, Mell, Oh Brovi | Localised / transliterated project titles; demo brands follow the live project sites (see §9) |
+| `privacy.updated`, `credits.updated`                  | 23 декабря 2026                                                                                                                                 | 23 снежня 2026                                                                                                                                | 23 December 2026                                                                                                                            | Date formatting                                                                               |
+| project names                                         | Рубенс, Бухгалтерские услуги, Туристический Волковыск, Счастливые люди, День Ночь, Reforma, Ясна, Спадчына, ПраБот, Тавкор Плюс, Mell, Ох Брови | Рубенс, Бухгалтарскія паслугі, Турыстычны Ваўкавыск, Шчаслівыя людзі, Дзень Ноч, Reforma, Ясна, Спадчына, ПраБот, Таўкар Плюс, Mell, Ох Брови | Rubens, Accounting Consultation, Tourist Volkovysk, Happy People, Day Night, Reforma, Yasna, Spadchyna, PraBot, Tavkor Plus, Mell, Oh Brovi | Localised / transliterated project titles; demo brands follow the live project sites (see §9) |
 
 > The current parity script (`scripts/check-i18n.mjs`) compares structure, numeric/boolean literals,
 > ICU placeholder names and empty-string rules, but not prose values, so `ЦБ` vs `DB` passes as-is.
@@ -149,9 +163,15 @@ Rules:
 - "Беларусь" stays «Беларусь» in be; in en "Belarus"; the country adjective is «беларускі» (be) —
   note the single `с`, unlike Russian «белорусский», and "Belarusian" (en).
 - **Demo-project names (v4).** `Тавкор Плюс` → be «Таўкар Плюс» → en "Tavkor Plus" (following the
-  project's own localised sites); `Mell` stays `Mell` in all locales; `Ох Брови` → be «Ох Бровы»
-  (Belarusian spelling of `бровы`) → en "Oh Brovi" (the project's Latin brand). The legal form
-  `ООО` in the vision pillar is «ТАА» in be and "LLC" in en.
+  project's own localised sites); `Mell` stays `Mell` in all locales; `Ох Брови` stays «Ох Брови»
+  in be (the live brand spelling, and the only Russian-script `и` left in `be.json` inside a proper
+  name) → en "Oh Brovi" (the project's Latin brand). If strict Belarusian orthography is preferred,
+  «Ох Бровы» is the natural adaptation — confirm with the Lead before changing the brand. The legal
+  form `ООО` in the vision pillar is «ТАА» in be and "LLC" in en.
+- **Published contact details (v4.1).** `kuzminkdk@gmail.com`, `+375 29 850-79-80` and `@kuzminklk`
+  are exact, language-independent identifiers; they are mirrored verbatim in ru, be and en (and
+  defined in `src/lib/site.ts`). Never reformat the phone number, translate `e-mail`, or add a
+  different address or handle. `© Digital Belarus` is also kept as-is in every locale.
 
 ## 4. Voice and tone
 
@@ -173,6 +193,10 @@ The studio voice, in all locales:
 - **Honest about limits.** Every portfolio entry is a demo project: label it «Демо-проект» /
   «Дэма-праект» / "Demo project", describe it as demonstration work, and never imply a commercial
   case study or a client testimonial. Estimates remain labelled as estimates.
+- **Contact and privacy channels (v4.1).** Contact strings list phone, e-mail and Telegram verbatim;
+  the form success and error fallbacks must keep the same three channels. The privacy policy keeps
+  the studio's conventional legal "we" (the only place plural studio voice is allowed) and names
+  Telegram, Gmail and the mobile operator as processors.
 - Headings are split into `title` + `titleAccent` (rendered as one display line, accent in italic).
   Always translate them **as a single phrase** and check that concatenation stays grammatical
   (for example ru «Прозрачно, без» + «сюрпризов» → en "Transparent, with no" + "surprises").
@@ -190,7 +214,8 @@ meaning and tone when adapting.
   `хостинг` → **хостынг**, `заказ` → **замова**, `отзыв` → **водгук**, `отчёт` → **справаздача**.
 - Correct orthography everywhere: `ў`, `і`, `ё`; never Russian `и`, `щ`, `ъ`.
   Typographic apostrophe `’` after prefixes and before `е/ё/ю/я/і` (`аб’ём`, `з’яўляцца`, `прэв’ю`,
-  `сузор’е`) — never a straight `'`.
+  `сузор’е`) — never a straight `'`. The only exception for `и` is the proper brand name «Ох Брови»
+  (see §9.2).
 - Direct address uses «вы»; a capital «Вы» appears only at the start of a sentence, exactly as in the
   Russian source.
 - The founder-led first-person voice uses masculine forms: present-tense verbs are ungendered
@@ -205,8 +230,9 @@ meaning and tone when adapting.
 ### English (`en`)
 
 - **British English throughout**: enquiry (not inquiry), catalogue (not catalog), organisation,
-  localise, centre, human-centred, mark-ups, petrol stations, e-mail. Keep one spelling system; do
-  not mix US forms.
+  localise, centre, human-centred, mark-ups, petrol stations, licence (noun; “licensed” as a verb),
+  e-mail. Keep one spelling system; do not mix US forms. The only US spelling kept is inside the
+  official licence name `SIL Open Font License 1.1`.
 - Understated B2B register: precise, confident, active voice. Contractions are allowed sparingly
   ("I don’t", "you’re") — the Russian source is informal-professional, not corporate-stiff.
 - Founder-led voice: use "I" wherever `ru.json` uses «я»; keep "we" only where the Russian source
@@ -330,17 +356,36 @@ check this table first.
 | стартовая цена          | стартавая цана          | starting price              | Minsk base; regions get −25%                                      |
 | ключевые цены           | ключавыя цэны           | key prices                  | Home prices section label (`home.prices.label`)                   |
 | напрямую                | напрамую                | directly                    | «работаю напрямую» / "I work directly"                            |
+| телефон                 | тэлефон                 | phone                       | `contact.channels.phoneLabel`; value stays exact                  |
+| e-mail                  | e-mail                  | e-mail                      | British hyphenated form; `contact.channels.emailLabel`            |
+| изображения и лицензии  | выявы і ліцэнзіі        | images and licences         | Credits page title and footer link (`footer.creditsLink`)         |
+| лицензия                | ліцэнзія                | licence                     | British noun; official licence names stay untranslated (§6)       |
+| общественное достояние  | грамадскі здабытак      | public domain               | CC0/public-domain credits group                                   |
+| атрибуция               | атрыбуцыя               | attribution                 | Required for CC BY-SA sources; list voluntary ones too            |
+| адаптация               | адаптацыя               | adaptation                  | Pixel-art adaptation of a source image                            |
+| произведение            | твор                    | work                        | `credits.fields.work`; title of the underlying work               |
+| дизеринг                | дызерынг                | dithering                   | Bayer dithering in `credits.changes.*`                            |
+| кроп                    | абрэзка                 | crop                        | `credits.changes.*`                                               |
+| обложка                 | вокладка                | cover                       | Case cover art                                                    |
+| шрифты и код            | шрыфты і код            | typefaces and code          | `credits.sections.typefaces`                                      |
+| реестр                  | рэестр                  | register                    | Full credits register linked from the repository                  |
+| репозиторий             | рэпазіторый             | repository                  | GitHub repository link (`credits.repository`)                     |
+| оператор связи          | аператар сувязі         | telecom operator            | Privacy section on third-party processors                         |
 
 ## 6. Technical names kept untranslated
 
 The following are written the same way in all three catalogues (Latin script, original spelling):
 
 - Platforms and products: **Telegram**, **Telegram-бот**, **Viber**, **Mini Apps**,
-  **Telegram Mini App**, **Instagram**, **GitHub**, **QR-код**.
+  **Telegram Mini App**, **Instagram**, **GitHub**, **QR-код**, **Gmail**, **Cormorant Garamond**,
+  **Handjet**.
 - Stack and technology: **Next.js**, **TypeScript**, **JavaScript**, **Python**, **HTML**, **CSS**,
   **CRM**, **LLM**, **RAG**, **LLM/RAG** in the AI context, **Webhooks**, **Dashboard**,
   **E-commerce**, **SEO**, **LQIP**.
-- Data and identifiers: **BYN**, **RU · BE · EN**, `@kuzminklk`, all URLs, all `id` fields.
+- Data and identifiers: **BYN**, **RU · BE · EN**, `@kuzminklk`, `kuzminklk`,
+  `kuzminkdk@gmail.com`, `+375 29 850-79-80`, all URLs, all `id` fields.
+- Licence and copyright names: **CC0 1.0**, **CC BY-SA 4.0**, **CC BY-SA 3.0**, **MIT**,
+  **SIL Open Font License 1.1** (the official name keeps the US `License`), `© Digital Belarus`.
 - Tag `Метрика` is treated as the Metrica analytics product: «Метрыка» (be), "Metrica" (en);
   it is deliberately not expanded to "Yandex Metrica" so the copy makes no vendor claim.
 - "cookies" is a technical term, but Belarusian copy uses the standard localised form **кукі**;
@@ -367,21 +412,27 @@ Additional rules:
   in English, normal Belarusian capitalisation.
 - Use `ё` everywhere it belongs in ru/be; do not substitute `е`.
 - Keep the brand and product capitalisation exactly: Telegram, GitHub, Viber, Next.js, BYN.
+- Keep contact identifiers exact: `+375 29 850-79-80` (with spaces and hyphens), `kuzminkdk@gmail.com`,
+  `@kuzminklk`. Use the official spelling of licence names (`SIL Open Font License 1.1`,
+  `CC BY-SA 4.0`).
 
 ## 8. Numbers, currency, dates, times
 
 - **Thousands separator:** a space in ru and be (`1 500`, `7 900`, `15 000`); a comma in en
   (`1,500`, `7,900`, `15,000`). The numeric values themselves never change.
-- **Currency:** always the ISO code `BYN` after the amount: `ад 2 500 BYN` / "from 2,500 BYN".
-  Never `р.`, `руб.` or `₽`. Tier prices are split across `price` + `pricePrefix` + `currency`
-  because the component renders them; do not fold the currency into `price`.
+- **Currency:** always the ISO code `BYN` after the amount in the same string: `от 1 200 BYN` /
+  `ад 1 200 BYN` / "from 1,200 BYN". Never `р.`, `руб.` or `₽`. The numeric value must match across
+  locales; only the `from` word and the thousands separator change.
 - **Percentages:** `30%`, `70%`, `100%` — no space, no decimal comma differences.
 - **Durations:** `1–2 тыдні` / "1–2 weeks"; `ад 6 тыдняў` / "from 6 weeks"; the calculator formats
   day counts through ICU plural (`1 дзень`, `2 дні`, `5 дзён`; "1 day", "2 days").
-- **Dates:** day + month + year, no comma. ru `26 ноября 2026`, be `26 лістапада 2026`,
-  en `26 November 2026` (British order). Month names are lowercase in ru/be, capitalised in en.
+- **Dates:** day + month + year, no comma. ru `23 декабря 2026`, be `23 снежня 2026`,
+  en `23 December 2026` (British order). Month names are lowercase in ru/be, capitalised in en.
 - **Times:** 24-hour clock, en dash between times, no spaces: `9:00–20:00`.
   Weekdays: `пн–пт` (ru/be), `Mon–Fri` (en).
+- **Phone and e-mail:** published exactly as `+375 29 850-79-80` and `kuzminkdk@gmail.com` in every
+  locale; never regroup the digits, translate `e-mail` or substitute a different address. The
+  clickable `tel:+375298507980` / `mailto:` targets live in `src/lib/site.ts` and code.
 - **Decimal separators:** comma in ru/be, point in en — relevant only if fractional numbers ever
   appear; the current copy has none outside the plural test.
 
@@ -391,15 +442,18 @@ Additional rules:
    locale, and all 13 items are labelled «Демо-проект» / «Дэма-праект» / "Demo project"
    (`cases.demo`, `pages.caseEyebrow`). `cases.note`, `cases.demoNote` and `home.work.note` state
    plainly that the portfolio is demonstration work — not commercial case studies or client reviews —
-   and that paid work will appear as it launches. The `tourist-volkovysk`, `yasna` and `central-park`
-   result lines were rewritten to demo status in the v4 follow-up. The legacy `live`, `social` and
-   `concept` labels and their filter keys remain in the catalogues but are no longer used by the UI.
-2. **Case names.** Belarusian keeps the Cyrillic names «Ясна», «Спадчына», «ПраБот» and «Ох Бровы»;
+   and that paid work will appear as it launches. `cases.intro`, the three former live-status result
+   lines (`tourist-volkovysk`, `yasna`, `central-park`) and the `spadchyna` / `prabot` results were
+   all brought into the demo framing in the v4 follow-up. The legacy `live`, `social` and `concept`
+   labels and their filter keys remain in the catalogues but are no longer used by the UI.
+2. **Case names.** Belarusian keeps the Cyrillic names «Ясна», «Спадчына», «ПраБот» and «Ох Брови»;
    English transliterates them as **Yasna**, **Spadchyna**, **PraBot** and **Oh Brovi** so Latin-script
    readers can search for them. `Тавкор Плюс` follows the project's own sites as «Таўкар Плюс» /
    "Tavkor Plus"; `Mell` is unchanged in all locales. "Central Park" is a proper name and stays
-   unchanged in all locales. Although the live Oh Brovi site displays `ОХ БРОВИ` in every locale, the
-   Belarusian catalogue uses «Ох Бровы» so `be.json` contains no Russian-only `и`.
+   unchanged in all locales. The live Oh Brovi site displays `ОХ БРОВИ` in every locale, and the
+   Belarusian catalogue keeps «Ох Брови» as the brand name — the only Russian-script `и` in
+   `be.json`, inside a proper name. If strict Belarusian orthography is preferred, «Ох Бровы» is the
+   natural adaptation; confirm with the Lead before changing it.
 3. **Volkovysk / Vawkavysk.** «Волковыск» → be «Ваўкавыск» → en "Vawkavysk" (the Belarusian
    romanisation used on English Wikipedia and road signs). The live deployment URL still uses the older
    spelling `central-park-volkovysk.vercel.app`; this is a domain, not copy, so it is untouched.
@@ -479,7 +533,39 @@ Additional rules:
 32. **Asset follow-up.** The home reset changed `meta.description`, `meta.ogAlt`, `hero.*`, `footer.*`,
     `pages.*` intros and service-page intros, and added `home.*` / new `case.*` headings. Open Graph
     images and pixel-type masks are generated from the catalogues and must be refreshed after the
-    copy is frozen (outside content scope).
+    copy is frozen (outside content scope). The v4.1 `/credits` page also needs the `page.credits`
+    mask in all three locales.
+33. **Contact channels and fallbacks (v4.1).** `contact.intro`, `pages.contact.intro` (kept
+    identical to `contact.intro` in each locale), `contact.channels.phoneLabel` / `emailLabel`,
+    `contact.form.successNote` / `successNoteFallback` / `errorGeneric`, `privacy.*`, the footer and
+    `pages.credits` publish `kuzminkdk@gmail.com` and `+375 29 850-79-80` next to `@kuzminklk`.
+    Keep both strings exactly as written in all locales; they mirror `src/lib/site.ts`. The form
+    still composes the message in the browser and opens Telegram — the copy must not imply
+    server-side delivery or storage. Fallback strings name e-mail, phone and Telegram.
+34. **Privacy update (23 December 2026).** `privacy.updated` and `credits.updated` both read
+    23 December 2026. The policy now covers form data, e-mails and calls; processors are Telegram,
+    Gmail and the mobile operator. The privacy page keeps the conventional legal "we" (the only
+    place plural studio voice is allowed); the standard quote/estimate and Russianism rules still
+    apply.
+35. **Credits page namespace.** `credits.*` holds the page copy for `/credits`; facts, names, URLs,
+    licence links and changes live in `src/content/credits.ts` and `docs/design/image-credits.md`.
+    `pages.credits.title/intro` feed metadata; `footer.creditsLink` is the footer link. `fields`
+    labels (`author`, `source`, `license`, `changes`, `adaptation`, `work`) label each record;
+    `work` is the title of the underlying work (`Твор` / "Work").
+36. **Licence wording.** Standard names are never translated: `CC0 1.0`, `CC BY-SA 4.0`,
+    `CC BY-SA 3.0`, `SIL Open Font License 1.1` (official US spelling), `MIT`, `© Digital Belarus`.
+    English uses the British noun "licence" everywhere else (`fields.license`, `licenseLink`,
+    "MIT licence", "licences"). `credits.adaptationLicense` contains the ICU `{license}` placeholder
+    and is rendered for the share-alike covers: ru «…на условиях {license}.», be «…на ўмовах
+    {license}.», en "The adaptation is shared under the {license} licence."
+37. **Share-alike and demo materials.** `credits.notes.shareAlike` states that the two CC BY-SA
+    covers are adapted images (cropped, reduced, 16-colour Bayer dithering) shared under the same
+    licence. `credits.notes.projectMaterials` states that demo-project photographs belong to their
+    owners and no open licence is asserted; the covers are Digital Belarus portfolio adaptations.
+    Do not reword these into a licence grant.
+38. **Footer attribution (v4.1).** The footer keeps only the short CC BY-SA author/licence line plus
+    `footer.creditsLink`; full attribution, sources, licence links, changes and adaptation licences
+    live on `/credits`. Do not re-add the long credit block to the footer.
 
 ## 10. Quality gates
 
@@ -492,7 +578,8 @@ Before marking a content change done:
 2. `python3 -c "import json; json.load(open('messages/be.json')); json.load(open('messages/en.json'))"`
    — strict JSON validity (also run for `ru.json`).
 3. ICU smoke test with FormatJS (the parser behind next-intl): parse and format every string with
-   `{year: 2026, days: 3}`, then verify plural outputs for 1/2/5 days in each locale.
+   `{year: 2026, days: 3, license: 'CC BY-SA 4.0'}`, then verify plural outputs for 1/2/5 days in
+   each locale.
 4. `prettier --check messages/be.json messages/en.json` — the two translated catalogues are
    Prettier-clean (tab indent, 100 columns).
 5. Human review: read the changed string in all three languages next to each other; check the
@@ -547,12 +634,36 @@ Verification results:
 - ICU parse/format with `{year: 2026, days: 3}`: 6 placeholder strings across the catalogues, 0
   errors; plural outputs: ru `1 день / 2 дня / 5 дней`, be `1 дзень / 2 дні / 5 дзён`, en
   `1 day / 2 days`.
-- BE pass: no Russian `и/щ/ъ` characters, no straight quotes or apostrophes, masculine first-person
-  forms checked. EN pass: British-spelling scan clean; "I" used wherever `ru.json` uses «я».
+- BE pass: no Russian `и/щ/ъ` characters outside the proper brand name «Ох Брови» (kept in the
+  committed v4 catalogue, see §9.2), no straight quotes or apostrophes, masculine first-person forms
+  checked. EN pass: British-spelling scan clean; "I" used wherever `ru.json` uses «я».
 - `studio.founderBio`: EN "wrestling" corrected to "sport" to match ru «спортом».
 - Demo-honesty follow-up verified: `tourist-volkovysk`, `yasna` and `central-park` results now say
   demo in all three locales; "живой расчёт тарифа" (`accounting-volkovysk`) and "живой фотоархив"
   (`happy-people`) were left untouched as product features, not project-status claims.
+
+**Pass 4 — contact channels, privacy update and credits page (23 December 2026):**
+
+- Source diff against `HEAD` (`git diff messages/ru.json`): 44 new string leaves and 11 changed
+  leaves, 0 removed (55 paths; `pages.contact.intro` changed together with `contact.intro`). Every
+  one is mirrored in `be.json` and `en.json`; all unchanged
+  BE/EN leaves are identical to `HEAD`.
+- 871 string leaves in each catalogue; `node scripts/check-i18n.mjs` → “i18n catalogs are in sync
+  (ru, be, en; 871 strings)”.
+- Strict JSON parse and `prettier --check messages/be.json messages/en.json` pass; flattened key
+  order matches `ru.json` in both locales, including `credits.fields.work` last in `fields` and the
+  `credits` namespace after `home`.
+- Contact identifiers (`kuzminkdk@gmail.com`, `+375 29 850-79-80`, `@kuzminklk`) appear exactly in
+  every locale where `ru.json` has them; standard licence names (`CC0 1.0`, `CC BY-SA 4.0`,
+  `CC BY-SA 3.0`, `SIL Open Font License 1.1`), `© Digital Belarus` and `MIT` match across locales.
+- ICU parse/format: 9 placeholder strings across the three catalogues (footer year, calculator term,
+  `credits.adaptationLicense`), 0 errors; `{license}` formats as "CC BY-SA 4.0" in all locales;
+  plural outputs unchanged.
+- `npx vitest run` → 15/15 tests pass, including `tests/credits.test.ts` after the `page.credits`
+  masks were generated for ru, be and en.
+- BE audit: no straight quotes or apostrophes; the only Russian `и` is inside the proper brand name
+  «Ох Брови» (see §9.2). EN audit: British spellings (`licence` noun, `e-mail`, `centre`,
+  `catalogue`, `organise`) clean.
 
 ## 11. Source-copy issues reported to the Lead
 
@@ -560,7 +671,7 @@ These problems in `messages/ru.json` were found during the landing-page pass. `r
 Lead's file and was **not** edited by content; the translations use the corrected forms. All three
 copy issues were fixed by the Lead in the 27 November 2026 source update — the list is kept for the
 record. The multi-page copy added in that update introduced no new source issues; the home-reset
-pass added the items in 5 below.
+pass added the items in 5 below, and the v4.1 pass added item 6.
 
 1. FAQ item 9: «Русский, **беларуский** и английский» — should be «белорусский». **Fixed in
    `ru.json`**; be/en use «беларуская» / "Belarusian".
@@ -573,15 +684,14 @@ pass added the items in 5 below.
    in places); the be/en files are Prettier-clean. Run `pnpm format` when convenient so
    `format:check` passes for all three.
 5. **Home-reset pass (23 December 2026)** — reported to the Lead; content did not edit `ru.json`:
-    1. `cases.intro` still reads «Живые коммерческие сайты, социальные инициативы и концепты…» and
-       frames a case as challenge/solution/stack, while `pages.cases.intro`, `cases.note` and all
-       `kind: "demo"` items now present the portfolio as demonstration-only. BE/EN `cases.intro` still
-       mirror the old RU wording because the source did not change.
+    1. `cases.intro` read «Живые коммерческие сайты, социальные инициативы и концепты…» and framed a
+       case as challenge/solution/stack, while `pages.cases.intro`, `cases.note` and all
+       `kind: "demo"` items present the portfolio as demonstration-only. **Fixed in `ru.json`** in
+       the v4 follow-up and mirrored in BE/EN.
     2. Three older case `result` strings said «Живой проект» (`yasna`), «Живой сайт» (`central-park`)
        and «Живой социальный проект» (`tourist-volkovysk`). **Fixed in `ru.json`** in the follow-up
-       and mirrored in BE/EN. Two `result` strings still open with «Концепт:» (`spadchyna`, `prabot`);
-       they were left untouched on the Lead's instruction and remain candidates for a demo wording
-       pass.
+       and mirrored in BE/EN; the two «Концепт:» openings (`spadchyna`, `prabot`) were also changed to
+       «Демо-проект:» and mirrored.
     3. `cases.live`, `cases.social`, `cases.concept` and the `cases.filter*` keys are no longer read by
        the UI (the gallery has no filters); candidates for removal in all three catalogues.
     4. Mixed voice in strings the reset did not touch: `pricing.contexts[2].points[0]` «Делаем
@@ -589,28 +699,56 @@ pass added the items in 5 below.
        `pricing.calculator.disclaimer` «…фиксируем…», plus `process.steps[2]` / `faq.items[5]`
        «согласуем» and `pricing.note` «фиксируем». BE/EN mirror the source as written; a follow-up
        pass could make the founder voice fully consistent.
-    5. Project-name and locale consistency: RU `Тавкор Плюс` vs the live BE site `Таўкар Плюс`; RU
-       `Ох Брови` vs the live EN site "Oh Brovi"; older EN case copy uses "Volkovysk" (`rubens`,
+    5. Project-name and locale consistency: RU `Тавкор Плюс` vs the live BE site `Таўкар Плюс`; RU and
+       BE `Ох Брови` vs the live EN site "Oh Brovi"; older EN case copy uses "Volkovysk" (`rubens`,
        `accounting-volkovysk`, `tourist-volkovysk`) while newer copy uses "Vawkavysk" (§9.3). Content
-       used the localised/live names for the new items, as recorded in §3 and §9.
+       used the localised/live names for the new items and kept «Ох Брови» as the BE brand name, as
+       recorded in §3 and §9.2.
     6. Minor: `ru.json` puts `slug` last in `cases.items[0–9]` and first in `[10–12]`; BE/EN mirror
-       this key order exactly. `ru.json` also remains the only non-Prettier-clean catalogue.
+       this key order exactly. `ru.json` is Prettier-clean as of the v4 follow-up.
+6. **Contact, privacy and credits pass (23 December 2026)** — reported to the Lead; content did not
+   edit `ru.json`:
+    1. `credits.policy` first sentence groups public-domain images and demo-project materials as not
+       requiring mandatory attribution. Demo-project materials are proprietary (`notes.projectMaterials`
+       says no open licence is asserted and owners retain rights); consider clarifying that they are
+       shown with the owners' permission and reuse is not granted, so the sentence is not read as a
+       licence. BE/EN mirror the RU wording.
+    2. `credits.intro` says «Все изображения на сайте — сгенерированная пиксельная графика». The
+       brand mark/favicon are SVG and some generated assets combine type; if strict, say «вся
+       растровая графика» / "all raster imagery". BE/EN currently mirror «выявы» / "images".
+    3. The committed BE catalogue uses «Ох Брови» (with Russian `и`) for `cases.items[12].name`,
+       not «Ох Бровы» as the v4 notes originally recorded; this file now matches HEAD and treats it
+       as a proper-name exception (§9.2). Confirm whether to keep the brand spelling or switch to
+       «Ох Бровы».
+    4. `credits.fields.work` is present in all three catalogues; at review time `credits/page.tsx`
+       loaded `labels.work` but did not render it as a `<dt>` label (title is shown as a heading).
+       Code-side observation, not a copy issue.
+    5. The footer's short CC BY-SA attribution line is hardcoded in `Footer.tsx`, while the link
+       label and full credits copy are in `messages/`; keep both in sync if sources change.
 
 ## 12. Open items
 
 - Native-speaker proofread of `be.json` is recommended before launch. The catalogue follows official
   Belarusian orthography (ў/і/ё, apostrophe) and avoids known Russianisms, but a native editor should
   still read it once end-to-end — the 23 December home reset added or reworked ~130 strings per
-  locale, especially the three new case studies, the founder-led voice and the demo disclaimers.
+  locale, and the v4.1 pass added ~50 more (contact channels, privacy and the credits/legal copy);
+  the new case studies, founder-led voice, demo disclaimers and licence wording deserve the closest
+  read.
 - **Pixel-type assets:** the home reset added `home.work`, `home.prices`, `home.founder`,
   `case.tavkor-plus`, `case.mell`, `case.brows` and revised `section.approach` / `section.mission`
-  copy. Regenerate the pixel-serif masks and `src/content/pixel-type.json` for ru, be and en with
-  `python3 scripts/generate-pixel-type.py` once the catalogue copy is frozen; Open Graph images and
-  any tagline-bearing assets need the same check. This is outside the content scope and must happen
-  before the routes ship.
-- The remaining RU source issues in §11.5 (`cases.intro`, the two «Концепт:» result openings and the
-  unused case filter keys) await a Lead decision; if `ru.json` changes, mirror it in be/en in the
-  same pass.
+  copy; v4.1 adds the `/credits` page heading (`pages.credits.title`: ru «Изображения и лицензии»,
+  be «Выявы і ліцэнзіі», en "Images and licences"). Regenerate the pixel-serif masks and
+  `src/content/pixel-type.json` for ru, be and en with `python3 scripts/generate-pixel-type.py`
+  once the catalogue copy is frozen; the initial `page.credits` masks were generated after the
+  ru/be/en titles were in place and `tests/credits.test.ts` passes, so re-run the generator together
+  with the other masks if any heading copy changes. Open Graph images and any tagline-bearing
+  assets need the same check. This is outside the content scope and must happen before the routes
+  ship.
+- **Credits/legal review:** have the Lead confirm the `credits.policy` wording about demo-project
+  materials, the MIT/repository statement (the repository `LICENSE` is MIT) and whether BE should
+  keep «Ох Брови» or switch to «Ох Бровы» (§11.6).
+- The legacy case filter keys in §11.5.3 remain unused by the UI; cleanup awaits a Lead decision.
+  If `ru.json` changes there, mirror it in be/en in the same pass.
 - If project names, case slugs or case URLs change, update all three catalogues'
   `name`/`summary`/`liveUrl`/`slug` together (URLs and slugs must stay identical across locales).
   Case slugs now live in both the catalogues and `CASE_SLUGS` in `src/content/pages.ts`, so both must

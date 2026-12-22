@@ -16,5 +16,6 @@
 | [0012](0012-multicolor-pixel-cases-and-portfolio-expansion.md)    | 16-colour pixel-art case covers, yellow-spiced portrait and 10 cases                     | accepted |
 | [0013](0013-honest-demo-portfolio-and-founder-led-positioning.md) | Honest demo portfolio, founder-led positioning and future LLC/government/products vision | accepted |
 | [0014](0014-home-reset-and-editorial-restraint.md)                | Home reset, hub depth and editorial restraint ("Observatory, Edited", v4)                | accepted |
+| [0015](0015-public-contacts-and-dedicated-credits.md)             | Public phone/e-mail, privacy update and dedicated credits page                           | accepted |
 
 Format: context, decision, consequences. Superseding an ADR means adding a new record and marking the old one superseded.
