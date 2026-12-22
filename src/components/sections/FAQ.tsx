@@ -1,6 +1,5 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
-import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import styles from './FAQ.module.css';
@@ -10,26 +9,17 @@ type FaqItem = {
 	answer: string;
 };
 
-type FaqProps = {showHeading?: boolean};
-
-export default async function FAQ({showHeading = true}: FaqProps = {}) {
+export default async function FAQ() {
 	const t = await getTranslations('faq');
 	const items = t.raw('items') as FaqItem[];
 
 	return (
-		<section id="faq" className={`section ${styles.faq}`} aria-label={t('label')}>
+		<section
+			id="faq"
+			className={`section section--flush-top ${styles.faq}`}
+			aria-label={t('label')}
+		>
 			<div className={`container ${styles.layout}`}>
-				{showHeading ? (
-					<SectionHeading
-						index={t('index')}
-						label={t('label')}
-						title={t('title')}
-						accent={t('titleAccent')}
-						typeName="section.faq"
-						align="start"
-					/>
-				) : null}
-
 				<ol className={styles.items}>
 					{items.map((item, index) => (
 						<li key={item.question}>

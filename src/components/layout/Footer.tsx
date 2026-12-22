@@ -91,9 +91,6 @@ export default async function Footer() {
 
 						<ul className={styles.legalList}>
 							<li>
-								<Link href="/cases">{pages('allCases')}</Link>
-							</li>
-							<li>
 								<Link href="/privacy">{t('footer.privacyLink')}</Link>
 							</li>
 							<li className={styles.mutedItem}>{t('footer.contract')}</li>
@@ -120,7 +117,7 @@ export default async function Footer() {
 						IMAGERY — NASA / APOLLO 17 (PUBLIC DOMAIN) · A. CELLARIUS / BRITISH LIBRARY
 						(PUBLIC DOMAIN) · T. MARKINA / WIKIMEDIA COMMONS, CC BY-SA 4.0 · ВАЛАЦУГА /
 						WIKIMEDIA COMMONS, CC BY-SA 3.0; DITHERED ADAPTATION BY DIGITAL BELARUS ·
-						PORTRAIT: D. KUZMIN
+						CASE COVERS: PROJECT MATERIALS · PORTRAIT: D. KUZMIN
 					</span>
 					<a
 						href="https://commons.wikimedia.org/wiki/File:2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg"

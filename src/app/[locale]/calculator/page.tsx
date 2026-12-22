@@ -29,12 +29,11 @@ export default async function CalculatorPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="CALCULATOR / 01"
 				title={pages('calculator.title')}
 				typeName="page.calculator"
 				intro={pages('calculator.intro')}
 			/>
-			<PricingCalculator showHeading={false} />
+			<PricingCalculator />
 			<CtaBand />
 		</>
 	);

@@ -15,28 +15,11 @@ export const site = {
 	foundingYear: 2024,
 } as const;
 
-export const sectionIds = {
-	approach: 'approach',
-	mission: 'mission',
-	services: 'services',
-	process: 'process',
-	cases: 'cases',
-	pricing: 'pricing',
-	calculator: 'calculator',
-	why: 'why',
-	studio: 'studio',
-	faq: 'faq',
-	contact: 'contact',
-} as const;
-
-/** Main navigation: page routes plus one in-page process anchor. */
+/** Main navigation: the five primary page routes. */
 export const mainNav = [
 	{key: 'services', href: '/services'},
-	{key: 'process', href: '/#process'},
 	{key: 'cases', href: '/cases'},
 	{key: 'pricing', href: '/pricing'},
 	{key: 'studio', href: '/about'},
 	{key: 'faq', href: '/faq'},
 ] as const;
-
-export const contactHref = '/contact';

@@ -4,11 +4,10 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import type {Locale} from '@/i18n/routing';
 import {pageMetadata} from '@/lib/seo';
-import {SERVICE_SLUGS, type ServiceSlug} from '@/content/pages';
+import {SERVICE_SLUGS, isServiceSlug, type ServiceSlug} from '@/content/pages';
 import PageHero from '@/components/layout/PageHero';
 import CtaBand from '@/components/layout/CtaBand';
 import ArrowIcon from '@/components/ui/ArrowIcon';
-import Process from '@/components/sections/Process';
 import type {ServiceItem} from '@/components/sections/Services';
 import styles from '@/components/layout/Detail.module.css';
 
@@ -24,10 +23,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 	const {locale, slug} = await params;
-	if (!(SERVICE_SLUGS as readonly string[]).includes(slug)) return {};
+	if (!isServiceSlug(slug)) return {};
 	const t = await getTranslations({locale, namespace: 'services'});
 	const items = t.raw('items') as ServiceItem[];
-	const item = items[SERVICE_SLUGS.indexOf(slug as ServiceSlug)];
+	const item = items.find((entry) => entry.id === slug);
 	if (!item) return {};
 	return pageMetadata({
 		locale: locale as Locale,
@@ -40,26 +39,23 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 
 export default async function ServiceDetailPage({params}: PageProps) {
 	const {locale, slug} = await params;
-	if (!(SERVICE_SLUGS as readonly string[]).includes(slug)) notFound();
+	if (!isServiceSlug(slug)) notFound();
 	setRequestLocale(locale);
 
 	const services = await getTranslations('services');
 	const items = services.raw('items') as ServiceItem[];
-	const index = SERVICE_SLUGS.indexOf(slug as ServiceSlug);
-	const item = items[index];
+	const item = items.find((entry) => entry.id === slug);
 	if (!item) notFound();
 
 	const pages = await getTranslations('pages');
 	const detailT = await getTranslations('servicePages');
 	const detail = detailT.raw(slug) as ServiceDetail;
-	const serviceNumber = String(index + 1).padStart(2, '0');
 	const related = items.filter((entry) => entry.id !== item.id).slice(0, 4);
 
 	return (
 		<>
 			<PageHero
 				locale={locale}
-				kicker={`SERVICE / ${serviceNumber}`}
 				title={item.title}
 				typeName={`service.${slug}`}
 				intro={detail.intro}
@@ -90,10 +86,9 @@ export default async function ServiceDetailPage({params}: PageProps) {
 				</div>
 			</PageHero>
 
-			<section className={`section on-paper ${styles.block}`}>
+			<section className={`section section--flush-top on-paper ${styles.block}`}>
 				<div className={`container ${styles.twoCol}`}>
 					<div>
-						<p className={styles.eyebrow}>01 / {pages('included')}</p>
 						<h2 className={styles.h2}>{pages('included')}</h2>
 						<ol className={styles.includes}>
 							{detail.includes.map((line, lineIndex) => (
@@ -108,9 +103,6 @@ export default async function ServiceDetailPage({params}: PageProps) {
 					</div>
 
 					<aside className={styles.sidebar}>
-						<p className={styles.eyebrow}>SERVICE / {serviceNumber}</p>
-						<h3 className={styles.sidebarTitle}>{item.title}</h3>
-						<p className={styles.sidebarText}>{item.description}</p>
 						<dl className={styles.metaList}>
 							<div>
 								<dt>{pages('priceFrom')}</dt>
@@ -123,7 +115,7 @@ export default async function ServiceDetailPage({params}: PageProps) {
 						</dl>
 						<p className={styles.caseNote}>{pages('regionalNote')}</p>
 						<div className={styles.actions}>
-							<Link href="/contact" className="btn btn--ghost btn--small">
+							<Link href="/contact" className="btn btn--primary btn--small">
 								{pages('startProject')}
 								<ArrowIcon size={12} />
 							</Link>
@@ -132,11 +124,8 @@ export default async function ServiceDetailPage({params}: PageProps) {
 				</div>
 			</section>
 
-			<Process />
-
 			<section className={`section ${styles.block}`}>
 				<div className="container">
-					<p className={styles.eyebrow}>NEXT / SERVICES</p>
 					<h2 className={styles.h2}>{pages('otherServices')}</h2>
 					<div className={styles.related}>
 						<div className={styles.relatedGrid}>

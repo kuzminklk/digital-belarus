@@ -4,15 +4,19 @@ import ArrowIcon from '@/components/ui/ArrowIcon';
 import {site} from '@/lib/site';
 import styles from './CtaBand.module.css';
 
-export default async function CtaBand() {
+type CtaBandProps = {
+	/** Paper surface by default; `primary` is used when the preceding block is paper. */
+	tone?: 'paper' | 'primary';
+};
+
+export default async function CtaBand({tone = 'paper'}: CtaBandProps) {
 	const pages = await getTranslations('pages');
 	const common = await getTranslations('common');
 
 	return (
-		<section className={`on-paper ${styles.band}`}>
+		<section className={`${tone === 'paper' ? 'on-paper' : ''} ${styles.band}`}>
 			<div className={`container ${styles.inner}`}>
 				<div className={styles.copy}>
-					<p className="mono">NEXT OBSERVATION</p>
 					<h2 className={styles.title}>{pages('startProject')}</h2>
 					<p className={styles.intro}>{pages('ctaIntro')}</p>
 				</div>

@@ -2,8 +2,8 @@
 	"meta": {
 		"siteName": "Digital Belarus",
 		"title": "Digital Belarus — websites, Telegram bots and AI for business",
-		"description": "An independent studio in Minsk: turnkey websites, Telegram bots, AI assistants and automation for Belarusian business. Fixed quote, launch in as little as a week, a month of edits after handover.",
-		"ogAlt": "Digital Belarus — a night observatory for digital products",
+		"description": "An engineering studio in Minsk: websites, Telegram bots, AI assistants and automation for businesses and civic projects across Belarus. Fixed quote, launch in as little as a week, working directly with the engineer.",
+		"ogAlt": "Digital Belarus — an engineering studio for digital products",
 		"keywords": "websites in Belarus, Telegram bots, AI for business, website development Minsk, business automation"
 	},
 	"common": {
@@ -70,21 +70,30 @@
 		"notFound": "Page not found"
 	},
 	"hero": {
-		"eyebrow": "Digital systems studio · Minsk",
+		"eyebrow": "Engineering studio · Minsk",
 		"titleLine1": "The digital",
 		"titleAccent": "outline",
 		"titleLine2": "of your business",
-		"description": "Bringing new technology to Belarus: websites, Telegram bots and AI systems that bring order to operations, help people and serve businesses — plus special terms for meaningful social ideas.",
+		"description": "I design and build websites, Telegram bots and AI systems for businesses, towns and civic projects across Belarus. Fixed quote, launch in 1–3 weeks, direct contact with the engineer.",
 		"primaryCta": "Discuss a project",
-		"secondaryCta": "Explore services",
+		"secondaryCta": "View projects",
 		"status": "Open for new projects",
 		"coordinates": "53.9006° N · 27.5590° E",
-		"scroll": "Enter the orbit",
+		"scroll": "See the work",
 		"mapCaption": "The Belarus constellation. Our point of origin — Minsk.",
 		"metrics": [
-			{"value": "1 week", "label": "to first version"},
-			{"value": "30 days", "label": "of edits after handover"},
-			{"value": "100%", "label": "fixed quote"}
+			{
+				"value": "1 week",
+				"label": "to first version"
+			},
+			{
+				"value": "30 days",
+				"label": "of edits after handover"
+			},
+			{
+				"value": "100%",
+				"label": "fixed quote"
+			}
 		]
 	},
 	"marquee": {
@@ -102,13 +111,13 @@
 	"approach": {
 		"index": "01",
 		"label": "Approach",
-		"title": "We don’t paint pretty pictures. We build",
+		"title": "I don’t paint pretty pictures. I build",
 		"titleAccent": "tools",
-		"body": "A beautiful website with no job to do is just a postcard. So we start with the question “what should change in the business?” and only then choose the form, the stack and the flows.",
+		"body": "A beautiful website with no job to do is just a postcard. So I start with the question “what should change in the business?” and only then choose the form, the stack and the flows.",
 		"principles": [
 			{
 				"title": "Problem first",
-				"text": "We ask about your clients, the flow of enquiries and the bottleneck. Design and technology follow — they’re never the starting point."
+				"text": "I ask about your clients, the flow of enquiries and the bottleneck. Design and technology follow — they’re never the starting point."
 			},
 			{
 				"title": "Transparent",
@@ -116,32 +125,32 @@
 			},
 			{
 				"title": "Built to last",
-				"text": "We hand over the project with documentation and a month of edits. You’re never left alone with a black box."
+				"text": "I hand over the project with documentation and a month of edits. You’re never left alone with a black box."
 			}
 		],
 		"quote": "A good digital tool never shouts about itself. It simply works — and you can see it in the enquiries."
 	},
 	"mission": {
 		"index": "02",
-		"label": "Mission & vibe",
+		"label": "Mission & vision",
 		"title": "Mission, vision and",
-		"titleAccent": "vibe",
-		"intro": "Commercial client work is only part of the story. We build technology with clear purpose, wide curiosity and respect for people and the world around us.",
+		"titleAccent": "taste",
+		"intro": "Commercial client work is only part of the story. I build technology with clear purpose, wide curiosity and respect for people and the world around us.",
 		"pillars": [
 			{
 				"code": "01 / MISSION",
-				"title": "New technology for Belarus",
-				"text": "Our mission is to bring modern software, AI and thoughtful interfaces to local businesses, towns and communities across Belarus — without waiting years for trends to arrive."
+				"title": "Technology for Belarus",
+				"text": "My mission is to bring modern digital products, AI and clean interfaces to local businesses, towns and communities — without unnecessary bureaucracy or overpaying."
 			},
 			{
 				"code": "02 / VISION",
-				"title": "Order, clarity and care",
-				"text": "We believe technology should bring order and efficiency, cut needless routine and arrange the world a little better — so software genuinely helps people."
+				"title": "An engineering company and its own products",
+				"text": "The vision: grow from a solo studio into an engineering company (LLC) that works with businesses and government organisations and ships its own products and services."
 			},
 			{
-				"code": "03 / VIBE",
-				"title": "AI with a wide horizon",
-				"text": "We don’t live inside one narrow tech silo. Computer science, mathematics and artificial intelligence sit alongside music, art, photography, retro craft, history, culture and social engagement."
+				"code": "03 / TASTE",
+				"title": "Taste and a wide horizon",
+				"text": "I’m not fed by one narrow tech silo. Computer science, mathematics and neural networks sit here alongside music, art, photography, history, culture and community work."
 			}
 		],
 		"disciplinesLabel": "Fields & craft",
@@ -157,8 +166,8 @@
 		],
 		"proBono": {
 			"kicker": "PRO BONO / OPEN INTEREST",
-			"title": "We also take on projects not for money — when they carry social meaning or genuine interest",
-			"text": "Alongside commercial commissions, we build non-commercial and exploratory work whenever an initiative brings real social or cultural value to Belarus, or when a challenge is simply compelling to engineer. That’s how Tourist Volkovysk was born.",
+			"title": "I take on projects not for money — when they carry meaning or genuine interest",
+			"text": "Alongside commercial commissions, I take on non-commercial and exploratory projects whenever an initiative carries social or cultural value for Belarus, or when a challenge is genuinely compelling from both an engineering and an artistic perspective. That’s how Tourist Volkovysk was born.",
 			"exampleCta": "Explore Tourist Volkovysk",
 			"pitchCta": "Pitch an idea"
 		}
@@ -169,8 +178,8 @@
 		"title": "From idea to a working",
 		"titleAccent": "tool",
 		"intro": "Ten directions built for real businesses and civic initiatives: from websites and local SEO to Telegram bots, AI assistants and custom web apps. You can start with one.",
-		"note": "Starting prices reflect our reduced rate for small and regional businesses (−25% off Minsk rates). Exact pricing depends on city, scope and business size.",
-		"allLink": "Pricing and calculator",
+		"note": "The prices shown are starting prices for Minsk. Small businesses in the regions get −25%; social and cultural projects are on special terms.",
+		"allLink": "All prices and the calculator",
 		"popular": "Most popular",
 		"items": [
 			{
@@ -178,7 +187,7 @@
 				"icon": "site",
 				"title": "Turnkey websites",
 				"description": "A landing page, showcase site or multilingual portal: structure, design, fast static build, copy and launch on your domain.",
-				"price": "from 900 BYN",
+				"price": "from 1,200 BYN",
 				"term": "1–3 weeks",
 				"tags": ["Next.js", "Design", "SEO"]
 			},
@@ -187,7 +196,7 @@
 				"icon": "cart",
 				"title": "Online shops & catalogues",
 				"description": "Product catalogue, filters, cart, online payment and delivery — a storefront that is easy to buy from and simple to run.",
-				"price": "from 2,400 BYN",
+				"price": "from 3,200 BYN",
 				"term": "3–5 weeks",
 				"tags": ["E-commerce", "Payments", "Catalogue"]
 			},
@@ -196,7 +205,7 @@
 				"icon": "bot",
 				"title": "Telegram bots & Mini Apps",
 				"description": "Booking, enquiries, a catalogue, payments and an admin panel inside Telegram — clients get things done without phone calls.",
-				"price": "from 750 BYN",
+				"price": "from 1,000 BYN",
 				"term": "1–2 weeks",
 				"tags": ["Telegram", "Viber", "Mini Apps"]
 			},
@@ -205,7 +214,7 @@
 				"icon": "ai",
 				"title": "AI assistants & RAG",
 				"description": "An assistant trained on your services, prices and documents: answers clients around the clock and hands complex questions to a person.",
-				"price": "from 1,200 BYN",
+				"price": "from 1,600 BYN",
 				"term": "1–3 weeks",
 				"tags": ["LLM", "RAG", "Flows"]
 			},
@@ -214,7 +223,7 @@
 				"icon": "automation",
 				"title": "Automation & CRM",
 				"description": "Enquiries land in your CRM or spreadsheet automatically, reminders go to clients and reports compile without manual grind.",
-				"price": "from 900 BYN",
+				"price": "from 1,200 BYN",
 				"term": "1–2 weeks",
 				"tags": ["Integrations", "CRM", "Webhooks"]
 			},
@@ -223,7 +232,7 @@
 				"icon": "code",
 				"title": "Web apps & portals",
 				"description": "Interactive maps, client portals, booking engines, internal tools and Web3 interfaces when a standard website isn’t enough.",
-				"price": "from 2,100 BYN",
+				"price": "from 2,800 BYN",
 				"term": "3–6 weeks",
 				"tags": ["React", "Maps", "Web3"]
 			},
@@ -232,7 +241,7 @@
 				"icon": "spark",
 				"title": "Redesign, mobile UX & speed",
 				"description": "We refresh an ageing site, fix mobile layout, cut load times and remove friction that costs you enquiries.",
-				"price": "from 600 BYN",
+				"price": "from 800 BYN",
 				"term": "1–2 weeks",
 				"tags": ["UX audit", "Mobile", "Performance"]
 			},
@@ -241,7 +250,7 @@
 				"icon": "pin",
 				"title": "Local SEO, maps & QR",
 				"description": "Clean listings on Yandex Maps, Google Maps and 2GIS, Schema.org markup, DIKIDI/Instagram links and QR touchpoints.",
-				"price": "from 450 BYN",
+				"price": "from 600 BYN",
 				"term": "3–7 days",
 				"tags": ["Maps", "Schema.org", "QR"]
 			},
@@ -250,7 +259,7 @@
 				"icon": "compass",
 				"title": "Design systems & identity",
 				"description": "Design tokens, light and dark themes, typography, pixel/vector icons and social graphics so your brand reads as one whole.",
-				"price": "from 750 BYN",
+				"price": "from 1,000 BYN",
 				"term": "1–2 weeks",
 				"tags": ["UI kit", "Themes", "Identity"]
 			},
@@ -259,7 +268,7 @@
 				"icon": "analytics",
 				"title": "Analytics & dashboards",
 				"description": "Clear numbers instead of guesswork: where enquiries come from, which channels pay off and where leads drop out.",
-				"price": "from 600 BYN",
+				"price": "from 800 BYN",
 				"term": "1–2 weeks",
 				"tags": ["Metrica", "Dashboard", "Reports"]
 			}
@@ -268,33 +277,33 @@
 		"otherServices": "Other services"
 	},
 	"process": {
-		"index": "04",
-		"label": "Process",
+		"index": "01",
+		"label": "How I work",
 		"title": "Four steps — and everything in plain sight",
-		"intro": "No forty-page specifications, no middlemen. You talk directly to the people who do the work.",
+		"intro": "No forty-page specifications, no middlemen. You talk directly to the engineer doing the work.",
 		"steps": [
 			{
 				"num": "01",
 				"title": "Brief",
-				"description": "A 30-minute conversation or a few messages. We get to grips with the business, the audience and the job — no twelve-page questionnaires.",
+				"description": "A 30-minute conversation or a few messages. I get to grips with the business, the audience and the job — no twelve-page questionnaires.",
 				"duration": "1–2 days"
 			},
 			{
 				"num": "02",
 				"title": "Quote and prototype",
-				"description": "We send a fixed quote, a timeline and a rough structural prototype. You decide without hurry and without obligation.",
+				"description": "I send a fixed quote, a timeline and a rough structural prototype. You decide without hurry and without obligation.",
 				"duration": "2–4 days"
 			},
 			{
 				"num": "03",
 				"title": "Design and build",
-				"description": "We demo every week and sign off the design before development, so the project never heads off “the wrong way”.",
+				"description": "I demo every week and we sign off the design before development, so the project never heads off “the wrong way”.",
 				"duration": "1–4 weeks"
 			},
 			{
 				"num": "04",
 				"title": "Launch and support",
-				"description": "Domain, hosting, access and documentation are yours. A month of edits and refinements after handover is on us.",
+				"description": "Domain, hosting, access and documentation are yours. A month of edits and refinements after handover is on me.",
 				"duration": "1–30 days"
 			}
 		]
@@ -304,8 +313,8 @@
 		"label": "Work",
 		"title": "Selected",
 		"titleAccent": "work",
-		"intro": "Live commercial sites, social initiatives and concepts: interface, code and measurable value for Belarusian businesses and towns.",
-		"viewCase": "View case study",
+		"intro": "Demonstration projects from the studio: websites, bots and interfaces you can open and see live. Not commercial case studies, but examples of the approach to design, code and meaning.",
+		"viewCase": "Open case study",
 		"live": "Live project",
 		"social": "Social project",
 		"concept": "Concept",
@@ -319,142 +328,196 @@
 		"solution": "Solution",
 		"stack": "Stack",
 		"result": "Result",
-		"visit": "Open project",
-		"note": "Concepts were created to showcase design and are not commercial studio projects. Live and social projects can be opened via the link.",
+		"visit": "Open demo",
+		"note": "Every piece of work in the portfolio is a demonstration project: not a commercial case study or a client review, but an example of the approach to design, code and content. The first paid projects will appear here as they launch.",
 		"items": [
 			{
 				"name": "Rubens",
 				"category": "Website · Travel agency",
 				"year": "2026",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://rubens-eight.vercel.app",
 				"summary": "A trilingual classical-gallery website for the Rubens travel agency in Volkovysk — built around “the art of travel”.",
 				"challenge": "Set a local agency operating since 2012 apart from generic tour widgets, presenting curated trips, excursions and visa support with calm authority.",
 				"solution": "Museum-catalogue visual language pairing public-domain paintings by Rubens, Aivazovsky and Napoleon Orda with six destination pages, The Portal emblem, a 23-icon SVG set and a streamlined enquiry flow.",
 				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
 				"result": "Statically pre-rendered multi-page site in RU, BE and EN complete with print-ready brand assets and full local business data.",
-				"metric": "6 destinations · 3 languages"
+				"metric": "6 destinations · 3 languages",
+				"slug": "rubens"
 			},
 			{
 				"name": "Accounting Consultation",
 				"category": "Website · Accounting",
 				"year": "2026",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://accounting-volkovysk.vercel.app",
 				"summary": "Trilingual website for an accounting and tax consultation practice in Volkovysk with a BYN fee calculator and Belarus tax calendar.",
 				"challenge": "Translate the practice’s signature yellow-and-black street signboard into a crisp digital hub for sole proprietors and companies under Belarusian tax regimes.",
 				"solution": "Signal Ledger visual system with daylight and night modes, six bookkeeping & tax directions, an interactive monthly BYN estimator, filterable statutory tax calendar (IMNS, FSZN, e-VAT) and zero-backend consultation brief.",
 				"stack": ["Next.js", "TypeScript", "next-intl", "BYN Calculator"],
 				"result": "27 statically pre-rendered pages across RU, BE and EN with live BYN pricing and 10 statutory Belarusian filing deadlines.",
-				"metric": "10 tax deadlines · BYN calculator"
+				"metric": "10 tax deadlines · BYN calculator",
+				"slug": "accounting-volkovysk"
 			},
 			{
 				"name": "Tourist Volkovysk",
-				"category": "Social · Heritage",
+				"category": "Social project · Heritage",
 				"year": "2026",
-				"kind": "social",
+				"kind": "demo",
 				"liveUrl": "https://tourist-volkovysk.vercel.app",
 				"summary": "A non-commercial tourism portal and interactive historical map of Volkovysk and its district in three languages.",
 				"challenge": "Gather scattered regional history — from Neolithic flint mines and Swedish Hill to Gothic churches and country manors — into one fast guide free of commercial clutter.",
 				"solution": "A trilingual Next.js portal with an interactive Leaflet map, category filters, three curated routes, GPS coordinate tools and locally optimised photography.",
 				"stack": ["Next.js", "TypeScript", "Leaflet", "next-intl"],
-				"result": "12 historical and natural landmarks, 3 routes and 36 statically pre-rendered landmark pages. A live social project.",
-				"metric": "12 landmarks · 3 routes"
+				"result": "12 historical and natural landmarks, 3 routes and 36 statically pre-rendered landmark pages. A demo social project.",
+				"metric": "12 landmarks · 3 routes",
+				"slug": "tourist-volkovysk"
 			},
 			{
 				"name": "Happy People",
 				"category": "Website · Café",
 				"year": "2026",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://happy-people-khaki.vercel.app",
 				"summary": "A trilingual website for the Happy People (S4L) family café on Lenin Square in Vawkavysk.",
 				"challenge": "Capture the warmth of a lively town café and organise an extensive menu — from morning breakfasts and lunch combos to draniki, crepes and UFO burgers — comfortably on mobile.",
 				"solution": "Sunlit light and evening dark themes, a filterable menu explorer, an accessible lightbox for 25 real café photographs and local search structured data.",
 				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
 				"result": "A fast static trilingual website with calibrated typography, dual themes and a genuine photographic archive.",
-				"metric": "3 languages · 2 themes"
+				"metric": "3 languages · 2 themes",
+				"slug": "happy-people"
 			},
 			{
 				"name": "Day Night",
 				"category": "Website · Salon",
 				"year": "2026",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://day-night-nu.vercel.app",
 				"summary": "An editorial website for a curtains, curtain rods and blinds salon in Vawkavysk with day and night themes.",
 				"challenge": "Present real installations — bamboo and wooden blinds, day-night rollers, pleated skylight blinds — as a cohesive portfolio leading to free on-site measurement.",
 				"solution": "A blinds-shaped theme switcher with a slat wipe between day and night palettes, four dedicated collection pages and a 42-photo filterable gallery with lightbox.",
 				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
 				"result": "A calm editorial shopfront with dual-theme character, four collection routes and full RU, BE and EN localisation.",
-				"metric": "4 collections · 42 photos"
+				"metric": "4 collections · 42 photos",
+				"slug": "day-night"
 			},
 			{
 				"name": "Reforma",
 				"category": "Website · Beauty salon",
 				"year": "2026",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://reforma-salon.vercel.app",
 				"summary": "A magazine-led website for the Reforma beauty salon in Vawkavysk: 61 services, 6 masters and direct DIKIDI booking.",
 				"challenge": "Organise a full-service catalogue — from hair and colouring to nails, cosmetology and ENDOSPHERES — without forms, accounts or friction.",
 				"solution": "A warm-sand editorial narrative with five photo-led service tabs, six specialists’ real work cards, a 16-work portfolio lightbox, guest reviews and deep-linked DIKIDI booking.",
 				"stack": ["Next.js", "TypeScript", "next-intl", "DIKIDI"],
 				"result": "A clear 61-service price catalogue across five tabs, authentic work portfolios and direct booking hand-off.",
-				"metric": "61 services · 6 masters"
+				"metric": "61 services · 6 masters",
+				"slug": "reforma"
 			},
 			{
 				"name": "Yasna",
 				"category": "Website · Culture",
 				"year": "2025",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://fairy-tail.vercel.app",
 				"summary": "A cinematic photo story: seventeen photographs, ten chapters and a build with zero dependencies.",
 				"challenge": "Tell a photo story as a single journey rather than a gallery with buttons — and keep it fast, readable and accessible on a phone.",
 				"solution": "Photographs are pinned to the stage, chapters switch on scroll, and images load in stages: preview first, then full resolution. Without JavaScript the page remains readable.",
 				"stack": ["HTML", "CSS", "JavaScript", "Python"],
-				"result": "Seventeen full-screen photographs, ten chapters, LQIP placeholders and staged loading. A live project.",
-				"metric": "17 photos · 10 chapters"
+				"result": "Seventeen full-screen photographs, ten chapters, LQIP placeholders and staged loading. A demo project.",
+				"metric": "17 photos · 10 chapters",
+				"slug": "yasna"
 			},
 			{
 				"name": "Central Park",
 				"category": "Website · Café",
 				"year": "2025",
-				"kind": "live",
+				"kind": "demo",
 				"liveUrl": "https://central-park-volkovysk.vercel.app/",
 				"summary": "A website for a park café in Vawkavysk: the atmosphere of the place, the menu and a short route to a visit.",
 				"challenge": "A small café needed a clear shopfront online — one you’re not embarrassed to share on Instagram or put behind a QR code.",
 				"solution": "A single-page site with a sense of place, a menu, a gallery and contact details. Lightweight static code with no unnecessary dependencies.",
 				"stack": ["HTML", "CSS", "JavaScript"],
-				"result": "A live site that loads fast, works on a phone and needs no maintenance.",
-				"metric": "1 page · 0 dependencies"
+				"result": "A demo site that loads fast, works on a phone and needs no maintenance.",
+				"metric": "1 page · 0 dependencies",
+				"slug": "central-park"
 			},
 			{
 				"name": "Spadchyna",
-				"category": "Concept · E-commerce",
+				"category": "E-commerce · Ceramics",
 				"year": "2026",
-				"kind": "concept",
+				"kind": "demo",
 				"liveUrl": "",
 				"summary": "A shop for Belarusian ceramics: a catalogue, the makers’ stories and ordering through Telegram.",
 				"challenge": "Present handmade goods as valuable objects rather than marketplace listings — and simplify ordering to two steps.",
 				"solution": "A dark gallery-style storefront, large photographs, filters by maker and ordering via Telegram. The graphics are built on pixel embroidery.",
 				"stack": ["Next.js", "TypeScript", "Telegram"],
-				"result": "Concept: a catalogue, product page, cart and an ordering flow in the messenger.",
-				"metric": "4 flows · 2 steps"
+				"result": "Demo project: a catalogue, product page, cart and an ordering flow in the messenger.",
+				"metric": "4 flows · 2 steps",
+				"slug": "spadchyna"
 			},
 			{
 				"name": "PraBot",
-				"category": "Concept · AI bot",
+				"category": "AI bot · Service",
 				"year": "2026",
-				"kind": "concept",
+				"kind": "demo",
 				"liveUrl": "",
 				"summary": "An AI administrator for a service studio: it answers questions about services, calculates a quote and books a call.",
 				"challenge": "The studio was losing enquiries at night and at weekends, while the administrator burned hours on repetitive questions.",
 				"solution": "A Telegram bot with a knowledge base, price calculation and hand-off of hot leads to a human. It books calls and reminds clients about meetings.",
 				"stack": ["Telegram Mini App", "LLM", "RAG"],
-				"result": "Concept: dialogue, quote calculation, booking and notifications in the admin chat.",
-				"metric": "24/7 · 3 flows"
+				"result": "Demo project: dialogue, quote calculation, booking and notifications in the admin chat.",
+				"metric": "24/7 · 3 flows",
+				"slug": "prabot"
+			},
+			{
+				"slug": "tavkor-plus",
+				"name": "Tavkor Plus",
+				"category": "Website · Construction",
+				"year": "2026",
+				"kind": "demo",
+				"liveUrl": "https://tavkor-plus.vercel.app",
+				"summary": "A multilingual catalogue website for a general contractor from Vawkavysk: 22 completed projects, 6 directions and 111 pages.",
+				"challenge": "Showcase the company’s track record since 2010 — petrol stations, industrial and civil facilities — as a serious engineering catalogue rather than a generic contractor site.",
+				"solution": "A museum-style “Catalogue of built work” system: 22 projects with individual pages, 6 directions, documents, careers and three languages. A static Next.js build.",
+				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
+				"result": "111 static pages in RU, BE and EN: a project catalogue, services, documents, vacancies and contacts. Fast loading with no backend.",
+				"metric": "22 projects · 111 pages"
+			},
+			{
+				"slug": "mell",
+				"name": "Mell",
+				"category": "Website · Bar & billiards",
+				"year": "2026",
+				"kind": "demo",
+				"liveUrl": "https://mell-lounge.vercel.app",
+				"summary": "A website for a lounge bar and billiards club in Vawkavysk: evening atmosphere, menu, events and booking.",
+				"challenge": "Present the venue as an evening space for a group of friends rather than a hall with billiard tables; bring the menu, events and booking together in one place.",
+				"solution": "Editorial “paper-and-ink” graphics, 24 monochrome prints and six sections — from play and menu to events and visiting; booking by phone and on Instagram.",
+				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
+				"result": "A static six-section website in three languages with a photo archive, menu and direct booking contacts.",
+				"metric": "6 sections · 24 photos"
+			},
+			{
+				"slug": "brows",
+				"name": "Oh Brovi",
+				"category": "Website · Beauty studio",
+				"year": "2026",
+				"kind": "demo",
+				"liveUrl": "https://oh-brovi.vercel.app",
+				"summary": "A single-page editorial website for a beauty studio: 29 services, five specialists, a work gallery and DIKIDI reviews.",
+				"challenge": "Fit 29 services, five specialists and real work into one site without turning it into a price list — and send booking to DIKIDI.",
+				"solution": "Magazine-style layout in black and pink: large typography, a service catalogue by category, specialist cards, a lightbox gallery and reviews.",
+				"stack": ["Next.js", "TypeScript", "next-intl", "CSS Modules"],
+				"result": "A one-page site in RU, BE and EN with a full service and specialist catalogue, gallery and reviews; booking leads to DIKIDI.",
+				"metric": "29 services · 5 specialists"
 			}
 		],
 		"openPage": "Open the case study",
-		"otherCases": "Other projects"
+		"otherCases": "Other projects",
+		"demo": "Demo project",
+		"demoNote": "Demonstration project: not a commercial case study or a client review."
 	},
 	"pricing": {
 		"index": "06",
@@ -463,7 +526,7 @@
 		"titleAccent": "subscriptions",
 		"intro": "One transparent estimate instead of tangled tiers. Rates reflect scope, location and business size — lower for small local companies outside Minsk.",
 		"currency": "BYN",
-		"note": "No mandatory monthly subscriptions: all code and access stay with you, 30 days of post-launch edits are included, and we fix the quote before starting.",
+		"note": "No mandatory monthly subscriptions: all access and code are handed over to you, 30 days of post-launch edits are included, and we fix the quote before starting.",
 		"contexts": [
 			{
 				"id": "regional",
@@ -496,8 +559,8 @@
 				"title": "Social & cultural initiatives",
 				"description": "City guides, local heritage, community spaces, open tools and non-commercial ideas across Belarus.",
 				"points": [
-					"Built pro bono or at bare infrastructure cost",
-					"Backed by our ongoing civic studio work",
+					"I build pro bono or at bare infrastructure cost",
+					"Support for active local projects",
 					"Open call — pitch the idea on Telegram"
 				]
 			}
@@ -507,7 +570,7 @@
 			"label": "Estimate calculator",
 			"title": "Estimate your project in a",
 			"titleAccent": "minute",
-			"intro": "Choose your location and scale, pick a service from our toolkit, and add any extras you need.",
+			"intro": "Choose your location and scale, pick a service from the catalogue, and add any extras you need.",
 			"scaleLabel": "01 / Location & scale",
 			"typesLabel": "02 / Core service",
 			"optionsLabel": "03 / Add-ons",
@@ -547,34 +610,127 @@
 				}
 			],
 			"types": [
-				{"id": "websites", "label": "Websites & landings", "price": 1200, "days": 10},
-				{"id": "commerce", "label": "Online shops & catalogues", "price": 3200, "days": 28},
-				{"id": "bots", "label": "Telegram bots & Mini Apps", "price": 1000, "days": 8},
-				{"id": "ai", "label": "AI assistants & RAG", "price": 1600, "days": 14},
-				{"id": "automation", "label": "Process automation", "price": 1200, "days": 10},
-				{"id": "web-apps", "label": "Web apps & portals", "price": 2800, "days": 30},
-				{"id": "redesign", "label": "Redesign & audit", "price": 800, "days": 7},
-				{"id": "local-seo", "label": "Local SEO & maps", "price": 600, "days": 5},
-				{"id": "design", "label": "Branding & design systems", "price": 1000, "days": 10},
-				{"id": "analytics", "label": "Analytics & dashboards", "price": 800, "days": 7}
+				{
+					"id": "websites",
+					"label": "Websites & landings",
+					"price": 1200,
+					"days": 10
+				},
+				{
+					"id": "commerce",
+					"label": "Online shops & catalogues",
+					"price": 3200,
+					"days": 28
+				},
+				{
+					"id": "bots",
+					"label": "Telegram bots & Mini Apps",
+					"price": 1000,
+					"days": 8
+				},
+				{
+					"id": "ai",
+					"label": "AI assistants & RAG",
+					"price": 1600,
+					"days": 14
+				},
+				{
+					"id": "automation",
+					"label": "Process automation",
+					"price": 1200,
+					"days": 10
+				},
+				{
+					"id": "web-apps",
+					"label": "Web apps & portals",
+					"price": 2800,
+					"days": 30
+				},
+				{
+					"id": "redesign",
+					"label": "Redesign & audit",
+					"price": 800,
+					"days": 7
+				},
+				{
+					"id": "local-seo",
+					"label": "Local SEO & maps",
+					"price": 600,
+					"days": 5
+				},
+				{
+					"id": "design",
+					"label": "Branding & design systems",
+					"price": 1000,
+					"days": 10
+				},
+				{
+					"id": "analytics",
+					"label": "Analytics & dashboards",
+					"price": 800,
+					"days": 7
+				}
 			],
 			"options": [
-				{"id": "design", "label": "Custom visual graphics", "price": 400, "days": 4},
-				{"id": "copy", "label": "Turnkey copywriting", "price": 350, "days": 3},
-				{"id": "lang", "label": "Extra language (RU/BE/EN)", "price": 300, "days": 2},
-				{"id": "crm", "label": "CRM & payment integration", "price": 450, "days": 3},
-				{"id": "seo", "label": "Foundational SEO & analytics", "price": 300, "days": 2}
+				{
+					"id": "design",
+					"label": "Custom visual graphics",
+					"price": 400,
+					"days": 4
+				},
+				{
+					"id": "copy",
+					"label": "Turnkey copywriting",
+					"price": 350,
+					"days": 3
+				},
+				{
+					"id": "lang",
+					"label": "Extra language (RU/BE/EN)",
+					"price": 300,
+					"days": 2
+				},
+				{
+					"id": "crm",
+					"label": "CRM & payment integration",
+					"price": 450,
+					"days": 3
+				},
+				{
+					"id": "seo",
+					"label": "Foundational SEO & analytics",
+					"price": 300,
+					"days": 2
+				}
 			],
 			"supportOptions": [
-				{"id": "included", "label": "30-day warranty (included)", "price": 0, "days": 0},
-				{"id": "ondemand", "label": "Pay-as-you-go tasks", "price": 0, "days": 0},
-				{"id": "care", "label": "Extended care (3 months)", "price": 450, "days": 0}
+				{
+					"id": "included",
+					"label": "30-day warranty (included)",
+					"price": 0,
+					"days": 0
+				},
+				{
+					"id": "ondemand",
+					"label": "Pay-as-you-go tasks",
+					"price": 0,
+					"days": 0
+				},
+				{
+					"id": "care",
+					"label": "Extended care (3 months)",
+					"price": 450,
+					"days": 0
+				}
 			]
-		}
+		},
+		"baseLabel": "Base prices",
+		"baseTitle": "What it costs",
+		"baseIntro": "Starting prices for Minsk. In the regions — −25%; social and cultural projects — on special terms."
 	},
 	"why": {
-		"index": "07",
-		"label": "Why us",
+		"index": "04",
+		"label": "Why work directly",
 		"title": "Six reasons to work",
 		"titleAccent": "directly",
 		"items": [
@@ -591,7 +747,7 @@
 			{
 				"num": "03",
 				"title": "The quote doesn’t grow mid-project",
-				"text": "We calculate before we start and fix the figure in the contract. New work is quoted separately and in advance."
+				"text": "I calculate before we start and fix the figure in the contract. New work is quoted separately and in advance."
 			},
 			{
 				"num": "04",
@@ -605,28 +761,40 @@
 			},
 			{
 				"num": "06",
-				"title": "We understand Belarus",
+				"title": "I understand Belarus",
 				"text": "Prices in BYN, payment under contract, Telegram and Viber, local domains and the quirks of the market."
 			}
 		]
 	},
 	"studio": {
-		"index": "08",
+		"index": "03",
 		"label": "Studio",
 		"title": "A small studio with a large",
 		"titleAccent": "toolkit",
-		"body1": "Digital Belarus is an independent studio bringing developers and designers together. We build websites, bots and AI systems that bring order to operations, help businesses grow and make everyday work simpler for people.",
-		"body2": "We work as a tight-knit team across Russian, Belarusian and English — and alongside commercial work we take on social, cultural and genuinely intriguing exploratory projects.",
+		"body1": "Digital Belarus is an independent engineering studio in Minsk. I design and build websites, Telegram bots, AI assistants and automation — from structure and design through to code, launch and support.",
+		"body2": "I work directly, with no managers or middlemen, in Russian, Belarusian and English. Alongside commercial commissions I take on socially meaningful and exploratory projects — the Volkovysk guide, for example.",
 		"founderName": "Daniil Kuzmin",
 		"founderRole": "Founder · engineer, developer and designer",
-		"founderBio": "Computer science engineer (Daniel Cosmo / kuzminklk): I design and build web interfaces, Web3 tools and AI systems from architecture to launch. Outside code I explore photography, guitar, wrestling, history and literature — a wide curiosity that shapes the craft and precision of every product.",
+		"founderBio": "Computer science engineer (Daniel Cosmo / kuzminklk): I design and build web interfaces, Web3 tools and AI systems from architecture to launch. Outside code I explore photography, guitar, sport, history and literature — a wide curiosity that shapes the craft and precision of my products.",
 		"portraitAlt": "Daniil Kuzmin, founder of the Digital Belarus studio",
 		"wave": "Hover or tap to say hello",
 		"facts": [
-			{"label": "Base", "value": "Minsk, Belarus"},
-			{"label": "Format", "value": "remote, across Belarus"},
-			{"label": "Languages", "value": "RU · BE · EN"},
-			{"label": "Payment", "value": "under contract, BYN"}
+			{
+				"label": "Base",
+				"value": "Minsk, Belarus"
+			},
+			{
+				"label": "Format",
+				"value": "remote, across Belarus"
+			},
+			{
+				"label": "Languages",
+				"value": "RU · BE · EN"
+			},
+			{
+				"label": "Payment",
+				"value": "under contract, BYN"
+			}
 		],
 		"links": {
 			"telegram": "Telegram",
@@ -644,43 +812,43 @@
 		"items": [
 			{
 				"question": "What does a website for my business cost?",
-				"answer": "It depends on scope, city and company size: small businesses outside Minsk qualify for 25% lower rates. Build an estimate in our unified calculator, or send a short brief for an exact quote within a day."
+				"answer": "It depends on scope, city and company size: small businesses outside Minsk qualify for 25% lower rates. Build an estimate in the calculator, or I’ll send an exact quote within a day."
 			},
 			{
 				"question": "Who writes the copy and chooses the photos?",
-				"answer": "By default you supply the copy and we edit and assemble it. Copywriting and image selection can be handled by us — that’s a separate line in the quote."
+				"answer": "By default you supply the copy and I edit and assemble it. I can handle copywriting and image selection: that’s a separate line in the quote."
 			},
 			{
 				"question": "What’s included in the month of edits?",
-				"answer": "Copy and image changes, small refinements, bug fixes, help with publishing. New sections and redesigns are quoted separately."
+				"answer": "Copy and image changes, small refinements, bug fixes, help with publishing. I quote new sections and redesigns separately."
 			},
 			{
 				"question": "What does “AI for business” actually mean?",
-				"answer": "We set up workflows where a neural network takes on repetitive tasks: answering clients from your knowledge base, drafting replies and posts, sorting reviews. We don’t “do AI for the sake of AI”."
+				"answer": "I set up workflows where a neural network takes on repetitive tasks: answering clients from your knowledge base, drafting replies and posts, sorting reviews. I don’t “do AI for the sake of AI”."
 			},
 			{
 				"question": "Do you work under contract? How does payment work?",
-				"answer": "Yes, under contract. Standard terms are 30% up front and 70% after handover; larger projects are split into stages. Payment is in Belarusian roubles."
+				"answer": "Yes, under contract. Standard terms are 30% up front and 70% after handover; I split larger projects into stages. Payment is in Belarusian roubles."
 			},
 			{
 				"question": "What if I don’t like the result?",
-				"answer": "We demo every week and sign off the design before development, so the project never heads off “the wrong way”. If we realise at the start that we’re not aligned on the vision, we’ll say so honestly before any money changes hands."
+				"answer": "I demo every week and we sign off the design before development, so the project never heads off “the wrong way”. If we realise at the start that we’re not aligned on the vision, I’ll say so honestly before any money changes hands."
 			},
 			{
 				"question": "What happens if you stop responding?",
-				"answer": "All access, the domain, hosting and source code are in your name. The site runs independently of the studio, and full documentation is handed over at delivery."
+				"answer": "All access, the domain, hosting and source code are registered in your name. The site runs independently of the studio, and full documentation is handed over at delivery."
 			},
 			{
 				"question": "How much of my time will this take?",
-				"answer": "One conversation at the start (30–40 minutes) and a couple of short sign-offs. Everything else is our job."
+				"answer": "One conversation at the start (30–40 minutes) and a couple of short sign-offs. Everything else is my job."
 			},
 			{
 				"question": "Which languages can the site be in?",
-				"answer": "Russian, Belarusian and English — with switching and a shared codebase. We can write the copy ourselves or translate yours."
+				"answer": "Russian, Belarusian and English — with switching and a shared codebase. I can write the copy myself or translate yours."
 			},
 			{
 				"question": "Do you take on non-commercial or social projects?",
-				"answer": "Yes. If an idea carries real social or cultural value for Belarus, or if a problem is genuinely compelling from an engineering or artistic perspective, we’re open to building it pro bono or on special terms."
+				"answer": "Yes. If an idea carries social or cultural value for Belarus, or if a problem is genuinely compelling from an engineering or artistic perspective, I’m open to building it pro bono or on special terms."
 			}
 		]
 	},
@@ -689,7 +857,7 @@
 		"label": "Contact",
 		"title": "Write to us — let’s talk",
 		"titleAccent": "today",
-		"intro": "We’ll send the quote tomorrow. We reply within the hour during business hours — no newsletters, no pushy calls.",
+		"intro": "Tell me about the job on Telegram or through the form: I’ll reply within the hour during business hours and send a quote.",
 		"note": "No obligation: first we get to grips with the job and give you a range, then you decide.",
 		"form": {
 			"nameLabel": "Name",
@@ -729,10 +897,10 @@
 			"errorName": "Please tell us what to call you.",
 			"errorContact": "Please leave a Telegram handle, phone number or e-mail.",
 			"errorConsent": "We need your consent to process your data.",
-			"errorGeneric": "We couldn’t prepare the message. Please message us on Telegram directly.",
+			"errorGeneric": "The message couldn’t be prepared. Please message me on Telegram directly.",
 			"fallback": "Open Telegram without the form",
 			"copyHint": "Enquiry text copied to the clipboard",
-			"successNoteFallback": "We couldn’t copy the text automatically — just message us on Telegram, we’re around.",
+			"successNoteFallback": "The text couldn’t be copied automatically — just message me on Telegram, I’m around.",
 			"sendAnother": "Send another"
 		},
 		"channels": {
@@ -750,8 +918,8 @@
 		"status": "Open for new projects"
 	},
 	"footer": {
-		"tagline": "A digital observatory for technology and business in Belarus.",
-		"description": "Websites, Telegram bots, AI systems and civic projects built to bring order and help people.",
+		"tagline": "An engineering studio for digital products in Minsk.",
+		"description": "Websites, Telegram bots, AI systems and civic projects — with a fixed quote and a direct line to the engineer.",
 		"navLabel": "Navigation",
 		"servicesLabel": "Services",
 		"contactsLabel": "Contact",
@@ -763,7 +931,7 @@
 		"languageLabel": "Language",
 		"location": "Minsk, Belarus",
 		"status": "Open for projects",
-		"contract": "We work under contract"
+		"contract": "I work under contract"
 	},
 	"privacy": {
 		"title": "Privacy policy",
@@ -808,15 +976,15 @@
 		"home": "Home",
 		"services": {
 			"title": "Services",
-			"intro": "Ten directions: from websites and local SEO to bots, AI, automation and custom web apps. Starting figures reflect our reduced rate for small and regional businesses."
+			"intro": "Ten directions: from websites and local SEO to bots, AI, automation and custom web apps. Prices are starting rates for Minsk; small businesses in the regions get −25%."
 		},
 		"cases": {
 			"title": "Work",
-			"intro": "Live commercial projects, social initiatives and concepts: interfaces, code and measurable results. Open a case study to see the challenge, the solution and the stack."
+			"intro": "Demonstration projects from the studio: websites, bots and interfaces you can open and see live. Not commercial case studies, but examples of the approach to design, code and meaning."
 		},
 		"pricing": {
 			"title": "Pricing",
-			"intro": "One clear BYN rate schedule with multipliers for city and company size. Thirty days of edits and full handover are included."
+			"intro": "Base prices for Minsk, a −25% regional discount and special terms for social projects. A fixed quote, a month of edits and all access are included."
 		},
 		"calculator": {
 			"title": "Calculator",
@@ -824,7 +992,7 @@
 		},
 		"about": {
 			"title": "Studio",
-			"intro": "An independent technology, design and AI studio: bringing order to business workflows, bringing modern tools to Belarus and supporting meaningful social projects."
+			"intro": "An engineering studio in Minsk: websites, Telegram bots, AI and automation for businesses and civic projects. I work directly, with no middlemen and no extra mark-ups."
 		},
 		"faq": {
 			"title": "FAQ",
@@ -832,27 +1000,27 @@
 		},
 		"contact": {
 			"title": "Contact",
-			"intro": "Tell us about the job on Telegram or through the form: we reply within the hour during business hours and send a quote."
+			"intro": "Tell me about the job on Telegram or through the form: I’ll reply within the hour during business hours and send a quote."
 		},
 		"serviceEyebrow": "Service",
-		"caseEyebrow": "Project",
+		"caseEyebrow": "Demo project",
 		"included": "What’s included",
 		"otherServices": "Other services",
 		"otherCases": "Other projects",
 		"allServices": "All services",
 		"allCases": "All projects",
 		"startProject": "Tell us about your project",
-		"ctaIntro": "We reply within the hour; after a short brief we’ll send a quote and fix it before we start.",
+		"ctaIntro": "I’ll reply within the hour, send a quote after a short brief and fix it before we start.",
 		"openCase": "Open the case study",
 		"openService": "More about the service",
 		"priceFrom": "Price",
 		"termLabel": "Timeline",
-		"regionalNote": "Small and regional businesses across Belarus qualify for reduced rates (−25% off Minsk rates). Social and cultural initiatives can be built on special terms.",
+		"regionalNote": "Base prices are for Minsk. Small businesses in the regions get −25%; social and cultural projects are on special terms.",
 		"whatNext": "What happens next"
 	},
 	"servicePages": {
 		"websites": {
-			"intro": "A website that explains why you matter and leads to an enquiry. We handle structure, design, copy, responsive build and launch on your domain.",
+			"intro": "A website that explains why you matter and leads to an enquiry. Structure, design, copy, front-end build and launch on your domain.",
 			"includes": [
 				"Structure and prototype built around the business job",
 				"Unified design with light and dark theme support",
@@ -888,7 +1056,7 @@
 			]
 		},
 		"automation": {
-			"intro": "We take the manual grind away: enquiries land in the CRM or Google Sheets, reminders go out to clients, reports build themselves.",
+			"intro": "The manual grind goes away: enquiries land in the CRM, reminders go out to clients, reports build themselves.",
 			"includes": [
 				"Audit of current workflows and drop-off points",
 				"Integrations with CRM, sheets and messengers",
@@ -933,13 +1101,42 @@
 			]
 		},
 		"analytics": {
-			"intro": "Bring the numbers together in one place: where enquiries come from, what works and where leads are lost.",
+			"intro": "Numbers in one place: where enquiries come from, what works and where money is lost.",
 			"includes": [
 				"Goals and key events on the site and in the bot",
 				"A clear dashboard without noise",
 				"Reports by channel and cost per enquiry",
 				"Joint review of metrics and next steps"
 			]
+		}
+	},
+	"home": {
+		"work": {
+			"label": "Selected work",
+			"title": "Projects you can",
+			"titleAccent": "open",
+			"intro": "Four pieces of work that best show the approach to design, code and meaning. All are demonstration projects and open via a link.",
+			"note": "For now, the portfolio consists of demonstration projects: not commercial case studies, but examples of the approach. The first paid work and client reviews will appear here as projects launch.",
+			"all": "All projects"
+		},
+		"prices": {
+			"label": "Key prices",
+			"title": "What it",
+			"titleAccent": "costs",
+			"intro": "Starting prices for Minsk. Small businesses in the regions get −25%; social and cultural projects are on special terms.",
+			"all": "All services and prices",
+			"calc": "Estimate the cost"
+		},
+		"founder": {
+			"label": "Studio & founder",
+			"title": "One engineer —",
+			"titleAccent": "the full cycle",
+			"intro": "Digital Belarus is an engineering studio in Minsk. I design and build digital products myself, from structure and design through to code, launch and support.",
+			"missionLabel": "Mission",
+			"mission": "Make modern digital products accessible to Belarusian businesses and civic projects — bringing order, speed and human-centred design where they are missing.",
+			"visionLabel": "Vision",
+			"vision": "Grow from a solo studio into an engineering company that works with businesses and government organisations and ships its own products.",
+			"cta": "More about the studio"
 		}
 	}
 }

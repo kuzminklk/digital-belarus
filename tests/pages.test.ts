@@ -12,9 +12,9 @@ import {
 const locales = ['ru', 'be', 'en'] as const;
 
 describe('pages route contracts', () => {
-	it('exposes 10 unique case slugs with existing pixel covers', () => {
-		expect(CASE_SLUGS).toHaveLength(10);
-		expect(new Set(CASE_SLUGS).size).toBe(10);
+	it('exposes 13 unique demo case slugs with existing pixel covers', () => {
+		expect(CASE_SLUGS).toHaveLength(13);
+		expect(new Set(CASE_SLUGS).size).toBe(13);
 
 		for (const slug of CASE_SLUGS) {
 			expect(isCaseSlug(slug)).toBe(true);
@@ -24,6 +24,9 @@ describe('pages route contracts', () => {
 		}
 
 		expect(isCaseSlug('rubens')).toBe(true);
+		expect(isCaseSlug('tavkor-plus')).toBe(true);
+		expect(isCaseSlug('mell')).toBe(true);
+		expect(isCaseSlug('brows')).toBe(true);
 		expect(isCaseSlug('accounting-volkovysk')).toBe(true);
 		expect(isCaseSlug('unknown-project')).toBe(false);
 		expect(isServiceSlug('websites')).toBe(true);
@@ -52,7 +55,7 @@ describe('pages route contracts', () => {
 					};
 				};
 				cases: {
-					items: Array<{kind: string; liveUrl: string}>;
+					items: Array<{slug: string; kind: string; liveUrl: string}>;
 				};
 			};
 
@@ -77,12 +80,16 @@ describe('pages route contracts', () => {
 			]);
 
 			expect(catalog.cases.items).toHaveLength(CASE_SLUGS.length);
+			expect(new Set(catalog.cases.items.map((item) => item.slug))).toEqual(
+				new Set(CASE_SLUGS),
+			);
 
 			for (const item of catalog.cases.items) {
-				if (item.kind === 'live' || item.kind === 'social') {
-					expect(item.liveUrl).toMatch(/^https:\/\//);
-				} else {
+				expect(item.kind).toBe('demo');
+				if (item.slug === 'spadchyna' || item.slug === 'prabot') {
 					expect(item.liveUrl).toBe('');
+				} else {
+					expect(item.liveUrl).toMatch(/^https:\/\//);
 				}
 			}
 		}

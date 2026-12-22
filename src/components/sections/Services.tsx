@@ -1,6 +1,5 @@
 import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
-import SectionHeading from '@/components/ui/SectionHeading';
 import Reveal from '@/components/ui/Reveal';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import PixelIcon, {type PixelIconName} from '@/components/brand/PixelIcon';
@@ -16,26 +15,17 @@ export type ServiceItem = {
 	tags: string[];
 };
 
-type ServicesProps = {showHeading?: boolean};
-
-export default async function Services({showHeading = true}: ServicesProps = {}) {
+export default async function Services() {
 	const t = await getTranslations('services');
 	const items = t.raw('items') as ServiceItem[];
 
 	return (
-		<section id="services" className={`section ${styles.services}`} aria-label={t('label')}>
+		<section
+			id="services"
+			className={`section section--flush-top ${styles.services}`}
+			aria-label={t('label')}
+		>
 			<div className="container">
-				{showHeading ? (
-					<SectionHeading
-						index={t('index')}
-						label={t('label')}
-						title={t('title')}
-						accent={t('titleAccent')}
-						typeName="section.services"
-						intro={t('intro')}
-					/>
-				) : null}
-
 				<ul className={styles.list}>
 					{items.map((item, index) => (
 						<li className={styles.cell} key={item.id}>

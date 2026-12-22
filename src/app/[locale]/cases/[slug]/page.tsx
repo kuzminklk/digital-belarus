@@ -5,7 +5,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import type {Locale} from '@/i18n/routing';
 import {pageMetadata} from '@/lib/seo';
-import {CASE_IMAGES, CASE_SLUGS, type CaseSlug} from '@/content/pages';
+import {CASE_IMAGES, CASE_SLUGS, caseRank, isCaseSlug, type CaseSlug} from '@/content/pages';
 import PageHero from '@/components/layout/PageHero';
 import CtaBand from '@/components/layout/CtaBand';
 import ArrowIcon from '@/components/ui/ArrowIcon';
@@ -22,10 +22,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 	const {locale, slug} = await params;
-	if (!(CASE_SLUGS as readonly string[]).includes(slug)) return {};
+	if (!isCaseSlug(slug)) return {};
 	const t = await getTranslations({locale, namespace: 'cases'});
 	const items = t.raw('items') as CaseItem[];
-	const item = items[CASE_SLUGS.indexOf(slug as CaseSlug)];
+	const item = items.find((entry) => entry.slug === slug);
 	if (!item) return {};
 	return pageMetadata({
 		locale: locale as Locale,
@@ -38,51 +38,32 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 
 export default async function CaseDetailPage({params}: PageProps) {
 	const {locale, slug} = await params;
-	if (!(CASE_SLUGS as readonly string[]).includes(slug)) notFound();
+	if (!isCaseSlug(slug)) notFound();
 	setRequestLocale(locale);
 
 	const t = await getTranslations('cases');
 	const pages = await getTranslations('pages');
 	const items = t.raw('items') as CaseItem[];
-	const index = CASE_SLUGS.indexOf(slug as CaseSlug);
-	const item = items[index];
+	const ordered = [...items].sort((a, b) => caseRank(a.slug) - caseRank(b.slug));
+	const item = ordered.find((entry) => entry.slug === slug);
 	if (!item) notFound();
 
-	const kindLabel =
-		item.kind === 'social' ? t('social') : item.kind === 'live' ? t('live') : t('concept');
-	const caseNumber = String(index + 1).padStart(2, '0');
-	const related = items
-		.map((entry, entryIndex) => ({entry, entryIndex}))
-		.filter(({entryIndex}) => entryIndex !== index)
-		.slice(0, 3);
+	const related = ordered.filter((entry) => entry.slug !== slug).slice(0, 3);
 
 	return (
 		<>
 			<PageHero
 				locale={locale}
-				kicker={`CASE / ${caseNumber}`}
 				title={item.name}
 				typeName={`case.${slug}`}
 				intro={item.summary}
 				breadcrumb={pages('cases.title')}
 			>
-				<div className={styles.heroMeta}>
-					<div>
-						<span className={styles.heroMetaSmall}>KIND</span>
-						<strong>{kindLabel}</strong>
-					</div>
-					<div>
-						<span className={styles.heroMetaSmall}>YEAR</span>
-						<strong>{item.year}</strong>
-					</div>
-					<div>
-						<span className={styles.heroMetaSmall}>CATEGORY</span>
-						<strong>{item.category}</strong>
-					</div>
-					<div>
-						<span className={styles.heroMetaSmall}>RESULT</span>
-						<strong>{item.metric}</strong>
-					</div>
+				<div className={styles.caseMeta}>
+					<span className="tag">{t('demo')}</span>
+					<span className={`mono ${styles.heroMetaSmall}`}>{item.category}</span>
+					<span className={`mono ${styles.heroMetaSmall}`}>{item.year}</span>
+					<span className={`mono ${styles.heroMetaSmall}`}>{item.metric}</span>
 				</div>
 				<div className={styles.actions}>
 					{item.liveUrl ? (
@@ -142,40 +123,23 @@ export default async function CaseDetailPage({params}: PageProps) {
 								</li>
 							))}
 						</ul>
-						<dl className={styles.metaList}>
-							<div>
-								<dt>YEAR</dt>
-								<dd>{item.year}</dd>
-							</div>
-							<div>
-								<dt>KIND</dt>
-								<dd>{kindLabel}</dd>
-							</div>
-							<div>
-								<dt>RESULT</dt>
-								<dd>{item.metric}</dd>
-							</div>
-						</dl>
-						{item.kind === 'concept' ? (
-							<p className={styles.caseNote}>{t('note')}</p>
-						) : null}
+						<p className={styles.caseNote}>{t('demoNote')}</p>
 					</aside>
 				</div>
 			</section>
 
 			<section className={`section ${styles.block}`}>
 				<div className="container">
-					<p className={styles.eyebrow}>NEXT / CASES</p>
 					<h2 className={styles.h2}>{pages('otherCases')}</h2>
-					<div className={styles.relatedGrid} style={{marginTop: '1.25rem'}}>
-						{related.map(({entry, entryIndex}) => (
+					<div className={`${styles.relatedGrid} ${styles.relatedGridThree}`}>
+						{related.map((entry) => (
 							<Link
-								key={entry.name}
-								href={`/cases/${CASE_SLUGS[entryIndex]}`}
+								key={entry.slug}
+								href={`/cases/${entry.slug}`}
 								className={styles.relatedCard}
 							>
 								<span className={styles.relatedIndex}>
-									{String(entryIndex + 1).padStart(2, '0')}
+									{String(caseRank(entry.slug) + 1).padStart(2, '0')}
 								</span>
 								<span className={styles.relatedTitle}>{entry.name}</span>
 								<span className={styles.relatedMeta}>{entry.category}</span>

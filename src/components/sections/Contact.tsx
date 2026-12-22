@@ -1,6 +1,5 @@
 import {getTranslations} from 'next-intl/server';
 import {site} from '@/lib/site';
-import SectionHeading from '@/components/ui/SectionHeading';
 import PixelIcon, {type PixelIconName} from '@/components/brand/PixelIcon';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import MinskClock from './MinskClock';
@@ -15,9 +14,7 @@ type Channel = {
 	href?: string;
 };
 
-type ContactProps = {showHeading?: boolean};
-
-export default async function Contact({showHeading = true}: ContactProps = {}) {
+export default async function Contact() {
 	const t = await getTranslations('contact');
 
 	const channels: Channel[] = [
@@ -50,19 +47,8 @@ export default async function Contact({showHeading = true}: ContactProps = {}) {
 	];
 
 	return (
-		<section id="contact" className={`section ${styles.contact}`}>
+		<section id="contact" className={`section section--flush-top ${styles.contact}`}>
 			<div className="container">
-				{showHeading ? (
-					<SectionHeading
-						index={t('index')}
-						label={t('label')}
-						title={t('title')}
-						accent={t('titleAccent')}
-						typeName="section.contact"
-						intro={t('intro')}
-					/>
-				) : null}
-
 				<div className={styles.grid}>
 					<div className={styles.side}>
 						<ul className={styles.channels}>

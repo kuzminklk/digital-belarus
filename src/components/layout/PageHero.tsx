@@ -6,8 +6,6 @@ import styles from './PageHero.module.css';
 
 type PageHeroProps = {
 	locale: string;
-	/** Decorative instrument label, e.g. `SERVICES / 06`. */
-	kicker: string;
 	/** Real heading copy; also used by the generated mask. */
 	title: string;
 	/** Manifest key for the pixel-serif heading. */
@@ -19,7 +17,6 @@ type PageHeroProps = {
 
 export default async function PageHero({
 	locale,
-	kicker,
 	title,
 	typeName,
 	intro,
@@ -37,14 +34,12 @@ export default async function PageHero({
 					<span>{breadcrumb ?? title}</span>
 				</nav>
 
-				<p className={styles.kicker}>{kicker}</p>
-
 				<h1 id="page-title" className={styles.title}>
 					<PixelType locale={locale} name={typeName} text={title} maxWidth={1000} />
 				</h1>
 
 				{intro || children ? (
-					<div className={styles.bottom}>
+					<div className={styles.bottom} data-aside={children ? 'true' : 'false'}>
 						{intro ? <p className={styles.intro}>{intro}</p> : null}
 						{children ? <div className={styles.aside}>{children}</div> : null}
 					</div>

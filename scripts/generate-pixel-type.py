@@ -118,6 +118,12 @@ DISPLAY: dict[str, dict] = {
 	"case.central-park": {"height": 62, "block": 2, "max": 1000, "maxLines": 1, "tracking": 0.008, "weight": 600, "mobile": {"height": 48, "block": 2, "max": 390, "maxLines": 1}, "runs": [("cases.items[7].name", "roman")]},
 	"case.spadchyna": {"height": 62, "block": 2, "max": 1000, "maxLines": 1, "tracking": 0.008, "weight": 600, "mobile": {"height": 48, "block": 2, "max": 390, "maxLines": 1}, "runs": [("cases.items[8].name", "roman")]},
 	"case.prabot": {"height": 62, "block": 2, "max": 1000, "maxLines": 1, "tracking": 0.008, "weight": 600, "mobile": {"height": 48, "block": 2, "max": 390, "maxLines": 1}, "runs": [("cases.items[9].name", "roman")]},
+	"home.work": {"height": 46, "block": 2, "max": 860, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("home.work.title", "roman"), ("raw: ", "roman"), ("home.work.titleAccent", "italic")]},
+	"home.prices": {"height": 46, "block": 2, "max": 860, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("home.prices.title", "roman"), ("raw: ", "roman"), ("home.prices.titleAccent", "italic")]},
+	"home.founder": {"height": 46, "block": 2, "max": 860, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 42, "block": 2, "max": 390, "maxLines": 3}, "runs": [("home.founder.title", "roman"), ("raw: ", "roman"), ("home.founder.titleAccent", "italic")]},
+	"case.tavkor-plus": {"height": 62, "block": 2, "max": 1000, "maxLines": 2, "tracking": 0.008, "weight": 600, "mobile": {"height": 48, "block": 2, "max": 390, "maxLines": 2}, "runs": [("cases.items[10].name", "roman")]},
+	"case.mell": {"height": 62, "block": 2, "max": 1000, "maxLines": 1, "tracking": 0.008, "weight": 600, "mobile": {"height": 48, "block": 2, "max": 390, "maxLines": 1}, "runs": [("cases.items[11].name", "roman")]},
+	"case.brows": {"height": 62, "block": 2, "max": 1000, "maxLines": 1, "tracking": 0.008, "weight": 600, "mobile": {"height": 48, "block": 2, "max": 390, "maxLines": 1}, "runs": [("cases.items[12].name", "roman")]},
 	"footer.brand": {
 		"height": 98,
 		"block": 7,

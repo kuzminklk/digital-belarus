@@ -29,13 +29,12 @@ export default async function PricingPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="PRICING / 01"
 				title={pages('pricing.title')}
 				typeName="page.pricing"
 				intro={pages('pricing.intro')}
 			/>
-			<Pricing showHeading={false} />
-			<CtaBand />
+			<Pricing />
+			<CtaBand tone="primary" />
 		</>
 	);
 }

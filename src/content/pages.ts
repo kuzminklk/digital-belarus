@@ -15,31 +15,44 @@ export const SERVICE_SLUGS = [
 
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
+/**
+ * Curated portfolio order. Every item in `cases.items` carries a `slug`; the
+ * catalog order is no longer assumed to be the display order.
+ */
 export const CASE_SLUGS = [
+	'tavkor-plus',
 	'rubens',
-	'accounting-volkovysk',
-	'tourist-volkovysk',
-	'happy-people',
-	'day-night',
+	'mell',
+	'brows',
 	'reforma',
-	'yasna',
+	'day-night',
+	'accounting-volkovysk',
 	'central-park',
+	'happy-people',
+	'tourist-volkovysk',
+	'yasna',
 	'spadchyna',
 	'prabot',
 ] as const;
 
 export type CaseSlug = (typeof CASE_SLUGS)[number];
 
-/** Case images follow the order of `cases.items` in the message catalogs. */
+/** Four strongest projects shown on the home page. */
+export const FEATURED_CASE_SLUGS: readonly CaseSlug[] = ['tavkor-plus', 'rubens', 'mell', 'brows'];
+
+/** Case cover art follows the same 16-colour pixel-art pipeline for every slug. */
 export const CASE_IMAGES: Record<CaseSlug, string> = {
+	'tavkor-plus': '/pixel/case-tavkor-plus.png',
 	rubens: '/pixel/case-rubens.png',
-	'accounting-volkovysk': '/pixel/case-accounting-volkovysk.png',
-	'tourist-volkovysk': '/pixel/case-tourist-volkovysk.png',
-	'happy-people': '/pixel/case-happy-people.png',
-	'day-night': '/pixel/case-day-night.png',
+	mell: '/pixel/case-mell.png',
+	brows: '/pixel/case-brows.png',
 	reforma: '/pixel/case-reforma.png',
-	yasna: '/pixel/case-yasna.png',
+	'day-night': '/pixel/case-day-night.png',
+	'accounting-volkovysk': '/pixel/case-accounting-volkovysk.png',
 	'central-park': '/pixel/case-central-park.png',
+	'happy-people': '/pixel/case-happy-people.png',
+	'tourist-volkovysk': '/pixel/case-tourist-volkovysk.png',
+	yasna: '/pixel/case-yasna.png',
 	spadchyna: '/pixel/case-spadchyna.png',
 	prabot: '/pixel/case-prabot.png',
 };
@@ -60,4 +73,9 @@ export function isServiceSlug(value: string): value is ServiceSlug {
 
 export function isCaseSlug(value: string): value is CaseSlug {
 	return (CASE_SLUGS as readonly string[]).includes(value);
+}
+
+export function caseRank(slug: string): number {
+	const index = (CASE_SLUGS as readonly string[]).indexOf(slug);
+	return index === -1 ? CASE_SLUGS.length : index;
 }

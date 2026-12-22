@@ -29,12 +29,11 @@ export default async function FaqPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="FAQ / 09"
 				title={pages('faq.title')}
 				typeName="page.faq"
 				intro={pages('faq.intro')}
 			/>
-			<FAQ showHeading={false} />
+			<FAQ />
 			<CtaBand />
 		</>
 	);

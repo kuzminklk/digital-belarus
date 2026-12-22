@@ -152,6 +152,12 @@ hr {
 	padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 
+/* Hub pages open with a PageHero, so the first content block does not need a
+   full section-sized gap above it. */
+.section--flush-top {
+	padding-top: clamp(2rem, 4vw, 3.5rem);
+}
+
 /* Paper sections alternate surfaces using warm cream / deepened daylight tones. */
 .on-paper {
 	--bg: var(--bg-alt);

@@ -32,7 +32,6 @@ export default async function AboutPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="STUDIO / 08"
 				title={pages('about.title')}
 				typeName="page.about"
 				intro={pages('about.intro')}

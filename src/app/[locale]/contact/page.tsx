@@ -28,12 +28,11 @@ export default async function ContactPage({params}: PageProps) {
 		<>
 			<PageHero
 				locale={locale}
-				kicker="CONTACT / 09"
 				title={pages('contact.title')}
 				typeName="page.contact"
 				intro={pages('contact.intro')}
 			/>
-			<Contact showHeading={false} />
+			<Contact />
 		</>
 	);
 }

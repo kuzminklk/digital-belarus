@@ -304,3 +304,20 @@
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
+
+.caseMeta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem 0.9rem;
+}
+
+.relatedGridThree {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+	.relatedGridThree {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

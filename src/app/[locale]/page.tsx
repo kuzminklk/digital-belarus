@@ -3,16 +3,10 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import type {Locale} from '@/i18n/routing';
 import {pageMetadata} from '@/lib/seo';
 import Hero from '@/components/sections/Hero';
-import Approach from '@/components/sections/Approach';
-import Mission from '@/components/sections/Mission';
-import Services from '@/components/sections/Services';
-import Process from '@/components/sections/Process';
-import Cases from '@/components/sections/Cases';
-import Pricing from '@/components/sections/Pricing';
-import Why from '@/components/sections/Why';
-import Studio from '@/components/sections/Studio';
-import FAQ from '@/components/sections/FAQ';
-import Contact from '@/components/sections/Contact';
+import HomeWork from '@/components/sections/HomeWork';
+import HomePrices from '@/components/sections/HomePrices';
+import HomeFounder from '@/components/sections/HomeFounder';
+import CtaBand from '@/components/layout/CtaBand';
 
 type HomePageProps = {
 	params: Promise<{locale: string}>;
@@ -36,16 +30,10 @@ export default async function HomePage({params}: HomePageProps) {
 	return (
 		<>
 			<Hero />
-			<Approach />
-			<Mission />
-			<Services />
-			<Process />
-			<Cases />
-			<Pricing />
-			<Why />
-			<Studio />
-			<FAQ />
-			<Contact />
+			<HomeWork />
+			<HomePrices />
+			<HomeFounder />
+			<CtaBand tone="primary" />
 		</>
 	);
 }

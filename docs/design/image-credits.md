@@ -10,6 +10,9 @@ dithered prints in the two brand inks (`#12100d` and `#ebe2d1`); the founder
 portrait adds a 4-tone solar-yellow spice ramp (`#8a6008` / `#f0c419`) extracted
 from the founder's jacket; and portfolio case covers (`case-*`) render as
 16-colour Bayer-dithered pixel art (`240 × 180` upscaled `×5` to `1200 × 900`).
+Three of those covers — `case-tavkor-plus`, `case-mell` and `case-brows` — are
+for the studio's own demo projects and are adapted from the demo sites' local
+venue/company photography (see [Demo-project covers](#demo-project-covers)).
 This file is the licence record: update it whenever a source, crop or generated
 asset changes.
 
@@ -33,6 +36,9 @@ asset changes.
 | `public/pixel/case-central-park.png`                                                      | 1200 × 900           | [Cafe Interior with Coffee](https://commons.wikimedia.org/wiki/File:Cafe_Interior_with_Coffee.jpg)                                                                                                                                                                               | Kavig624                                              | CC0 1.0 (public-domain dedication)     |
 | `public/pixel/case-spadchyna.png`                                                         | 1200 × 900           | [Ceramic Wisents from Ivianiec… 1970s](https://commons.wikimedia.org/wiki/File:2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg)                                                                                 | Tatiana Markina (Tess Mattew)                         | **CC BY-SA 4.0** — see below           |
 | `public/pixel/case-prabot.png`                                                            | 1200 × 900           | hand-built Telegram chat UI, no photograph                                                                                                                                                                                                                                       | Digital Belarus                                       | © Digital Belarus                      |
+| `public/pixel/case-tavkor-plus.png`                                                       | 1200 × 900           | `../../tavkor/public/images/editorial/hero-b.webp` — AZS № 79, Vishnevka (2024), Tavkor Plus editorial plate                                                                                                                                                                     | ООО «Тавкор Плюс» (company documentary photography)   | Owner's photo; no licence asserted     |
+| `public/pixel/case-mell.png`                                                              | 1200 × 900           | `../../mell/public/images/play-billiard.webp` — racked billiard balls and cue ([`@cafe_mell_loungebar`](https://www.instagram.com/cafe_mell_loungebar), post `Ce0tT2PIzSs_0`, 2022-06-15)                                                                                        | Mell / `@cafe_mell_loungebar`                         | © Mell; no licence asserted            |
+| `public/pixel/case-brows.png`                                                             | 1200 × 900           | `../../brows/public/images/hero/hero-brow.jpg` — editorial brow and eye close-up ([`@oh_bro.vi`](https://www.instagram.com/oh_bro.vi), post `DfJ1U6xtNlt`)                                                                                                                       | «Ох Брови» / `@oh_bro.vi`                             | © «Ох Брови»; no licence asserted      |
 | `public/favicon.svg`, `public/icon.png`, `public/apple-icon.png`, `public/brand/mark.svg` | 16 / 512 / 180 / 512 | pixel mark grid                                                                                                                                                                                                                                                                  | Digital Belarus                                       | © Digital Belarus                      |
 | `public/og/{ru,be,en}.png`                                                                | 1200 × 630           | own composition + lunar/type assets above                                                                                                                                                                                                                                        | Digital Belarus                                       | © Digital Belarus                      |
 
@@ -61,6 +67,47 @@ asset changes.
   reused outside the site, treat it as © Digital Belarus.
 - **Founder portrait** — own photograph; a model/property release is held by the
   studio.
+
+## Demo-project covers
+
+`case-tavkor-plus.png`, `case-mell.png` and `case-brows.png` are portfolio
+covers for the studio's own demo projects. In each case the underlying
+photography belongs to the sibling demo project and its original owner; it is
+used here with the demo project's own asset pipeline and credit record as the
+source of truth. The pixel-art adaptation is made by Digital Belarus for the
+demo portfolio, and no open licence is asserted for either the photography or
+the adaptation — reusable licensing is **not** granted by this document.
+
+- **Tavkor Plus (`tavkor-plus`)** — `../../tavkor/public/images/editorial/hero-b.webp`,
+  the AZS № 79, Vishnevka (2024) editorial plate from ООО «Тавкор Плюс»'s own
+  documentary photography. Per
+  [Tavkor Plus image credits](../../tavkor/docs/design/image-credits.md), the
+  company's photographs remain © ООО «Тавкор Плюс» and the sibling project
+  records no signed licence file; they are republished there within the
+  engagement that builds the company's own site. The sibling's primary
+  `editorial/hero.webp` (AZS № 11, Brest) was reviewed first, but its 4:3 crop
+  is dominated by flat pavement under overcast light, so the cover uses
+  `hero-b.webp` for a sunlit finished station.
+- **Mell (`mell`)** — `../../mell/public/images/play-billiard.webp`, racked
+  billiard balls and a cue on green cloth from Mell's own public Instagram
+  account `@cafe_mell_loungebar` (post `Ce0tT2PIzSs_0`, 2022-06-15). Per
+  [Mell image credits](../../mell/docs/design/image-credits.md), the
+  photographs remain © Mell / `@cafe_mell_loungebar` and are not licensed for
+  redistribution as stock. The sibling hero `hero-room.webp` is a dark 2:1
+  panorama whose 4:3 crop loses the neon sign and reads as noise at 240 × 180;
+  `play-billiard.webp` is the stronger 4:3 venue photograph.
+- **Brows / Ох Брови (`brows`)** — `../../brows/public/images/hero/hero-brow.jpg`,
+  an editorial brow and eye close-up from the studio's own public Instagram
+  profile `@oh_bro.vi` (post `DfJ1U6xtNlt`). Per
+  [Brows image credits](../../brows/docs/content/image-credits.md), salon
+  photography belongs to «Ох Брови» and may not be reused elsewhere. The
+  sibling `hero-portrait.jpg` was also reviewed; `hero-brow.jpg` frames the
+  brow work more directly and crops cleanly to 4:3.
+
+The three covers use the same deterministic 16-colour Bayer pipeline and
+default contrast/saturation/sharpness settings as the client covers; only the
+source and crop differ. If a demo project replaces its photography, update the
+`SOURCES` paths, crops and this section together.
 
 ## Attribution obligations
 
@@ -114,6 +161,9 @@ SIL Open Font License 1.1.
 | `case-central-park`         | `(0, 1400, 2268, 3101)`        | 240 × 180 | ×5      | 16-colour Bayer pixel art   |
 | `case-spadchyna`            | `(400, 700, 3000, 2650)`       | 240 × 180 | ×5      | 16-colour Bayer pixel art   |
 | `case-prabot`               | drawn, 600 × 450 modules at ×2 | —         | ×2      | 16-colour pixel Telegram UI |
+| `case-tavkor-plus`          | `(540, 0, 1740, 900)`          | 240 × 180 | ×5      | 16-colour Bayer pixel art   |
+| `case-mell`                 | `(0, 450, 1200, 1350)`         | 240 × 180 | ×5      | 16-colour Bayer pixel art   |
+| `case-brows`                | `(0, 280, 1184, 1168)`         | 240 × 180 | ×5      | 16-colour Bayer pixel art   |
 
 Target ink coverage is measured on the 1-bit bitmap before colourising. Photos
 on ink use high coverage (62–70% ink, cream highlights); engravings on cream use
@@ -124,6 +174,9 @@ low coverage (28–30% ink); the portrait sits in between.
 ```bash
 # 1. Regenerate the two-tone image set (downloads missing sources into .cache)
 python3 scripts/generate-pixel-images.py
+
+# 1a. Regenerate only the three demo-project covers
+python3 scripts/generate-pixel-images.py --only case-tavkor-plus,case-mell,case-brows
 
 # 2. Regenerate the mark, favicon and app icons
 python3 scripts/generate-brand-assets.py

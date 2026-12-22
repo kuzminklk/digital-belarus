@@ -1,7 +1,9 @@
 import {getTranslations} from 'next-intl/server';
-import SectionHeading from '@/components/ui/SectionHeading';
+import {Link} from '@/i18n/navigation';
 import Reveal from '@/components/ui/Reveal';
-import CalculatorSheet from './CalculatorSheet';
+import ArrowIcon from '@/components/ui/ArrowIcon';
+import PriceList from './PriceList';
+import type {ServiceItem} from './Services';
 import styles from './Pricing.module.css';
 
 type PricingContext = {
@@ -13,35 +15,22 @@ type PricingContext = {
 	points: string[];
 };
 
-type PricingProps = {
-	showHeading?: boolean;
-};
-
-/** Unified pricing section: regional/scale rates + live service calculator. */
-export default async function Pricing({showHeading = true}: PricingProps) {
+/** Pricing page: regional/scale/pro-bono logic, base Minsk price list and a calculator link. */
+export default async function Pricing() {
 	const t = await getTranslations('pricing');
+	const services = await getTranslations('services');
+	const pages = await getTranslations('pages');
+	const common = await getTranslations('common');
 	const contexts = t.raw('contexts') as PricingContext[];
-	const calcTitle = t('calculator.title');
-	const calcTitleAccent = t('calculator.titleAccent');
+	const items = services.raw('items') as ServiceItem[];
 
 	return (
 		<section
 			id="pricing"
-			className={`section on-paper ${styles.pricing}`}
+			className={`section section--flush-top on-paper ${styles.pricing}`}
 			aria-label={t('label')}
 		>
 			<div className="container">
-				{showHeading ? (
-					<SectionHeading
-						index={t('index')}
-						label={t('label')}
-						title={t('title')}
-						accent={t('titleAccent')}
-						typeName="section.pricing"
-						intro={t('intro')}
-					/>
-				) : null}
-
 				<div className={styles.contexts}>
 					{contexts.map((context, index) => (
 						<Reveal
@@ -58,7 +47,7 @@ export default async function Pricing({showHeading = true}: PricingProps) {
 									<span className={`mono ${styles.code}`}>{context.code}</span>
 									<span className={`mono ${styles.rate}`}>{context.rate}</span>
 								</header>
-								<h3 className={styles.title}>{context.title}</h3>
+								<h2 className={styles.title}>{context.title}</h2>
 								<p className={styles.description}>{context.description}</p>
 								<ul className={styles.points}>
 									{context.points.map((point) => (
@@ -70,18 +59,24 @@ export default async function Pricing({showHeading = true}: PricingProps) {
 					))}
 				</div>
 
-				<div id="calculator" className={styles.calcBlock}>
-					<div className={styles.calcHeader}>
-						<p className={`mono ${styles.calcKicker}`}>
-							{t('calculator.index')} — {t('calculator.label')}
-						</p>
-						<h3 className={styles.calcHeading}>
-							{calcTitle} <span className={styles.calcAccent}>{calcTitleAccent}</span>
-						</h3>
-						<p className={styles.calcIntro}>{t('calculator.intro')}</p>
+				<div className={styles.baseBlock}>
+					<div className={styles.baseHead}>
+						<p className={`mono ${styles.baseLabel}`}>{t('baseLabel')}</p>
+						<h2 className={styles.baseTitle}>{t('baseTitle')}</h2>
+						<p className={styles.baseIntro}>{t('baseIntro')}</p>
 					</div>
+					<PriceList items={items} />
+				</div>
 
-					<CalculatorSheet />
+				<div className={styles.actions}>
+					<Link href="/calculator" className="btn btn--primary">
+						{common('ctaEstimate')}
+						<ArrowIcon />
+					</Link>
+					<Link href="/services" className="link-underline">
+						{pages('allServices')}
+						<ArrowIcon size={12} />
+					</Link>
 				</div>
 
 				<Reveal>

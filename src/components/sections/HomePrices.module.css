@@ -1,0 +1,78 @@
+.prices {
+	position: relative;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+	align-items: start;
+	gap: clamp(2rem, 5vw, 5rem);
+}
+
+.aside {
+	display: grid;
+	gap: 1rem;
+}
+
+.context {
+	display: grid;
+	gap: 0.45rem;
+	padding: clamp(1.1rem, 2vw, 1.5rem);
+	border: 1px solid var(--line);
+}
+
+.featured {
+	border-color: var(--accent-line);
+	border-top: 2px solid var(--accent);
+}
+
+.rate {
+	justify-self: start;
+	padding: 0.25rem 0.55rem;
+	background: var(--accent);
+	color: var(--accent-ink);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.contextTitle {
+	margin: 0;
+	color: var(--fg);
+	font-family: var(--font-pixel);
+	font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+	font-weight: 500;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.contextText {
+	margin: 0;
+	color: var(--fg-dim);
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: 0.25rem;
+}
+
+.note {
+	margin: 0;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+}

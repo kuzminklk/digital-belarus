@@ -22,7 +22,6 @@ type ProBono = {
 export default async function Mission() {
 	const t = await getTranslations('mission');
 	const pillars = t.raw('pillars') as Pillar[];
-	const disciplines = t.raw('disciplines') as string[];
 	const proBono = t.raw('proBono') as ProBono;
 
 	return (
@@ -52,19 +51,6 @@ export default async function Mission() {
 						</Reveal>
 					))}
 				</div>
-
-				<Reveal>
-					<div className={styles.disciplines}>
-						<p className={`mono ${styles.disciplinesLabel}`}>{t('disciplinesLabel')}</p>
-						<ul className={styles.disciplineList}>
-							{disciplines.map((item) => (
-								<li className="tag" key={item}>
-									{item}
-								</li>
-							))}
-						</ul>
-					</div>
-				</Reveal>
 
 				<Reveal>
 					<aside className={`panel ${styles.proBono}`}>

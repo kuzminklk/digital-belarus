@@ -118,6 +118,28 @@ SOURCES = {
         "path": str(WORLD / "reforma" / "public" / "images" / "v2" / "studio" / "hero-portrait.jpg"),
         "url": None,
     },
+    # Tavkor Plus demo: general contractor documentary photography. The
+    # sibling's primary hero (hero.webp, AZS № 11 Brest) is 2000x900, so every
+    # 4:3 crop keeps roughly half the frame as flat pavement under overcast
+    # light; hero-b.webp (AZS № 79, Vishnevka, 2024) is the same 2:1 shape but
+    # gives the cover a sunlit, high-contrast finished station.
+    "tavkor": {
+        "path": str(WORLD / "tavkor" / "public" / "images" / "editorial" / "hero-b.webp"),
+        "url": None,
+    },
+    # Mell demo: venue photography from @cafe_mell_loungebar. Racked billiard
+    # balls on green cloth (play-billiard.webp, 1200x1488) crop cleanly to 4:3
+    # and read as pixel art far better than the dark 2:1 hall panorama.
+    "mell": {
+        "path": str(WORLD / "mell" / "public" / "images" / "play-billiard.webp"),
+        "url": None,
+    },
+    # Brows / Ох Брови demo: studio photography from @oh_bro.vi. Editorial brow
+    # and eye close-up (hero-brow.jpg, 1184x1568) crops cleanly to 4:3.
+    "brows": {
+        "path": str(WORLD / "brows" / "public" / "images" / "hero" / "hero-brow.jpg"),
+        "url": None,
+    },
 }
 
 # Pixel-art Telegram chat for the PraBot case, drawn from scratch (no photo).
@@ -745,6 +767,30 @@ def main() -> None:
             name="case-spadchyna",
             source_key="pottery",
             crop=(400, 700, 3000, 2650),
+            colors=16,
+        )
+    # Demo projects: Tavkor Plus (general contractor), Mell (lounge bar and
+    # billiard hall), Brows / Ох Брови (brow and lash studio). Same 16-colour
+    # Bayer pipeline as the client covers above.
+    if wanted("case-tavkor-plus"):
+        save_pixel_case(
+            name="case-tavkor-plus",
+            source_key="tavkor",
+            crop=(540, 0, 1740, 900),
+            colors=16,
+        )
+    if wanted("case-mell"):
+        save_pixel_case(
+            name="case-mell",
+            source_key="mell",
+            crop=(0, 450, 1200, 1350),
+            colors=16,
+        )
+    if wanted("case-brows"):
+        save_pixel_case(
+            name="case-brows",
+            source_key="brows",
+            crop=(0, 280, 1184, 1168),
             colors=16,
         )
 

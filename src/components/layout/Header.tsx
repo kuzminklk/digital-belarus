@@ -165,7 +165,9 @@ export default function Header() {
 							className={styles.mobileLink}
 							onClick={() => setOpen(false)}
 						>
-							<span className={styles.mobileIndex}>07</span>
+							<span className={styles.mobileIndex}>
+								{String(mainNav.length + 1).padStart(2, '0')}
+							</span>
 							{t('nav.contact')}
 						</Link>
 					</nav>

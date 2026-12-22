@@ -5,18 +5,14 @@ import PixelType from '@/components/brand/PixelType';
 import ArrowIcon from '@/components/ui/ArrowIcon';
 import styles from './Hero.module.css';
 
-type Metric = {value: string; label: string};
-
 export default async function Hero() {
 	const t = await getTranslations('hero');
-	const common = await getTranslations('common');
 	const locale = await getLocale();
-	const metrics = t.raw('metrics') as Metric[];
 
 	return (
 		<section className={styles.hero} aria-labelledby="hero-title">
-			<div className={styles.intro}>
-				<div className={`container ${styles.topline}`}>
+			<div className={`container ${styles.intro}`}>
+				<div className={styles.topline}>
 					<p className={styles.eyebrow}>
 						<span className={styles.cross} aria-hidden="true" />
 						{t('eyebrow')}
@@ -27,7 +23,7 @@ export default async function Hero() {
 					</p>
 				</div>
 
-				<div className={`container ${styles.titleBlock}`}>
+				<div className={styles.titleBlock}>
 					<h1
 						id="hero-title"
 						className={styles.title}
@@ -54,7 +50,7 @@ export default async function Hero() {
 								{t('primaryCta')}
 								<ArrowIcon />
 							</Link>
-							<Link href="/services" className="btn btn--ghost">
+							<Link href="/cases" className="btn btn--ghost">
 								{t('secondaryCta')}
 							</Link>
 						</div>
@@ -75,48 +71,22 @@ export default async function Hero() {
 					/>
 					<div className={styles.hud} aria-hidden="true">
 						<span className={styles.hudTopLeft}>BY · 2026</span>
-						<span className={styles.hudTopRight}>OBSERVATION / 001</span>
-						<span className={styles.hudBottomLeft}>MINSK · {t('coordinates')}</span>
-						<span className={styles.hudBottomRight}>ONLINE</span>
-						<span className={styles.corner} data-corner="tl" />
-						<span className={styles.corner} data-corner="tr" />
-						<span className={styles.corner} data-corner="bl" />
-						<span className={styles.corner} data-corner="br" />
+						<span className={styles.hudBottomRight}>MINSK · {t('coordinates')}</span>
 					</div>
 				</div>
 				<figcaption className={styles.caption}>
 					<span>FIG. 01 — NASA / APOLLO 17 · PUBLIC DOMAIN</span>
 					<span>{t('mapCaption')}</span>
-					<span>{common('minsk')}</span>
 				</figcaption>
 			</figure>
 
 			<div className={`container ${styles.bottom}`}>
-				<dl className={styles.metrics}>
-					{metrics.map((metric, index) => (
-						<div className={styles.metric} key={metric.label}>
-							<dt className="mono muted">0{index + 1}</dt>
-							<dd>
-								<span className={styles.metricValue}>{metric.value}</span>
-								<span className={styles.metricLabel}>{metric.label}</span>
-							</dd>
-						</div>
-					))}
-				</dl>
-
-				<div className={styles.bottomMeta}>
-					<p className={styles.bottomNote}>
-						<span className="mono">{common('workingHours')}</span>
-						<span className={styles.bottomDot} aria-hidden="true" />
-						<span className="mono">{common('responseTime')}</span>
-					</p>
-					<a href="#approach" className={styles.scroll}>
-						<span>{t('scroll')}</span>
-						<span className={styles.scrollLine} aria-hidden="true">
-							<span />
-						</span>
-					</a>
-				</div>
+				<a href="#work" className={styles.scroll}>
+					<span>{t('scroll')}</span>
+					<span className={styles.scrollLine} aria-hidden="true">
+						<span />
+					</span>
+				</a>
 			</div>
 		</section>
 	);
