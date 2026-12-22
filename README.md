@@ -2,11 +2,11 @@
 
 ### Description
 
-«Цифровая Беларусь» is the website of an independent digital studio in Minsk. It builds websites, Telegram bots, AI assistants and automation for Belarusian businesses — and takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a fast statically pre-rendered multi-page site in Russian, Belarusian and English with a transparent pricing calculator and a brief handed off to Telegram.
+«Цифровая Беларусь» is the website of an independent, founder-led engineering studio in Minsk. It builds websites, Telegram bots, AI assistants and automation for Belarusian businesses — and takes on non-commercial social or exploratory projects that bring modern technology, order and cultural value to Belarus. It is a fast statically pre-rendered multi-page site in Russian, Belarusian and English: a short editorial home, full service and price pages, 13 honestly labelled demo projects, a transparent calculator and a brief handed off to Telegram.
 
 The visual language is a warm observatory in two modes — **Night Ink** (`#12100d` / `#ebe2d1`) and **Daylight Paper** (`#f5efe2` / `#e6dcc8` / `#12100d`) — seasoned with one restrained **solar-yellow** spice accent (`#f0c419`, paired with burnished ochre `#7a5600` for light-surface text), pixel-serif display masks generated from Cormorant Garamond, Handjet pixel mono for interface and body copy, 1-bit dithered observatory plates (NASA lunar photography, archival star charts), a solar-yellow spiced founder portrait, and 16-colour Bayer-dithered pixel-art portfolio covers. Belarus is present through the pixel rushnyk mark, ornament rules and Minsk/53.9006°N read-outs.
 
-![Digital Belarus landing page](docs/qa/screenshots/desktop-hero.jpg)
+![Digital Belarus — v4 home page in Daylight mode](docs/qa/screenshots/2026-12-23-home.jpg)
 
 ### Technologies
 
@@ -25,7 +25,7 @@ Version control: Git, GitHub
 - [AGENTS.md](AGENTS.md) — project guide for artificial-intelligence agents
 - [docs/specs](docs/specs) — feature specifications and acceptance criteria
 - [docs/decisions](docs/decisions) — architecture decision records
-- [docs/design](docs/design) — visual language, pixel type, ornament, image credits
+- [docs/design](docs/design) — positioning, visual language, pixel type, ornament, image credits
 - [docs/content](docs/content) — translation policy and glossary
 - [docs/qa](docs/qa) — verification reports and production screenshots
 - [docs/ops](docs/ops) — deployment and operations
@@ -46,27 +46,31 @@ Initially built with DeepSeek Harness (`DeepSeek V4.1 Flash (Max)`) and an Agent
 8. **v3 upgrade:** added the Mission, Vision & Vibe section (including pro-bono / interest-driven social projects), implemented the Daylight Paper light theme with a solar-yellow spice accent and zero-flash `ThemeSwitcher`, and expanded the portfolio to eight cases with Tourist Volkovysk, Happy People, Day Night and Reforma
 9. **v3.1 pricing & toolkit alignment:** unified the tier cards and interactive estimator into one regional/scale pricing model (`−25%` for small local businesses outside Minsk, `1.0×` standard, `1.3×` complex, `0 BYN` pro bono) with 2026 Belarusian BYN rates, and expanded the studio toolkit from six to ten services
 10. **v3.2 pixel-art upgrade & 10 cases:** aligned `ThemeSwitcher` to display the active theme icon and label, upgraded all project covers to 16-colour Bayer-dithered pixel art, added solar-yellow spice to the founder portrait, and expanded the portfolio to ten cases with Rubens and Accounting Consultation
+11. **v4 "Observatory, Edited" reset:** reviewed the project against the private business research (regional small-business focus, no paid proof yet, future LLC → government → own products path) and the sibling reduction lessons; cut the home from 11 sections / 19,768 px to five parts / 6,892 px, added Tavkor Plus, Mell and Ох Брови as demo projects, replaced live/social/concept labels and case dialogs with honest demo labels and case-page links, removed page kickers and inherited indices, separated the base price list (`/pricing`) from the calculator (`/calculator`), fixed the back-to-top link and theme/calculator accessibility, and rewrote key copy in a founder-led voice
 
 ### Pages
 
-| Route                                                                                                                                | Contents                                                                                                             |
-| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `/{locale}`                                                                                                                          | Home: hero, approach, mission, services, process, cases, unified pricing & calculator, reasons, studio, FAQ, contact |
-| `/{locale}/services`                                                                                                                 | Services hub (ten directions)                                                                                        |
-| `/{locale}/services/{websites,commerce,bots,ai,automation,web-apps,redesign,local-seo,design,analytics}`                             | Ten service detail pages                                                                                             |
-| `/{locale}/cases`                                                                                                                    | Projects hub (filterable by live, social, concept)                                                                   |
-| `/{locale}/cases/{rubens,accounting-volkovysk,tourist-volkovysk,happy-people,day-night,reforma,yasna,central-park,spadchyna,prabot}` | Ten case-study pages                                                                                                 |
-| `/{locale}/pricing`                                                                                                                  | Unified regional/scale pricing and calculator                                                                        |
-| `/{locale}/calculator`                                                                                                               | Standalone calculator                                                                                                |
-| `/{locale}/about`                                                                                                                    | Studio, approach, mission, principles and founder                                                                    |
-| `/{locale}/faq`                                                                                                                      | All questions                                                                                                        |
-| `/{locale}/contact`                                                                                                                  | Contact channels and brief form                                                                                      |
-| `/{locale}/privacy`                                                                                                                  | Data policy                                                                                                          |
+| Route                                                                                                                                                       | Contents                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/{locale}`                                                                                                                                                 | Home: hero → 01 selected work (4 demos) → 02 key prices → 03 founder, mission and vision → CTA |
+| `/{locale}/services`                                                                                                                                        | Services hub: ten directions and the four-step process                                         |
+| `/{locale}/services/{websites,commerce,bots,ai,automation,web-apps,redesign,local-seo,design,analytics}`                                                    | Ten service detail pages                                                                       |
+| `/{locale}/cases`                                                                                                                                           | Demo portfolio gallery: 13 projects, one honest demo label, links to case pages                |
+| `/{locale}/cases/{tavkor-plus,rubens,mell,brows,reforma,day-night,accounting-volkovysk,central-park,happy-people,tourist-volkovysk,yasna,spadchyna,prabot}` | Thirteen case pages                                                                            |
+| `/{locale}/pricing`                                                                                                                                         | Regional/scale/pro-bono logic and the 10-row base Minsk price list                             |
+| `/{locale}/calculator`                                                                                                                                      | Standalone pricing calculator                                                                  |
+| `/{locale}/about`                                                                                                                                           | Approach, mission/vision/taste, studio/founder and why direct                                  |
+| `/{locale}/faq`                                                                                                                                             | All questions                                                                                  |
+| `/{locale}/contact`                                                                                                                                         | Contact channels and brief form                                                                |
+| `/{locale}/privacy`                                                                                                                                         | Data policy                                                                                    |
+
+Every portfolio item is currently a **demo project**: 10 from the internal projects database and three studio demos (Yasna, Spadchyna, PraBot). Eleven have live demo links; Spadchyna and PraBot are documented concepts without a public link. Commercial cases and testimonials enter only after delivery and permission.
 
 ### To-dos
 
-- Add real client testimonials and replace the two concept cases when commercial projects are available
-- Replace the concept imagery with real client photography when it exists
+- Deliver the first paid projects and publish real commercial cases (with permission); replace demo-only proof project by project
+- Add real phone, e-mail, legal details/УНП and a `.by` domain when they exist — never invent them
+- Move toward the vision in [positioning](docs/design/positioning.md): LLC when clients or tenders require it, then business/government work and own products
 - Add automated visual regression and Lighthouse checks to CI
 - Wire the brief form to a serverless Telegram delivery endpoint (optional; the current flow uses a safe client-side handoff)
 - Consider a custom domain
@@ -142,7 +146,8 @@ src/app/[locale]/    locale layout; home, services, cases, pricing, calculator,
 src/components/
   brand/             pixel mark, pixel type, rushnyk, icons
   layout/            header, footer, grain
-  sections/          hero and all content sections
+  sections/          hero, home work/prices/founder, services, pricing, cases,
+                     price list, process, studio, FAQ, contact
   ui/                section heading, reveal, arrows
 src/content/         language-independent data (Belarus outline, type manifest)
 src/i18n/            routing, request config, navigation helpers
@@ -159,7 +164,7 @@ The user-facing content is Russian, Belarusian and English; code, comments and d
 
 ## Credits
 
-Design direction inspired by the [NOCTRA Observatory website concept](https://www.behance.net/gallery/248063485/NOCTRA-Observatory-Website-Design-UXUI); content structure inspired by [Volga Digital](https://volga-digital.ru/). Imagery: NASA Apollo 17 (public domain), Cellarius _Atlas Coelestis_ (CC0/BL), CC0 and CC BY-SA 4.0 sources documented in [docs/design/image-credits.md](docs/design/image-credits.md). Typefaces: Cormorant Garamond and Handjet, SIL Open Font License. Founder portrait: the founder's GitHub avatar.
+Design direction adapted from the [NOCTRA Observatory website concept](https://www.behance.net/gallery/248063485/NOCTRA-Observatory-Website-Design-UXUI); the early content structure was inspired by [Volga Digital](https://volga-digital.ru/) and was restructured in v4 around the studio's own research and positioning ([positioning](docs/design/positioning.md), [ADR 0013](docs/decisions/0013-honest-demo-portfolio-and-founder-led-positioning.md), [ADR 0014](docs/decisions/0014-home-reset-and-editorial-restraint.md)). Imagery: NASA Apollo 17 (public domain), Cellarius _Atlas Coelestis_ (public domain), CC0 and CC BY-SA 4.0 sources plus project photography from the studio's demo sites, all documented in [docs/design/image-credits.md](docs/design/image-credits.md). Typefaces: Cormorant Garamond and Handjet, SIL Open Font License. Founder portrait: the founder's own photograph.
 
 ## License
 

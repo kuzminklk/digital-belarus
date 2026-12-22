@@ -1,34 +1,37 @@
 # Visual language
 
-Status: implemented (v3 — Night & Daylight observatory + yellow spice)
+Status: implemented (v4 "Observatory, Edited", 2026-12-23)
 Owner: designer
-Related: [design/visual-language.md](../design/visual-language.md) | [design/typography.md](../design/typography.md) | [design/ornament.md](../design/ornament.md) | [design/image-credits.md](../design/image-credits.md) | [decision 0008](../decisions/0008-warm-two-tone-pixel-serif-redesign.md) | [decision 0010](../decisions/0010-daylight-theme-yellow-accent-and-mission.md)
+Related: [design/visual-language.md](../design/visual-language.md) | [brief](../design/brief.md) | [positioning](../design/positioning.md) | [typography](../design/typography.md) | [ornament](../design/ornament.md) | [image credits](../design/image-credits.md) | [decision 0013](../decisions/0013-honest-demo-portfolio-and-founder-led-positioning.md) | [decision 0014](../decisions/0014-home-reset-and-editorial-restraint.md)
 
 ## Problem
 
-The v2 warm two-tone palette gave the site an unmistakable archival identity, but lacked a daylight reading mode and a restrained focal accent for interactive states, indices and social project tags.
+The v3 palette and imagery were strong, but the home page repeated every hub, case dialogs/filters duplicated case pages, universal kickers and inherited indices added noise, and "live/social/concept" labels misrepresented a demo-only portfolio. v4 keeps the observatory identity and edits it down: fewer sections, larger images, honest labels, clearer hierarchy.
 
 ## Behaviour
 
-1. **Two base inks plus one yellow spice.** Warm near-black `#12100d`, archival cream `#ebe2d1` / daylight paper `#f5efe2`, and one solar-yellow accent (`#f0c419`, with `#7a5600` ochre for text/indices on light surfaces). No red, green, blue, gradients or glow; imagery remains strictly two-tone.
-2. **Night & Daylight themes.** Visitors can switch between dark (`data-theme="dark"`) and light (`data-theme="light"`) modes via `ThemeSwitcher` in the header or mobile menu; an inline `<head>` boot script reads `localStorage['db-theme']` or `prefers-color-scheme: light` before first paint.
-3. **Printed alternating surfaces.** Sections alternate primary surface and `.on-paper` bands (`#ebe2d1` on dark, `#e6dcc8` on light). The featured pricing tier stays a dark observatory plate (`#12100d`) with a 2 px yellow top rule.
-4. **Pixel-serif display.** Hero lines, section headings, page heroes, the privacy title and the footer wordmark are generated pixel-serif masks: Cormorant Garamond rasterised small, thresholded and nearest-neighbour upscaled. They inherit `currentColor` through CSS masks and always expose real `.sr-only` text to assistive tech.
-5. **Handjet interface/body.** Navigation, labels, buttons, prices, paragraphs and technical read-outs use Handjet, a variable pixel mono with Cyrillic and Belarusian coverage. Uppercase for labels; sentence case for paragraphs.
-6. **Dithered imagery.** Hero, portrait, 8 case covers and the archival atlas are 1-bit Floyd–Steinberg dithered and nearest-neighbour upscaled, so individual square pixels are visible. Sources and licences are documented.
-7. **Editorial layout.** Hairline rules, numbered rows, generous empty space, full-bleed image bands, ink panels inside paper sections and crisp 0 px corners.
-8. **Identity & motion.** Pixel mark stamp with eight-point rushnyk star, thin embroidered rushnyk rules, slow reveal fades and `prefers-reduced-motion` support.
+1. **Two base inks plus one yellow spice.** Warm near-black `#12100d`, archival cream `#ebe2d1` / daylight paper `#f5efe2`, and one solar-yellow accent (`#f0c419`, with `#7a5600` ochre for text/indices on light surfaces). No red, green, blue, gradients or glow. Project covers supply 16-colour variety; UI stays ink/paper/yellow.
+2. **Night & Daylight themes.** `ThemeSwitcher` toggles `data-theme="dark"`/`"light"`; the boot script reads `localStorage['db-theme']` or `prefers-color-scheme` before first paint. Button accessible name includes its visible state.
+3. **Alternating surfaces.** Primary `--bg` and `.on-paper` alternate: home Hero → paper Work → primary Prices → paper Founder → primary CTA; `/about` primary PageHero → paper Approach → primary Mission → paper Studio → primary Why → paper CTA. `/pricing` runs paper after the hero and closes with a primary CTA.
+4. **Pixel-serif display.** Hero lines, home/about/process headings, page heroes, project/service titles and the footer wordmark are generated masks from Cormorant Garamond; they inherit `currentColor` and expose `.sr-only` text.
+5. **Handjet interface/body.** Navigation, labels, buttons, prices, paragraphs and read-outs use Handjet, a variable pixel mono with Cyrillic/Belarusian coverage.
+6. **Imagery carries the design.** 1-bit dithered observatory plates (lunar hero, atlas), a yellow-spiced 4-tone founder portrait, and 13 16-colour Bayer-dithered 1200×900 project covers. Concrete new covers: Tavkor Plus, Mell, Ох Брови. All are generated by scripts; sources/licences in [image-credits](../design/image-credits.md).
+7. **Editorial layout with restraint.** Five-part home; three numbered home sections (`01`–`03`), four on `/about` (`01`–`04`), Process `01` on `/services`. No PageHero or CtaBand kicker; no inherited jump numbers. Hubs start straight after PageHero; case grid is a 3-up gallery of linked cards; `/pricing` separates context cards, base price list and calculator CTA.
+8. **Honest labelling.** Every case card carries the single `demo project` badge; no live/social/concept taxonomy; no case dialogs or filters.
+9. **Identity & motion.** Pixel mark stamp, thin rushnyk rules, slow reveal fades, underline draw, scroll cue; `prefers-reduced-motion` support.
 
 ## Acceptance criteria
 
-- [x] Only the ink/paper palette and solar-yellow/ochre accent appear in UI; imagery stays two-tone.
-- [x] Display headings are pixel-serif masks; body/UI is Handjet; no smooth display font is used.
-- [x] Both dark and light themes preserve WCAG AA contrast across all sections, forms and dialogs.
-- [x] Theme preference persists in `localStorage` without flash on reload and without cookies.
-- [x] Pixel art stays crisp (masks are thresholded; imagery is nearest-neighbour).
-- [x] Reduced motion yields a static readable page.
+- [x] Only ink/paper and solar-yellow/ochre appear in UI; project covers are the only multi-colour surfaces.
+- [x] Display headings are pixel-serif masks; body/UI is Handjet; no smooth display font.
+- [x] Night and Daylight modes preserve WCAG AA contrast across all pages, forms, theme button and calculator result.
+- [x] Home has five parts; full hub sections are not duplicated; no case dialogs/filters; no page kickers.
+- [x] 13 demo covers plus the portrait/lunar/atlas plates remain crisp generated pixel art; covers are 16 colours at 1200×900.
+- [x] Tested at 390 px and 1440 px with no overflow; reduced motion yields a static readable page.
+- [x] Visual QA screenshots for both themes and mobile are stored in `docs/qa`.
 
 ## Out of scope
 
 - Multi-hue palettes, gradients, rounded cards or glassmorphism.
-- Stock photography, 3D or illustration styles other than 1-bit pixel art.
+- Stock photography, 3D or illustration styles other than pixel art.
+- A new brand or type voice (v4 edits the v3 identity; it does not replace it).

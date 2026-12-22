@@ -1,12 +1,12 @@
 # Visual language
 
-Status: implemented (v3 — Night & Daylight observatory + yellow spice)
+Status: implemented (v4 — "Observatory, Edited": Night & Daylight + yellow spice)
 Owner: designer
-Related: [ornament](ornament.md) | [typography](typography.md) | [image credits](image-credits.md) | [tokens](../../src/styles/tokens.css) | [ADR 0010](../decisions/0010-daylight-theme-yellow-accent-and-mission.md)
+Related: [brief](brief.md) | [positioning](positioning.md) | [ornament](ornament.md) | [typography](typography.md) | [image credits](image-credits.md) | [tokens](../../src/styles/tokens.css) | [ADR 0010](../decisions/0010-daylight-theme-yellow-accent-and-mission.md) | [ADR 0014](../decisions/0014-home-reset-and-editorial-restraint.md)
 
 > A warm observatory in two modes — night ink and daylight paper — seasoned with one sharp yellow spice.
 
-V3 keeps the archival astronomy journal character of v2 (near-black ink, archival cream/daylight paper, pixel-serif masks and 1-bit dithered imagery) and adds a calibrated light mode plus a single restrained yellow accent used sparingly on interactive highlights, indices, status dots and social tags.
+V4 keeps the v3 observatory identity — Near-black ink, archival paper, pixel-serif masks, Handjet, 1-bit observatory plates, 16-colour project covers and one yellow spice — and edits the page structure down. The home is five parts; hubs hold depth; case dialogs, filters and decorative page kickers are gone; portfolio items carry one honest demo label. The brief lives in [brief.md](brief.md), the reasoning in [ADR 0013](../decisions/0013-honest-demo-portfolio-and-founder-led-positioning.md) and [ADR 0014](../decisions/0014-home-reset-and-editorial-restraint.md).
 
 ## Principles
 
@@ -14,7 +14,8 @@ V3 keeps the archival astronomy journal character of v2 (near-black ink, archiva
 2. **Night and Daylight modes.** Sections alternate primary surface (`--bg`) and paper alternation (`--bg-alt` via `.on-paper`). In Night mode, primary sections are ink `#12100d` and `.on-paper` sections are `#ebe2d1`. In Daylight mode, primary sections are warm archival paper `#f5efe2` and `.on-paper` sections step to `#e6dcc8`.
 3. **Pixel art is the craft.** The display face is a pixel-serif mask, the UI and body face is Handjet (a pixel mono), the mark is a pixel stamp, the imagery is dithered to visible square pixels. Nothing is smooth-bezelled or glossy.
 4. **Archival, not sci-fi.** Celestial engravings, orbit labels, coordinates, figure numbers and hairline rules give the instrument feeling. No glow, no neon, no "space" clip-art.
-5. **Restraint.** Yellow is a spice, not a coat of paint — reserved for the reading progress bar, status dot, active focus/checkbox marks, primary hover stamps, section indices, social badges and the pro-bono callout border.
+5. **Restraint.** Yellow is a spice, not a coat of paint — reserved for the reading progress bar, status dot, active focus/checkbox marks, primary hover stamps, section indices, pro-bono callout borders and demo-badge outlines.
+6. **Fewer parts, stronger parts.** V4 removes duplicated sections and decorative labels rather than adding more. Images, typography and empty space do the compositional work; every home part must justify its job in [brief.md](brief.md).
 
 ## Palette
 
@@ -60,21 +61,26 @@ Full construction, licences, subsets, mask pipeline and scale:
 - **Container:** `--container: 1480px`, narrow `1080px` for prose.
 - **Grid:** 12-column mental grid, implemented with proportional
   `minmax(0, …)` grid tracks. Recurring splits: hero copy/visual, split section
-  mastheads, 2-up case gallery, 3-up services/pricing.
+  mastheads, 2-up home work grid, 3-up case gallery, price list + context aside,
+  portrait + founder copy.
 - **Rhythm:** `--section-y: clamp(5rem, 9.5vw, 10rem)`, `--gutter:
 clamp(1.25rem, 3.6vw, 4rem)`, header `4.5rem`.
 - **Breakpoints:** content-driven at **1120**, **1080**, **1000**, **900**,
   **760/640**, **560** and **420** px. Reuse the existing set; do not add one-off
   media queries.
-- **Section surfaces:** alternate ink and cream. Cream (`.on-paper`) sections:
-  Approach, Pricing, Studio, calculator result and the contact form panel; ink
-  sections: Hero, Services, Process, Cases, FAQ, Contact, Footer. Hub pages
-  add a `PageHero` — breadcrumb, instrument kicker, one large pixel-serif h1,
-  intro and a bordered aside — followed by a reused home section. Detail pages
-  open with the same PageHero, a full-bleed dithered cover and hairline story
-  blocks. The
-  `.on-paper` wrapper flips component primitives and grain opacity; text colour
-  switches to ink automatically.
+- **Section surfaces:** alternate primary and `.on-paper`. Home: Hero (primary)
+  → Work (paper) → Prices (primary) → Founder (paper) → CTA (primary). `/about`:
+  PageHero → Approach (paper) → Mission (primary) → Studio (paper) → Why
+  (primary) → CtaBand (paper). `/pricing` runs paper after the hero and closes
+  with a primary CTA. The `.on-paper` wrapper flips component primitives and
+  grain opacity; text colour switches to ink automatically.
+- **Page grammar (v4):** hub and detail pages open with `PageHero` — breadcrumb,
+  one large pixel-serif h1, intro and optional aside; **no kicker**. Hubs start
+  their content straight after PageHero (`section--flush-top`) and carry no
+  repeated section heading. Detail pages add a full-bleed cover/story or an
+  included/price aside. Card grids are links to detail pages: no dialog, no
+  filter bar. Section numbers appear only on home (01–03), `/about` (01–04) and
+  Process on `/services` (01).
 - **Bleed:** the lunar band, atlas engraving, portrait and case covers are
   full-bleed or full-column images; rules and pixel masks may bleed past the
   container. Everything else sits on the grid.
@@ -94,34 +100,18 @@ clamp(1.25rem, 3.6vw, 4rem)`, header `4.5rem`.
    echoes the print texture. It is disabled under reduced motion.
 4. **No elevation.** `--shadow-panel` exists for one-off deep overlays only.
    There is no card shadow, glow or blur over content.
-5. **Texture is imagery.** The main visual texture of v2 is the 1-bit dither
-   inside photographs and engravings, not CSS noise.
+5. **Texture is imagery.** The main visual texture is the 1-bit dither inside
+   observatory plates and the 16-colour pixel-art covers, not CSS noise.
 
 ## Imagery
 
-Imagery is the identity: every photograph is processed to a 1-bit print.
+Imagery is the identity and, in v4, the main event. There are two deliberately different pipelines.
 
-- **Pipeline:** grayscale → autocontrast → optional contrast stretch → low pixel
-  grid (250–533 px wide) → optional blur → Floyd–Steinberg dither with a target
-  ink coverage → ink/cream palette → nearest-neighbour upscale ×2–×4. Outputs are
-  in `public/pixel/`; sources and licences in [image-credits.md](image-credits.md).
-- **Two treatments:**
-    - **Cream-on-ink** photographs (lunar band, portrait-inverted, case covers):
-      baked ink field with cream highlights, high ink coverage (50–70%).
-    - **Ink-on-cream** engravings and the portrait (atlas, portrait): cream field
-      with ink engraving, low ink coverage (28–42%).
-- **Archival atlas:** Cellarius’ 1660 celestial chart is a cream-section texture
-  and a recurring celestial-engraving motif (`atlas.png`, `atlas-square.png`).
-- **Pixel-art UI:** `case-prabot.png` is hand-built from 1:1 modules in the two
-  inks (Telegram chat surface), no photograph. It shows the bot product without
-  screenshots.
-- **Rules:** no colour images, no smooth grayscale photos, no external stock
-  outside the pipeline. Never stretch a dither: scale by integer factors and keep
-  pixels square. Do not place small body text directly on busy dither — use a
-  solid ink or cream field, or a mask gradient of the background surface.
-- **Alt text:** the hero band and case covers are decorative (`alt=""`) because
-  the adjacent headings name the thing; the founder portrait is informative and
-  keeps a localized `alt`. The atlas engraving is decorative texture.
+- **Observatory plates (1-bit):** grayscale → autocontrast → contrast stretch → low pixel grid → optional blur → Floyd–Steinberg dither with target ink coverage → ink/cream palette → nearest-neighbour upscale. Files: `hero-lunar*`, `atlas*`, `portrait*` (the portrait is spiced with solar yellow and ochre). Sources and licences in [image-credits.md](image-credits.md).
+- **Project covers (16-colour pixel art):** source photo/graphic → 240×180 adaptive 16-colour palette → ordered 4×4 Bayer offset → nearest-neighbour ×5 = 1200×900. Thirteen covers, one per case slug, including the v4 additions `case-tavkor-plus.png`, `case-mell.png`, `case-brows.png` built from the demo projects' own materials. Generated by `save_pixel_case` in `scripts/generate-pixel-images.py`; crop/source notes in the credits.
+- **Treatments:** cream-on-ink lunar plate (high ink coverage); ink-on-cream atlas engraving; yellow-spiced portrait on paper; 16-colour covers as the only multi-colour surfaces — they supply the colour event, so UI does not compete.
+- **Rules:** no stock photos, no smooth colour/grayscale photography, no gradients or glow. Scale pixel art by integer factors only; keep dithers crisp. Do not place small body text directly on busy imagery; use a solid field or mask gradient. A page gets one lead image at most; every other image must have a job (project, person, place). Covers are never used as decorative section backgrounds.
+- **Alt text:** the hero plate and project covers are decorative (`alt=""`) because adjacent headings/links name the thing; the founder portrait is informative with localized `alt`. The atlas is decorative texture.
 
 ## Components
 
@@ -139,9 +129,14 @@ with `.on-paper` variants; brand components in `src/components/brand`.
 | Tag / chip                       | uppercase Handjet, `--muted`, hairline optional                                                               |
 | Panel                            | 1 px hairline on the local surface; no shadow, corner ticks only when it reads as an instrument               |
 | Status dot                       | single paper/ink dot; no colour, no glow                                                                      |
-| Hero band                        | full-bleed lunar dither with crop/coordinates read-outs and a pixel-serif headline                            |
-| Case gallery                     | 2-up cream/ink case cards with dithered covers and one atmospheric full-bleed detail view                     |
-| Portrait                         | cream-section portrait dither with the founder story                                                          |
+| Hero band                        | full-bleed lunar dither with two HUD read-outs (BY · 2026, Minsk coordinates), figure caption and scroll cue  |
+| Home selected work (`HomeWork`)  | 2-up large 16-colour covers with demo badge, category/year, name, summary, metric and open-case link          |
+| Home key prices (`HomePrices`)   | shared `PriceList` of five key services + regional `−25%` / social `0 BYN` context cards, terms and CTAs      |
+| Home founder (`HomeFounder`)     | yellow-spiced portrait + name/role; mission and vision statements; bio; studio facts; link to `/about`        |
+| PageHero                         | breadcrumb, mask h1, intro and optional aside; no kicker; hub pages start content flush after it              |
+| Case gallery (`Cases`)           | 3-up linked project cards with demo badge, category/year, metric and open-case cue; no dialogs, no filters    |
+| Price list (`PriceList`)         | shared base-Minsk price rows: index, service, term, price, arrow; used on home (5) and `/pricing` (10)        |
+| Theme switcher                   | header/panel toggle with pixel sun/moon glyph, visible state label and action in the accessible name          |
 | OG image / favicon / app icons   | generated from the same pixels and palette as the page                                                        |
 
 ## Motion
@@ -208,8 +203,8 @@ hijacking, no parallax on text.
 - Don't use gradients, glows, coloured shadows, rounded corners or glass.
 - Don't combine the pixel mark with a smooth serif wordmark rendering; the
   wordmark is a pixel-type mask.
-- Don't place a photograph in full colour or smooth grayscale; everything is
-  1-bit.
+- Don't place a photograph in full colour or smooth grayscale; observatory
+  imagery is 1-bit and project covers are 16-colour pixel art.
 - Don't stretch, blur or resample a dither.
 - Don't use stock images that are not in the credit table.
 
@@ -229,5 +224,7 @@ hijacking, no parallax on text.
 | Licences and credits            | [image-credits.md](image-credits.md)                                 |
 
 The v1 constellation map, 16 × 16 icon set and ornament field are retired from
-the v2 page; do not reintroduce v1 glow/accent ornament. Their files may remain
-for reference until the cleanup task removes them.
+the page; do not reintroduce v1 glow/accent ornament. The v4 reset also retires
+case dialogs, kind filters, PageHero kickers, inherited section indices and the
+embedded home/pricing calculator. Their unused style/asset files may remain for
+reference until a cleanup task removes them.

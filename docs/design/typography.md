@@ -108,20 +108,26 @@ plus hidden real text.
 
 The current display set:
 
-| Manifest key                    | Height    | Block | Notes                                                      |
-| ------------------------------- | --------- | ----- | ---------------------------------------------------------- |
-| `header.brand`                  | 24        | 2     | pixel wordmark, slightly tracked and bolder for legibility |
-| `hero.line1` / `hero.line2`     | 118 / 104 | 5     | two-line hero statement, one roman + one italic accent     |
-| `section.*`                     | 46        | 2     | all section statements, up to 2 lines; mobile variant 42/2 |
-| `footer.brand`                  | 98        | 7     | oversized footer wordmark                                  |
-| `page.privacy`, `page.notFound` | 52 / 58   | 2 / 3 | inner pages; narrower mobile variants                      |
+| Manifest key                               | Height    | Block | Notes                                                                                       |
+| ------------------------------------------ | --------- | ----- | ------------------------------------------------------------------------------------------- |
+| `header.brand`                             | 24        | 2     | pixel wordmark, tracked and bolder for legibility                                           |
+| `hero.line1` / `hero.line2`                | 118 / 104 | 5     | two-line hero statement, one roman + one italic accent                                      |
+| `section.*`                                | 46        | 2     | legacy section statements still used on `/about` and Process on `/services`; mobile 42/2    |
+| `home.work`, `home.prices`, `home.founder` | 46        | 2     | the three numbered home headings, roman + italic accent; mobile 42/2                        |
+| `page.*`                                   | 72        | 2     | hub page titles: Services, Projects, Prices, Calculator, Studio, FAQ, Contacts; mobile 54/2 |
+| `service.*`                                | 58        | 2     | ten service detail H1s, generated from catalogue titles; mobile 46/2                        |
+| `case.*`                                   | 62        | 2     | thirteen case H1s, generated from catalogue names; mobile 48/2                              |
+| `footer.brand`                             | 98        | 7     | oversized footer wordmark                                                                   |
+| `page.privacy`, `page.notFound`            | 52 / 58   | 2 / 3 | inner pages; narrower mobile variants                                                       |
+
+The current manifest carries **50 entries per locale** (some legacy `section.*` and `page.*` masks are kept for future reuse even though hubs no longer render section headings). Generated masks are committed assets: run `python3 scripts/generate-pixel-type.py` after any heading copy change, for all three locales.
 
 ### Rendering the mask
 
 [`src/components/brand/PixelType.tsx`](../../src/components/brand/PixelType.tsx):
 
 ```tsx
-<PixelType locale={locale} name="section.services" text={t('services.title')} />
+<PixelType locale={locale} name="home.work" text={t('home.work.title')} />
 ```
 
 - Renders `.sr-only` real text for assistive technology and search engines.
