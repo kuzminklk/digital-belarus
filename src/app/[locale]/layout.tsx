@@ -91,6 +91,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 			</head>
 			<body>
 				<NextIntlClientProvider>
+					<span id="top" className="anchor-top" aria-hidden="true" />
 					<Grain />
 					<a className="skip-link" href="#main">
 						{t('skipToContent')}

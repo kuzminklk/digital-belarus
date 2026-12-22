@@ -139,6 +139,15 @@ hr {
 	scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 
+.anchor-top {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	scroll-margin-top: 0;
+}
+
 .section--tight {
 	padding-block: clamp(3.5rem, 6vw, 6rem);
 }
