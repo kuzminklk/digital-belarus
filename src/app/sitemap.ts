@@ -6,6 +6,7 @@ import {CASE_SLUGS, HUB_PATHS, SERVICE_SLUGS} from '@/content/pages';
 const paths = [
 	'',
 	'/privacy',
+	'/credits',
 	...HUB_PATHS,
 	...SERVICE_SLUGS.map((slug) => `/services/${slug}`),
 	...CASE_SLUGS.map((slug) => `/cases/${slug}`),

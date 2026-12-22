@@ -133,6 +133,16 @@ DISPLAY: dict[str, dict] = {
 		"weight": 580,
 		"runs": [("common.brand", "roman")],
 	},
+	"page.credits": {
+		"height": 72,
+		"block": 2,
+		"max": 1000,
+		"maxLines": 2,
+		"tracking": 0.008,
+		"weight": 600,
+		"mobile": {"height": 54, "block": 2, "max": 390, "maxLines": 3},
+		"runs": [("pages.credits.title", "roman")],
+	},
 	"page.privacy": {
 		"height": 52,
 		"block": 2,

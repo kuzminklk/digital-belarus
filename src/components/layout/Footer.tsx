@@ -72,6 +72,12 @@ export default async function Footer() {
 						<p className={`mono ${styles.columnTitle}`}>{t('footer.contactsLabel')}</p>
 						<ul>
 							<li>
+								<a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+							</li>
+							<li>
+								<a href={`mailto:${site.email}`}>{site.email}</a>
+							</li>
+							<li>
 								<a href={site.telegram} target="_blank" rel="noreferrer">
 									{t('contact.channels.telegramLabel')} · {site.telegramHandle}
 								</a>
@@ -81,15 +87,13 @@ export default async function Footer() {
 									{t('contact.channels.githubLabel')}
 								</a>
 							</li>
-							<li>
-								<a href={site.personal} target="_blank" rel="noreferrer">
-									{t('studio.links.personal')}
-								</a>
-							</li>
 							<li className={styles.mutedItem}>{t('footer.location')}</li>
 						</ul>
 
 						<ul className={styles.legalList}>
+							<li>
+								<Link href="/credits">{t('footer.creditsLink')}</Link>
+							</li>
 							<li>
 								<Link href="/privacy">{t('footer.privacyLink')}</Link>
 							</li>
@@ -113,19 +117,8 @@ export default async function Footer() {
 				</div>
 
 				<p className={styles.imageCredits}>
-					<span>
-						IMAGERY — NASA / APOLLO 17 (PUBLIC DOMAIN) · A. CELLARIUS / BRITISH LIBRARY
-						(PUBLIC DOMAIN) · T. MARKINA / WIKIMEDIA COMMONS, CC BY-SA 4.0 · ВАЛАЦУГА /
-						WIKIMEDIA COMMONS, CC BY-SA 3.0; DITHERED ADAPTATION BY DIGITAL BELARUS ·
-						CASE COVERS: PROJECT MATERIALS · PORTRAIT: D. KUZMIN
-					</span>
-					<a
-						href="https://commons.wikimedia.org/wiki/File:2024.11.03_Ceramic_Wisents_from_Ivianiec_Valo%C5%BEyn_District_Minsk_Region_1970s_Museum_Belarusian_Folk_Art.jpg"
-						target="_blank"
-						rel="noreferrer"
-					>
-						[ SOURCE ]
-					</a>
+					<span>IMAGERY — T. MARKINA / CC BY-SA 4.0 · ВАЛАЦУГА / CC BY-SA 3.0</span>
+					<Link href="/credits">{t('footer.creditsLink')}</Link>
 				</p>
 
 				<div className={styles.wordmark}>

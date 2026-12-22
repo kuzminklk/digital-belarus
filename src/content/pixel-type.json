@@ -552,6 +552,18 @@
 			"height": 161,
 			"cssWidth": 1232
 		},
+		"page.credits": {
+			"src": "/type/ru/page-credits.png",
+			"width": 724,
+			"height": 214,
+			"cssWidth": 724,
+			"mobile": {
+				"src": "/type/ru/page-credits-mobile.png",
+				"width": 384,
+				"height": 134,
+				"cssWidth": 384
+			}
+		},
 		"page.privacy": {
 			"src": "/type/ru/page-privacy.png",
 			"width": 708,
@@ -1130,6 +1142,18 @@
 			"height": 161,
 			"cssWidth": 1253
 		},
+		"page.credits": {
+			"src": "/type/be/page-credits.png",
+			"width": 754,
+			"height": 86,
+			"cssWidth": 754,
+			"mobile": {
+				"src": "/type/be/page-credits-mobile.png",
+				"width": 282,
+				"height": 154,
+				"cssWidth": 282
+			}
+		},
 		"page.privacy": {
 			"src": "/type/be/page-privacy.png",
 			"width": 674,
@@ -1707,6 +1731,18 @@
 			"width": 896,
 			"height": 161,
 			"cssWidth": 896
+		},
+		"page.credits": {
+			"src": "/type/en/page-credits.png",
+			"width": 872,
+			"height": 106,
+			"cssWidth": 872,
+			"mobile": {
+				"src": "/type/en/page-credits-mobile.png",
+				"width": 378,
+				"height": 152,
+				"cssWidth": 378
+			}
 		},
 		"page.privacy": {
 			"src": "/type/en/page-privacy.png",

@@ -1,0 +1,258 @@
+.policy {
+	max-width: 74ch;
+	color: var(--fg);
+	font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+	line-height: 1.6;
+}
+
+.groups {
+	display: grid;
+	border-top: 1px solid var(--line-strong);
+}
+
+.group {
+	display: grid;
+	gap: clamp(1.25rem, 2.5vw, 2rem);
+	padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+	border-bottom: 1px solid var(--line);
+}
+
+.groupHead {
+	display: grid;
+	grid-template-columns: 3.5rem minmax(0, 1fr);
+	gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.groupNum {
+	padding-top: 0.25rem;
+	color: var(--accent-text);
+	font-family: var(--font-pixel);
+	font-size: 0.82rem;
+	letter-spacing: 0.1em;
+}
+
+.groupTitle {
+	margin: 0 0 0.5rem;
+	color: var(--fg);
+	font-family: var(--font-pixel);
+	font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+	font-weight: 500;
+	line-height: 1.05;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+}
+
+.groupNote {
+	max-width: 76ch;
+	margin: 0;
+	color: var(--muted-strong);
+	font-size: 0.98rem;
+	line-height: 1.55;
+}
+
+/* Share-alike cards ------------------------------------------------------- */
+
+.cards {
+	display: grid;
+	gap: 1rem;
+}
+
+.card {
+	display: grid;
+	gap: 1.15rem;
+	padding: clamp(1.15rem, 2.2vw, 1.75rem);
+	border: 1px solid var(--accent-line);
+	border-top: 2px solid var(--accent);
+	background: var(--bg);
+}
+
+.cardHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1.25rem;
+}
+
+.project {
+	color: var(--muted);
+	font-family: var(--font-pixel);
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	transition: color var(--dur) var(--ease-out);
+}
+
+a.project:hover {
+	color: var(--accent-text);
+}
+
+.workLabel {
+	margin: 0.45rem 0 0;
+	color: var(--muted);
+	font-size: 0.68rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.cardTitle {
+	margin: 0.15rem 0 0;
+	color: var(--fg);
+	font-family: var(--font-pixel);
+	font-size: clamp(1.3rem, 2vw, 1.7rem);
+	font-weight: 500;
+	line-height: 1.15;
+}
+
+.fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0;
+	margin: 0;
+	border-top: 1px solid var(--line);
+}
+
+.fields > div {
+	display: grid;
+	gap: 0.3rem;
+	padding-block: 0.75rem;
+	padding-right: 1rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.fields > div:nth-child(even) {
+	padding-left: 1rem;
+	padding-right: 0;
+	border-left: 1px solid var(--line);
+}
+
+.fields dt {
+	color: var(--muted);
+	font-family: var(--font-pixel);
+	font-size: 0.72rem;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.fields dd {
+	margin: 0;
+	color: var(--fg);
+	font-size: 1rem;
+	line-height: 1.45;
+}
+
+.fields a,
+.rowLinks a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	color: var(--fg);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	transition: color var(--dur) var(--ease-out);
+}
+
+.fields a:hover,
+.rowLinks a:hover {
+	color: var(--accent-text);
+}
+
+/* Compact rows ------------------------------------------------------------ */
+
+.rows {
+	display: grid;
+	border-top: 1px solid var(--line);
+}
+
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 0.75rem 2rem;
+	padding-block: 0.95rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.rowMain {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.35rem 0.85rem;
+	min-width: 0;
+}
+
+.work {
+	color: var(--fg);
+	font-size: 1.02rem;
+	line-height: 1.4;
+}
+
+.author {
+	color: var(--muted-strong);
+	font-size: 0.94rem;
+	line-height: 1.4;
+}
+
+.rowMeta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.55rem 0.85rem;
+}
+
+.changes {
+	color: var(--muted);
+	font-size: 0.68rem;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+.rowLinks {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.85rem;
+}
+
+.rowLinks a {
+	font-family: var(--font-pixel);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.codeNote {
+	max-width: 76ch;
+	margin: 0;
+	color: var(--muted-strong);
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+	.groupHead {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.35rem;
+	}
+
+	.fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.fields > div:nth-child(even) {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rowMeta {
+		justify-content: flex-start;
+	}
+
+	.cardHead {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+}

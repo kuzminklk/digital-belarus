@@ -111,15 +111,22 @@ source and crop differ. If a demo project replaces its photography, update the
 
 ## Attribution obligations
 
-**CC BY-SA 4.0 — Spadchyna ceramic wisents.** The dithered
+**CC BY-SA 4.0 — Spadchyna ceramic wisents.** The pixel-art cover
 `public/pixel/case-spadchyna.png` is an adaptation of the source photograph, so
-the adaptation must be shared under the same licence and the author must be
-credited. The published site must include an attribution line (in the case card
-caption/credits or a site credits/legal page), for example:
+the adaptation is shared under the same licence and the author is credited. The
+published site carries this on the public [`/{locale}/credits`](../../src/app/[locale]/credits/page.tsx)
+page (full attribution: work, author, source, licence, changes, adaptation
+licence) and keeps a compact footer line with the author/licence and a link to
+the credits page.
 
-- ru: «Фото: Tatiana Markina / Wikimedia Commons, CC BY-SA 4.0. Диттеринг-адаптация: Digital Belarus, CC BY-SA 4.0.»
-- be: «Фота: Tatiana Markina / Wikimedia Commons, CC BY-SA 4.0. Дытэрынг-адаптацыя: Digital Belarus, CC BY-SA 4.0.»
-- en: “Photo: Tatiana Markina / Wikimedia Commons, CC BY-SA 4.0. Dithered adaptation: Digital Belarus, CC BY-SA 4.0.”
+**CC BY-SA 3.0 — Swedish Hill / Tourist Volkovysk.** The same applies to
+`public/pixel/case-tourist-volkovysk.png` (author Валацуга, CC BY-SA 3.0); it is
+listed with full attribution on `/credits` and in the footer line.
+
+Public-domain and CC0 sources, project materials and studio-owned graphics are
+also listed on `/credits` for transparency, but do not require a footer credit.
+If the CC BY-SA covers are ever replaced with own or public-domain photography,
+the footer attribution line can drop them; the credits page remains the record.
 
 CC0 and public-domain sources need no attribution but are credited here anyway.
 Own photographs are © Digital Belarus; they are published on the site for the
