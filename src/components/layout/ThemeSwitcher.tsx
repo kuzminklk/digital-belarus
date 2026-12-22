@@ -119,8 +119,10 @@ export default function ThemeSwitcher({variant = 'header'}: ThemeSwitcherProps) 
 		window.dispatchEvent(new Event(THEME_EVENT));
 	};
 
-	const label = theme === 'dark' ? t('switchToLight') : t('switchToDark');
+	const action = theme === 'dark' ? t('switchToLight') : t('switchToDark');
 	const text = theme === 'dark' ? t('themeDark') : t('themeLight');
+	// Include the visible state in the accessible name (WCAG 2.5.3).
+	const label = `${text} — ${action}`;
 
 	return (
 		<button
@@ -129,7 +131,7 @@ export default function ThemeSwitcher({variant = 'header'}: ThemeSwitcherProps) 
 			onClick={toggle}
 			aria-label={label}
 			aria-pressed={theme === 'light'}
-			title={label}
+			title={action}
 		>
 			<PixelThemeGlyph theme={theme} />
 			<span className={styles.label}>{text}</span>

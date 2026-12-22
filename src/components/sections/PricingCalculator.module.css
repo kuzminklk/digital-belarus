@@ -176,6 +176,13 @@
 }
 
 /* Result panel rendered as a high-contrast dark observatory plate on any parent surface. */
+/* The calculator result is always an ink plate; beat the global .panel
+   transparent background with a more specific selector. */
+:global(.panel).result {
+	background: var(--plate-bg);
+	color: var(--plate-fg);
+}
+
 .result {
 	position: sticky;
 	top: calc(var(--header-h) + 1.5rem);
