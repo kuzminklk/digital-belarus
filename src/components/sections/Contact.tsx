@@ -19,6 +19,20 @@ export default async function Contact() {
 
 	const channels: Channel[] = [
 		{
+			key: 'phone',
+			icon: 'phone',
+			label: t('channels.phoneLabel'),
+			value: site.phoneDisplay,
+			href: `tel:${site.phone}`,
+		},
+		{
+			key: 'email',
+			icon: 'mail',
+			label: t('channels.emailLabel'),
+			value: site.email,
+			href: `mailto:${site.email}`,
+		},
+		{
 			key: 'telegram',
 			icon: 'telegram',
 			label: t('channels.telegramLabel'),
@@ -77,8 +91,9 @@ export default async function Contact() {
 										{channel.href ? (
 											<a
 												href={channel.href}
-												target="_blank"
-												rel="noreferrer"
+												{...(channel.href.startsWith('http')
+													? {target: '_blank', rel: 'noreferrer'}
+													: {})}
 												className={styles.channel}
 											>
 												{content}

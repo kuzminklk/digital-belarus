@@ -857,7 +857,7 @@
 		"label": "Contact",
 		"title": "Write to us — let’s talk",
 		"titleAccent": "today",
-		"intro": "Tell me about the job on Telegram or through the form: I’ll reply within the hour during business hours and send a quote.",
+		"intro": "Call, e-mail or message me on Telegram — or fill in the form: I’ll reply within the hour during business hours and send a quote.",
 		"note": "No obligation: first we get to grips with the job and give you a range, then you decide.",
 		"form": {
 			"nameLabel": "Name",
@@ -893,14 +893,14 @@
 			"requestTitle": "Enquiry from the Digital Belarus website",
 			"submitting": "Preparing the message…",
 			"successTitle": "Your enquiry is ready",
-			"successNote": "The text has been copied — paste it into the chat that opened. If Telegram didn’t open, message us directly: @kuzminklk.",
+			"successNote": "The text has been copied — paste it into the chat that opened. If Telegram didn’t open, e-mail kuzminkdk@gmail.com or call +375 29 850-79-80.",
 			"errorName": "Please tell us what to call you.",
 			"errorContact": "Please leave a Telegram handle, phone number or e-mail.",
 			"errorConsent": "We need your consent to process your data.",
-			"errorGeneric": "The message couldn’t be prepared. Please message me on Telegram directly.",
+			"errorGeneric": "The message couldn’t be prepared. Message me on Telegram, e-mail kuzminkdk@gmail.com or call +375 29 850-79-80.",
 			"fallback": "Open Telegram without the form",
 			"copyHint": "Enquiry text copied to the clipboard",
-			"successNoteFallback": "The text couldn’t be copied automatically — just message me on Telegram, I’m around.",
+			"successNoteFallback": "The text couldn’t be copied automatically — just e-mail kuzminkdk@gmail.com, call +375 29 850-79-80 or message @kuzminklk on Telegram.",
 			"sendAnother": "Send another"
 		},
 		"channels": {
@@ -913,7 +913,9 @@
 			"hoursLabel": "Hours",
 			"hoursValue": "Mon–Fri · 9:00–20:00",
 			"responseLabel": "Response",
-			"responseValue": "within the hour"
+			"responseValue": "within the hour",
+			"phoneLabel": "Phone",
+			"emailLabel": "E-mail"
 		},
 		"status": "Open for new projects"
 	},
@@ -931,18 +933,19 @@
 		"languageLabel": "Language",
 		"location": "Minsk, Belarus",
 		"status": "Open for projects",
-		"contract": "I work under contract"
+		"contract": "I work under contract",
+		"creditsLink": "Images and licences"
 	},
 	"privacy": {
 		"title": "Privacy policy",
 		"metaDescription": "How Digital Belarus handles visitors’ data: no analytics cookies and no sharing with third parties.",
-		"updated": "Updated 7 December 2026",
-		"intro": "In short: we don’t set analytics cookies, we don’t sell data, and we use the information from the form only to reply to your enquiry.",
+		"updated": "Updated 23 December 2026",
+		"intro": "In short: we don’t set analytics cookies, we don’t sell data, and we use the information from the form, e-mails and calls only to reply to your enquiry.",
 		"back": "Back to home",
 		"sections": [
 			{
 				"title": "What data we collect",
-				"body": "Only what you enter in the form: name, contact details, a description of the job and your budget. The form doesn’t send data to a server: the enquiry text is composed in the browser, copied to the clipboard and opened in Telegram — you confirm the send."
+				"body": "Only what you tell us yourself: name, contact details, a description of the job and your budget — in the form, an e-mail, a call or a Telegram conversation. The form doesn’t send data to a server: the enquiry text is composed in the browser, copied to the clipboard and opened in Telegram — you confirm the send."
 			},
 			{
 				"title": "Why we collect it",
@@ -954,15 +957,15 @@
 			},
 			{
 				"title": "Sharing with third parties",
-				"body": "We don’t share data with third parties except where required by law. Conversations on Telegram are governed by Telegram’s own policy."
+				"body": "We don’t share data with third parties except where required by law. Conversations and calls are processed by Telegram, Gmail and the telecom operator under their own policies."
 			},
 			{
 				"title": "Your rights",
-				"body": "You can ask us to delete the conversation and related data by messaging us on Telegram. We’ll delete it within a reasonable period."
+				"body": "You can ask us to delete the conversation and related data by e-mailing us or messaging us on Telegram. We’ll delete it within a reasonable period."
 			},
 			{
 				"title": "Contact",
-				"body": "For data protection questions, message us on Telegram: @kuzminklk."
+				"body": "For data protection questions: kuzminkdk@gmail.com, +375 29 850-79-80 or Telegram @kuzminklk."
 			}
 		]
 	},
@@ -1000,7 +1003,7 @@
 		},
 		"contact": {
 			"title": "Contact",
-			"intro": "Tell me about the job on Telegram or through the form: I’ll reply within the hour during business hours and send a quote."
+			"intro": "Call, e-mail or message me on Telegram — or fill in the form: I’ll reply within the hour during business hours and send a quote."
 		},
 		"serviceEyebrow": "Service",
 		"caseEyebrow": "Demo project",
@@ -1016,7 +1019,11 @@
 		"priceFrom": "Price",
 		"termLabel": "Timeline",
 		"regionalNote": "Base prices are for Minsk. Small businesses in the regions get −25%; social and cultural projects are on special terms.",
-		"whatNext": "What happens next"
+		"whatNext": "What happens next",
+		"credits": {
+			"title": "Images and licences",
+			"intro": "Where the images on this site come from, who made them and under what terms they are used."
+		}
 	},
 	"servicePages": {
 		"websites": {
@@ -1138,5 +1145,56 @@
 			"vision": "Grow from a solo studio into an engineering company that works with businesses and government organisations and ships its own products.",
 			"cta": "More about the studio"
 		}
+	},
+	"credits": {
+		"label": "Images and licences",
+		"updated": "Updated 23 December 2026",
+		"back": "Back to home",
+		"intro": "All raster imagery on the site is generated pixel graphics. This page collects the sources, authors, licences and changes: from public domain and CC0 to demo-project materials and two CC BY-SA adaptations.",
+		"policy": "Public-domain images do not require mandatory attribution, while demo-project materials are shown with their owners' permission and are not released under an open licence; we list both for transparency. For the two covers based on CC BY-SA photographs, the author, work, source, licence and changes are stated; the adaptations are shared under the same terms.",
+		"sections": {
+			"shareAlike": "CC BY-SA adaptations",
+			"publicDomain": "Public domain and CC0",
+			"projectMaterials": "Demo-project materials",
+			"studioMaterials": "Studio graphics",
+			"typefaces": "Typefaces and code"
+		},
+		"notes": {
+			"shareAlike": "These covers are adapted images: the source photographs were cropped, reduced and converted into 16-colour pixel graphics with Bayer dithering. The adaptations are shared under the same licence as the originals.",
+			"publicDomain": "Public domain and CC0: attribution is not required, but we credit the sources and authors.",
+			"projectMaterials": "Photographs and graphics are taken from demo-project materials and belong to their owners; no open licence is asserted. The covers are pixel adaptations by Digital Belarus for the portfolio.",
+			"studioMaterials": "Studio’s own graphics: © Digital Belarus, all rights reserved."
+		},
+		"fields": {
+			"author": "Author",
+			"source": "Source",
+			"license": "Licence",
+			"changes": "Changes",
+			"adaptation": "Adaptation",
+			"work": "Work"
+		},
+		"changes": {
+			"pixelArt": "crop, 16-colour pixel graphics, Bayer dithering",
+			"dither": "1-bit dithering, crop",
+			"spiced": "1-bit dithering, yellow accent"
+		},
+		"licenses": {
+			"publicDomain": "Public domain",
+			"cc0": "CC0 1.0",
+			"ccBySa4": "CC BY-SA 4.0",
+			"ccBySa3": "CC BY-SA 3.0",
+			"project": "Demo-project materials",
+			"own": "© Digital Belarus",
+			"ofl": "SIL Open Font License 1.1"
+		},
+		"adaptationLicense": "The adaptation is shared under the {license} licence.",
+		"sourceLink": "Open the source",
+		"licenseLink": "Licence text",
+		"projectLink": "Open case study",
+		"founderPortrait": "Founder portrait",
+		"typefaceCormorant": "base for the pixel heading masks",
+		"typefaceHandjet": "interface and body text",
+		"code": "The site code is released under the MIT licence. Typefaces and images are shared under the terms set out above; the source files and the full register are in the repository.",
+		"repository": "Repository on GitHub"
 	}
 }

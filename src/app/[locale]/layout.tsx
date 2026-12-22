@@ -69,6 +69,47 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 
 	setRequestLocale(locale);
 	const t = await getTranslations('a11y');
+	const meta = await getTranslations('meta');
+	const studio = await getTranslations('studio');
+	const locality = locale === 'en' ? 'Minsk' : 'Минск';
+	const country = locale === 'en' ? 'Belarus' : 'Беларусь';
+	const jsonLd = {
+		'@context': 'https://schema.org',
+		'@type': 'ProfessionalService',
+		'@id': `${site.url}/${locale}#studio`,
+		name: meta('siteName'),
+		alternateName: 'Digital Belarus',
+		url: `${site.url}/${locale}`,
+		image: `${site.url}/og/${locale}.png`,
+		logo: `${site.url}/icon.png`,
+		description: meta('description'),
+		email: site.email,
+		telephone: site.phone,
+		founder: {
+			'@type': 'Person',
+			name: studio('founderName'),
+			url: site.personal,
+			sameAs: [site.github],
+		},
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: locality,
+			addressCountry: 'BY',
+		},
+		areaServed: {
+			'@type': 'Country',
+			name: country,
+		},
+		availableLanguage: ['Russian', 'Belarusian', 'English'],
+		contactPoint: {
+			'@type': 'ContactPoint',
+			telephone: site.phone,
+			email: site.email,
+			contactType: 'customer service',
+			availableLanguage: ['Russian', 'Belarusian', 'English'],
+		},
+		sameAs: [site.telegram, site.github],
+	};
 
 	return (
 		<html lang={locale} suppressHydrationWarning>
@@ -90,6 +131,12 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 				/>
 			</head>
 			<body>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{
+						__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+					}}
+				/>
 				<NextIntlClientProvider>
 					<span id="top" className="anchor-top" aria-hidden="true" />
 					<Grain />
