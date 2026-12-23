@@ -74,7 +74,7 @@ Every portfolio item is currently a **demo project**: 10 from the internal proje
 - Move toward the vision in [positioning](docs/design/positioning.md): LLC when clients or tenders require it, then business/government work and own products
 - Add automated visual regression and Lighthouse checks to CI
 - Wire the brief form to a serverless Telegram delivery endpoint (optional; the current flow uses a safe client-side handoff)
-- Consider a custom domain
+- Consider a custom domain and decide on hosting (Vercel + hoster.by domain vs. Belarus hosting) — see [docs/ops/hoster-by-hosting.md](docs/ops/hoster-by-hosting.md)
 
 ## Usage
 
