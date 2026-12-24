@@ -11,19 +11,27 @@ The channel is Russian-language and follows the founder-led voice in [positionin
 
 ## Schedule
 
-Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule). The intro was published directly on 25 December 2026; the remaining posts are queued as DeepSeek Harness automation tasks for 10:00 Europe/Minsk. For native Telegram scheduled posts, the channel owner would need to schedule them from the Telegram client.
+Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule). The intro was published directly on 25 December 2026. Eight follow-up posts are queued as DeepSeek Harness automation tasks at 10:00 Europe/Minsk, one per day from 26 December 2026 to 2 January 2027. For native Telegram scheduled posts, the channel owner would need to schedule them from the Telegram client.
 
-| Key         | Publication                                                          | Image                                                                                    | Status    |
-| ----------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------- |
-| intro       | 2026-12-25 02:04 Europe/Minsk; live as message id 4                  | `public/og/ru.png` (studio OG image)                                                     | Published |
-| development | 2026-12-30 10:00 Europe/Minsk via a DeepSeek Harness automation task | `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»)            | Scheduled |
-| content     | 2027-01-04 10:00 Europe/Minsk via a DeepSeek Harness automation task | `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens) | Scheduled |
-| visual      | 2027-01-08 10:00 Europe/Minsk via a DeepSeek Harness automation task | `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»)                     | Scheduled |
-| founder     | 2027-01-12 10:00 Europe/Minsk via a DeepSeek Harness automation task | `public/pixel/portrait.png` (own portrait, © Digital Belarus)                            | Scheduled |
+| Key         | Publication (Europe/Minsk) | Image                                                                                                                                                | Status                   |
+| ----------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| intro       | 25 Dec 2026, 02:04         | `public/og/ru.png` (studio OG image)                                                                                                                 | Published — message id 4 |
+| development | 26 Dec 2026, 10:00         | `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»)                                                                        | Scheduled                |
+| content     | 27 Dec 2026, 10:00         | `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens)                                                             | Scheduled                |
+| visual      | 28 Dec 2026, 10:00         | `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»)                                                                                 | Scheduled                |
+| ai          | 29 Dec 2026, 10:00         | `public/pixel/case-prabot.png` (studio-owned pixel UI cover)                                                                                         | Scheduled                |
+| social      | 30 Dec 2026, 10:00         | `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0) | Scheduled                |
+| design      | 31 Dec 2026, 10:00         | `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard)                                              | Scheduled                |
+| observatory | 1 Jan 2027, 10:00          | `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660)                                                                            | Scheduled                |
+| founder     | 2 Jan 2027, 10:00          | `public/pixel/portrait.png` (own portrait, © Digital Belarus)                                                                                        | Scheduled                |
+
+## Channel icon
+
+The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-channel-icon.png](../design/telegram-channel-icon.png). It keeps the cream stamp and ink eight-point rushnyk star, places them on warm ink and adds a paper orbit with one solar-yellow planet. Uploaded to the channel with `setChatPhoto` on 25 December 2026.
 
 ## 1. Intro — channel launch
 
-- Status: published — 2026-12-25 02:04 Europe/Minsk; live as message id 4.
+- Status: published — 2026-12-25 02:04 Europe/Minsk; message id 4.
 - Image: `public/og/ru.png` (studio OG image).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -41,7 +49,7 @@ Telegram's Bot API has no native post scheduling (this is a user-account / MTPro
 
 ## 2. Development — «Тавкор Плюс»
 
-- Status: scheduled — 2026-12-30 10:00 Europe/Minsk via a DeepSeek Harness automation task.
+- Status: scheduled for 2026-12-26 10:00 Europe/Minsk.
 - Image: `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -63,7 +71,7 @@ Telegram's Bot API has no native post scheduling (this is a user-account / MTPro
 
 ## 3. Content — «Рубенс»
 
-- Status: scheduled — 2027-01-04 10:00 Europe/Minsk via a DeepSeek Harness automation task.
+- Status: scheduled for 2026-12-27 10:00 Europe/Minsk.
 - Image: `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -83,7 +91,7 @@ Telegram's Bot API has no native post scheduling (this is a user-account / MTPro
 
 ## 4. Visual language — pixel as a tool
 
-- Status: scheduled — 2027-01-08 10:00 Europe/Minsk via a DeepSeek Harness automation task.
+- Status: scheduled for 2026-12-28 10:00 Europe/Minsk.
 - Image: `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -101,9 +109,91 @@ Telegram's Bot API has no native post scheduling (this is a user-account / MTPro
 Фото: «Ох Брови».
 ```
 
-## 5. Founder — how I work
+## 5. AI — «ПраБот»
 
-- Status: scheduled — 2027-01-12 10:00 Europe/Minsk via a DeepSeek Harness automation task.
+- Status: scheduled for 2026-12-29 10:00 Europe/Minsk.
+- Image: `public/pixel/case-prabot.png` (studio-owned pixel UI cover).
+- Caption (Telegram HTML, under the 1024-character photo-caption limit):
+
+```text
+<b>ИИ-администратор · «ПраБот»</b>
+
+Сценарий: сервисная студия теряет заявки ночью и в выходные, а администратор тратит часы на повторяющиеся вопросы. Для этого сценария я собрал «ПраБота» — Telegram-бота с базой знаний.
+
+Что он делает:
+— отвечает на частые вопросы;
+— считает предварительную смету;
+— записывает на звонок и напоминает о встрече;
+— передаёт горячего лида человеку.
+
+Внутри — диалог, расчёт и уведомления в админ-чате. Это демо-проект, не коммерческий кейс. Страница проекта: <a href="https://digital-belarus.by/ru/cases/prabot">digital-belarus.by/ru/cases/prabot</a>
+
+Иллюстрация: пиксельный макет диалога, Цифровая Беларусь.
+```
+
+## 6. Social project — «Туристический Волковыск»
+
+- Status: scheduled for 2026-12-30 10:00 Europe/Minsk.
+- Image: `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0).
+- Caption (Telegram HTML, under the 1024-character photo-caption limit):
+
+```text
+<b>Социальный проект · «Туристический Волковыск»</b>
+
+Волковыск и район — это 12 памятников истории и природы, 3 маршрута и десятки историй, которые я собрал в один трёхъязычный путеводитель.
+
+Что внутри: интерактивная карта, GPS-точки, готовые маршруты и отдельные страницы достопримечательностей. Без коммерческих барьеров — просто способ увидеть регион.
+
+Это демонстрационный социальный проект. Открыть: <a href="https://digital-belarus.by/ru/cases/tourist-volkovysk">digital-belarus.by/ru/cases/tourist-volkovysk</a>
+
+Фото: Валацуга / Wikimedia Commons, CC BY-SA 3.0; пиксельная адаптация — Цифровая Беларусь, CC BY-SA 3.0.
+```
+
+## 7. Design system — «Бухгалтерские услуги»
+
+- Status: scheduled for 2026-12-31 10:00 Europe/Minsk.
+- Image: `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard).
+- Caption (Telegram HTML, under the 1024-character photo-caption limit):
+
+```text
+<b>Разработка · «Бухгалтерские услуги»</b>
+
+Узнаваемую жёлто-чёрную вывеску бухгалтерской практики из Волковыска я превратил в строгий цифровой инструмент — не «сайт с прайсом», а рабочую систему для ИП и компаний на УСН и ОСН.
+
+Что внутри:
+— 27 статических страниц на трёх языках;
+— калькулятор ежемесячного обслуживания в BYN;
+— налоговый календарь из 10 сроков: ИМНС, ФСЗН, ЭСЧФ;
+— конструктор брифа, светлая и ночная темы.
+
+Демо-проект, не коммерческий кейс. Открыть: <a href="https://digital-belarus.by/ru/cases/accounting-volkovysk">digital-belarus.by/ru/cases/accounting-volkovysk</a>
+
+Иллюстрация: пиксельная адаптация вывески, Цифровая Беларусь.
+```
+
+## 8. Observatory — visual origins
+
+- Status: scheduled for 2027-01-01 10:00 Europe/Minsk.
+- Image: `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660).
+- Caption (Telegram HTML, under the 1024-character photo-caption limit):
+
+```text
+<b>Визуальный язык · обсерватория</b>
+
+Студия называется «Цифровая Беларусь», но её визуальный мир — это тёплые чернила, архивная бумага и звёздные атласы. Для фонов и обсерваторных пластин я использую 1-битные изображения: лунную панораму Apollo 17 и гравюру Андреаса Целлариуса 1660 года.
+
+Процесс простой и честный: кадр переводится в 1 бит, дизерится и увеличивается целыми пикселями. Поэтому изображение не «гладкое», а живое — с зерном, как в старой печати.
+
+Жёлтый здесь — не декор, а специя: одна точка, индекс или штрих. Остальное — чернила и бумага.
+
+Атлас: Andreas Cellarius, Harmonia Macrocosmica, 1660. Общественное достояние.
+
+Все проекты: <a href="https://digital-belarus.by/ru/cases">digital-belarus.by/ru/cases</a>
+```
+
+## 9. Founder — how I work
+
+- Status: scheduled for 2027-01-02 10:00 Europe/Minsk.
 - Image: `public/pixel/portrait.png` (own portrait, © Digital Belarus).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
