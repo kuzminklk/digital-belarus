@@ -5,7 +5,7 @@
 | [specs](specs)         | Feature specifications and acceptance criteria |
 | [decisions](decisions) | Architecture decision records                  |
 | [design](design)       | Visual language, ornament, typography          |
-| [content](content)     | Translation policy and glossary                |
+| [content](content)     | Translation policy, glossary, channel notes    |
 | [ops](ops)             | Deployment and operations runbook              |
 | [qa](qa)               | Verification reports                           |
 

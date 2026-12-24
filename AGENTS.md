@@ -101,7 +101,7 @@ Trailers are the final block of the message; never put a signature after them. H
 - `docs/specs` — behaviour and acceptance criteria for each feature.
 - `docs/decisions` — architecture decision records (context, decision, consequences).
 - `docs/design` — positioning, visual language, brief, ornament, typography, image credits.
-- `docs/content` — translation policy, glossary, brand-name handling.
+- `docs/content` — translation policy, glossary, brand-name handling, Telegram channel notes.
 - `docs/ops` — GitHub/Vercel deployment runbook.
 - `docs/qa` — verification reports and production screenshots.
 
