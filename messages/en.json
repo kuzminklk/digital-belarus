@@ -889,18 +889,18 @@
 			"messagePlaceholder": "A couple of lines about the business and the job — that’s plenty",
 			"consent": "I consent to the processing of my data so the studio can reply to my enquiry, and I accept the privacy policy.",
 			"consentLink": "privacy policy",
-			"submit": "Send via Telegram",
+			"submit": "Send enquiry",
 			"requestTitle": "Enquiry from the Digital Belarus website",
-			"submitting": "Preparing the message…",
-			"successTitle": "Your enquiry is ready",
-			"successNote": "The text has been copied — paste it into the chat that opened. If Telegram didn’t open, e-mail kuzminkdk@gmail.com or call +375 29 850-79-80.",
+			"submitting": "Sending enquiry…",
+			"successTitle": "Enquiry sent",
+			"successNote": "I’ve received your enquiry and will reply within the hour during business hours. If you’d rather reach out directly: Telegram @kuzminklk, kuzminkdk@gmail.com or +375 29 850-79-80.",
 			"errorName": "Please tell us what to call you.",
 			"errorContact": "Please leave a Telegram handle, phone number or e-mail.",
 			"errorConsent": "We need your consent to process your data.",
-			"errorGeneric": "The message couldn’t be prepared. Message me on Telegram, e-mail kuzminkdk@gmail.com or call +375 29 850-79-80.",
-			"fallback": "Open Telegram without the form",
-			"copyHint": "Enquiry text copied to the clipboard",
-			"successNoteFallback": "The text couldn’t be copied automatically — just e-mail kuzminkdk@gmail.com, call +375 29 850-79-80 or message @kuzminklk on Telegram.",
+			"errorGeneric": "The enquiry couldn’t be sent automatically. Message @kuzminklk on Telegram, e-mail kuzminkdk@gmail.com or call +375 29 850-79-80.",
+			"fallback": "Message on Telegram",
+			"copyHint": "No spam or mailing lists — only a reply about your project",
+			"successNoteFallback": "Automatic delivery is temporarily unavailable, though your enquiry text has been copied to the clipboard — paste it on Telegram @kuzminklk, e-mail kuzminkdk@gmail.com or call +375 29 850-79-80.",
 			"sendAnother": "Send another"
 		},
 		"channels": {
@@ -939,13 +939,13 @@
 	"privacy": {
 		"title": "Privacy policy",
 		"metaDescription": "How Digital Belarus handles visitors’ data: no analytics cookies and no sharing with third parties.",
-		"updated": "Updated 23 December 2026",
+		"updated": "Updated 25 December 2026",
 		"intro": "In short: we don’t set analytics cookies, we don’t sell data, and we use the information from the form, e-mails and calls only to reply to your enquiry.",
 		"back": "Back to home",
 		"sections": [
 			{
 				"title": "What data we collect",
-				"body": "Only what you tell us yourself: name, contact details, a description of the job and your budget — in the form, an e-mail, a call or a Telegram conversation. The form doesn’t send data to a server: the enquiry text is composed in the browser, copied to the clipboard and opened in Telegram — you confirm the send."
+				"body": "Only what you tell us yourself: name, contact details, a description of the job and your budget — in the form, an e-mail, a call or a Telegram conversation. When you submit the form, your enquiry is sent over an encrypted connection to the site’s serverless endpoint, which notifies the founder via Telegram and e-mail and records the enquiry in the studio’s internal client database in Notion."
 			},
 			{
 				"title": "Why we collect it",
@@ -957,11 +957,11 @@
 			},
 			{
 				"title": "Sharing with third parties",
-				"body": "We don’t share data with third parties except where required by law. Conversations and calls are processed by Telegram, Gmail and the telecom operator under their own policies."
+				"body": "We don’t sell data or share it with outside organisations except where required by law. Technical delivery of form enquiries, correspondence, calls and enquiry records are processed by our hosting infrastructure (Vercel), our mail delivery provider and Gmail, Telegram, Notion and the telecom operator under their own policies."
 			},
 			{
 				"title": "Your rights",
-				"body": "You can ask us to delete the conversation and related data by e-mailing us or messaging us on Telegram. We’ll delete it within a reasonable period."
+				"body": "You can ask us to delete your enquiry record, conversation and related data by e-mailing us or messaging us on Telegram. We’ll delete them within a reasonable period."
 			},
 			{
 				"title": "Contact",

@@ -1,7 +1,7 @@
 'use client';
 
-import {useState, type FormEvent} from 'react';
-import {useTranslations} from 'next-intl';
+import {useEffect, useRef, useState, type FormEvent} from 'react';
+import {useLocale, useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 import {site} from '@/lib/site';
 import ArrowIcon from '@/components/ui/ArrowIcon';
@@ -14,6 +14,7 @@ type Values = {
 	budget: string;
 	message: string;
 	consent: boolean;
+	website: string;
 };
 
 type ErrorKey = 'name' | 'contact' | 'consent' | 'form';
@@ -25,6 +26,7 @@ const INITIAL: Values = {
 	budget: '',
 	message: '',
 	consent: false,
+	website: '',
 };
 
 async function copyText(text: string): Promise<boolean> {
@@ -56,10 +58,15 @@ async function copyText(text: string): Promise<boolean> {
 export default function ContactForm() {
 	const t = useTranslations('contact');
 	const tRoot = useTranslations();
+	const locale = useLocale();
 	const [values, setValues] = useState<Values>(INITIAL);
 	const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
 	const [state, setState] = useState<'idle' | 'sending' | 'success'>('idle');
-	const [copied, setCopied] = useState(false);
+	const mountedAtRef = useRef<number | null>(null);
+
+	useEffect(() => {
+		mountedAtRef.current = Date.now();
+	}, []);
 
 	const serviceOptions = t.raw('form.serviceOptions') as string[];
 	const budgetOptions = t.raw('form.budgetOptions') as string[];
@@ -67,9 +74,10 @@ export default function ContactForm() {
 	const update = <K extends keyof Values>(key: K, value: Values[K]) => {
 		setValues((current) => ({...current, [key]: value}));
 		setErrors((current) => {
-			if (!(key in current)) return current;
+			if (!(key in current) && !current.form) return current;
 			const next = {...current};
 			delete next[key as ErrorKey];
+			delete next.form;
 			return next;
 		});
 	};
@@ -83,11 +91,8 @@ export default function ContactForm() {
 		return Object.keys(next).length === 0;
 	};
 
-	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
-		if (!validate()) return;
-
-		const lines = [
+	const buildBriefLines = (): string[] =>
+		[
 			t('form.requestTitle'),
 			`${t('form.nameLabel')}: ${values.name.trim()}`,
 			`${t('form.contactLabel')}: ${values.contact.trim()}`,
@@ -96,22 +101,60 @@ export default function ContactForm() {
 			values.message.trim() ? `${t('form.messageLabel')}: ${values.message.trim()}` : null,
 		].filter((line): line is string => Boolean(line));
 
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		if (!validate()) return;
+
 		setState('sending');
+		setErrors({});
 
-		// Open Telegram synchronously so pop-up blockers keep the user gesture.
-		// `noopener` makes the browser return null even on success, so we cannot
-		// use the return value to detect blocking; the success screen always
-		// includes a direct link as a fallback.
-		window.open(site.telegram, '_blank', 'noopener,noreferrer');
+		const elapsedMs =
+			mountedAtRef.current !== null ? Date.now() - mountedAtRef.current : undefined;
 
-		const didCopy = await copyText(lines.join('\n'));
-		setCopied(didCopy);
-		setState('success');
+		try {
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: {'Content-Type': 'application/json'},
+				body: JSON.stringify({
+					name: values.name.trim(),
+					contact: values.contact.trim(),
+					service: values.service,
+					budget: values.budget,
+					message: values.message.trim(),
+					consent: values.consent,
+					locale,
+					page:
+						typeof window !== 'undefined'
+							? window.location.pathname
+							: `/${locale}/contact`,
+					website: values.website,
+					elapsedMs,
+				}),
+			});
+
+			const data = (await response.json().catch(() => null)) as {ok?: boolean} | null;
+			if (response.ok && data?.ok) {
+				setState('success');
+				return;
+			}
+		} catch {
+			// Engage graceful fallback below.
+		}
+
+		const didCopy = await copyText(buildBriefLines().join('\n'));
+		setErrors({
+			form: didCopy ? t('form.successNoteFallback') : t('form.errorGeneric'),
+		});
+		setState('idle');
 	};
 
 	if (state === 'success') {
 		return (
-			<div className={`on-paper panel ${styles.panel} ${styles.success}`} role="status">
+			<div
+				className={`on-paper panel ${styles.panel} ${styles.success}`}
+				role="status"
+				aria-live="polite"
+			>
 				<p className="mono muted">BRIEF / SENT</p>
 				<div className={styles.successMark} aria-hidden="true">
 					<span />
@@ -120,29 +163,30 @@ export default function ContactForm() {
 					<span />
 				</div>
 				<h3 className={styles.successTitle}>{t('form.successTitle')}</h3>
-				<p className={styles.successNote}>
-					{copied ? t('form.successNote') : t('form.successNoteFallback')}
-				</p>
-				<a
-					href={site.telegram}
-					target="_blank"
-					rel="noreferrer"
-					className="btn btn--primary"
-				>
-					{t('form.fallback')}
-					<ArrowIcon />
-				</a>
-				<button
-					type="button"
-					className={styles.again}
-					onClick={() => {
-						setValues(INITIAL);
-						setErrors({});
-						setState('idle');
-					}}
-				>
-					{t('form.sendAnother')}
-				</button>
+				<p className={styles.successNote}>{t('form.successNote')}</p>
+				<div className={styles.successActions}>
+					<a
+						href={site.telegram}
+						target="_blank"
+						rel="noreferrer"
+						className="btn btn--ghost"
+					>
+						{t('form.fallback')}
+						<ArrowIcon />
+					</a>
+					<button
+						type="button"
+						className={styles.again}
+						onClick={() => {
+							setValues(INITIAL);
+							setErrors({});
+							mountedAtRef.current = Date.now();
+							setState('idle');
+						}}
+					>
+						{t('form.sendAnother')}
+					</button>
+				</div>
 			</div>
 		);
 	}
@@ -154,6 +198,19 @@ export default function ContactForm() {
 				<p className="mono muted">
 					{t('channels.responseLabel')} — {t('channels.responseValue')}
 				</p>
+			</div>
+
+			<div className={styles.honeypot} aria-hidden="true">
+				<label htmlFor="contact-website">Website</label>
+				<input
+					id="contact-website"
+					type="text"
+					name="website"
+					tabIndex={-1}
+					autoComplete="off"
+					value={values.website}
+					onChange={(event) => update('website', event.target.value)}
+				/>
 			</div>
 
 			<div className={styles.fields}>
@@ -271,18 +328,28 @@ export default function ContactForm() {
 				</div>
 
 				{errors.form ? (
-					<p className="error" role="alert">
-						{errors.form}
-					</p>
+					<div className={styles.formAlert} role="alert">
+						<p className="error">{errors.form}</p>
+						<a
+							href={site.telegram}
+							target="_blank"
+							rel="noreferrer"
+							className="btn btn--ghost btn--small"
+						>
+							{t('form.fallback')}
+							<ArrowIcon size={12} />
+						</a>
+					</div>
 				) : null}
 
 				<div className={styles.submitRow}>
 					<button
 						type="submit"
-						className="btn btn--primary"
+						className={`btn btn--primary ${styles.submitBtn}`}
 						disabled={state === 'sending'}
+						aria-busy={state === 'sending'}
 					>
-						{t('form.submit')}
+						{state === 'sending' ? t('form.submitting') : t('form.submit')}
 						<ArrowIcon />
 					</button>
 					<p className={styles.privacyHint}>{t('form.copyHint')}</p>
