@@ -250,22 +250,22 @@ paths (`/ru`, `/be`, `/en`); `/` redirects to `/ru`.
 
 ## Project settings
 
-| Setting                      | Value                                                                                                                |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Team / scope                 | `kuzminklk-projects`                                                                                                 |
-| Project name                 | `digital-belarus` (repository name; keep identical to avoid alias churn)                                             |
-| Framework preset             | **Next.js** (auto-detected from `next.config.ts` / `next` dependency)                                                |
-| Root Directory               | **`./`** — the imported repository _is_ the app. Leave the field empty; do **not** enter `web/digital-belarus`.      |
-| Build Command                | `pnpm build` (auto-detected; override only if needed)                                                                |
-| Install Command              | `pnpm install` (auto-detected from `pnpm-lock.yaml` + `packageManager`)                                              |
-| Output Directory             | `.next` (auto-detected; Next.js default, leave empty)                                                                |
-| Development Command          | `next dev` (irrelevant for production)                                                                               |
-| Node.js Version              | **24.x** (Next.js 16 requires Node ≥ 20.9; set explicitly in Settings → General if the default differs)              |
-| Production Branch            | `main`                                                                                                               |
-| Environment Variables        | **none required** — no backend, no cookies, no analytics, no third-party scripts                                     |
-| Build & Development Settings | defaults; "Ignore Build Step" off (all pushes build)                                                                 |
-| Git integration              | **connected** — `kuzminklk/digital-belarus`, production branch `main`                                                |
-| Domains                      | `digital-belarus.vercel.app` (verified, canonical production domain); add a custom domain later in Project → Domains |
+| Setting                      | Value                                                                                                                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Team / scope                 | `kuzminklk-projects`                                                                                                                                                                                |
+| Project name                 | `digital-belarus` (repository name; keep identical to avoid alias churn)                                                                                                                            |
+| Framework preset             | **Next.js** (auto-detected from `next.config.ts` / `next` dependency)                                                                                                                               |
+| Root Directory               | **`./`** — the imported repository _is_ the app. Leave the field empty; do **not** enter `web/digital-belarus`.                                                                                     |
+| Build Command                | `pnpm build` (auto-detected; override only if needed)                                                                                                                                               |
+| Install Command              | `pnpm install` (auto-detected from `pnpm-lock.yaml` + `packageManager`)                                                                                                                             |
+| Output Directory             | `.next` (auto-detected; Next.js default, leave empty)                                                                                                                                               |
+| Development Command          | `next dev` (irrelevant for production)                                                                                                                                                              |
+| Node.js Version              | **24.x** (Next.js 16 requires Node ≥ 20.9; set explicitly in Settings → General if the default differs)                                                                                             |
+| Production Branch            | `main`                                                                                                                                                                                              |
+| Environment Variables        | **required only for `/api/contact`** — `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `NOTION_API_KEY`, `NOTION_CLIENTS_DATABASE_ID`, `CONTACT_EMAIL_TO`, and `RESEND_API_KEY` (or `GMAIL_APP_PASSWORD`) |
+| Build & Development Settings | defaults; "Ignore Build Step" off (all pushes build)                                                                                                                                                |
+| Git integration              | **connected** — `kuzminklk/digital-belarus`, production branch `main`                                                                                                                               |
+| Domains                      | `digital-belarus.by` (verified primary production domain), `www.digital-belarus.by` (`308` redirect), `digital-belarus.vercel.app`                                                                  |
 
 ### Root directory
 
@@ -356,8 +356,12 @@ git push origin main
 - Never commit `VERCEL_TOKEN`, `~/.local/share/com.vercel.cli/auth.json`, `.env*`, the deploy
   hook URL, or the contents of `~/.config/digital-belarus/`. The credential paths themselves
   may be referenced in docs.
-- The site needs no environment variables and stores no user data; do not add secrets to the
-  Vercel project "just in case".
+- Keep Vercel environment variables minimal and scoped to `POST /api/contact`:
+  `TELEGRAM_BOT_TOKEN` (`@sun_priest_bot`), `TELEGRAM_CHAT_ID` (`760037529`),
+  `NOTION_API_KEY` (internal integration shared with «Клиенты»), `NOTION_CLIENTS_DATABASE_ID`
+  (`425eb8b9-2991-8018-9b78-e871539747ec`), `CONTACT_EMAIL_TO` (`kuzminkdk@gmail.com`), and
+  `RESEND_API_KEY` (with optional `CONTACT_EMAIL_FROM`) or `GMAIL_APP_PASSWORD` (with optional
+  `GMAIL_USER`). Never expose secret variables via `NEXT_PUBLIC_*`.
 - Revoke a leaked token immediately at <https://vercel.com/account/settings/tokens> and issue
   a new one; store it only at `~/.config/digital-belarus/vercel-token` (mode `600`). Revoke or
   rotate the deploy hook in Project → Settings → Git → Deploy Hooks; store its URL only at

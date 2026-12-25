@@ -1,6 +1,6 @@
 # 0006 — Client-side brief handed off to Telegram
 
-Status: accepted
+Status: superseded by [0016](0016-serverless-contact-delivery.md)
 Date: 2026-11-26
 
 ## Context
