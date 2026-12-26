@@ -5,25 +5,15 @@ Owner: founder
 Related: [positioning](../design/positioning.md) | [image credits](../design/image-credits.md)
 
 Public channel: [@digital_belarus_sun](https://t.me/digital_belarus_sun) — «Цифровая Беларусь».  
-Bot: [@sun_priest_bot](https://t.me/sun_priest_bot) («Жрец Солнца», Sun Priest) — administrator with `can_post_messages`; the Telegram account connected through the Composio MCP.
+Bot: [@sun_priest_bot](https://t.me/sun_priest_bot) («Жрец Солнца», Sun Priest) — administrator with `can_post_messages`. Publishing uses the direct Telegram Bot API with the token kept outside the repository.
 
 The channel is Russian-language and follows the founder-led voice in [positioning.md](../design/positioning.md): one engineer, fixed estimates, honest demo labels. Every portfolio item is a demo project; never present one as a commercial case, review or client.
 
-## Schedule
+## Publication log
 
-Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule). The intro was published on 25 December 2026. The Development post, due on 26 December, was delivered late by the automation host and published on 27 December at 01:42 Europe/Minsk. To keep the daily cadence, the seven remaining posts are queued as DeepSeek Harness automation tasks at 10:00 Europe/Minsk, one per day from 28 December 2026 to 3 January 2027. For native Telegram scheduled posts, the channel owner would need to schedule them from the Telegram client.
+Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule).
 
-| Key         | Publication (Europe/Minsk) | Image                                                                                                                                                | Status                   |
-| ----------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| intro       | 25 Dec 2026, 02:04         | `public/og/ru.png` (studio OG image)                                                                                                                 | Published — message id 4 |
-| development | 27 Dec 2026, 01:42         | `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»)                                                                        | Published — message id 7 |
-| content     | 28 Dec 2026, 10:00         | `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens)                                                             | Scheduled                |
-| visual      | 29 Dec 2026, 10:00         | `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»)                                                                                 | Scheduled                |
-| ai          | 30 Dec 2026, 10:00         | `public/pixel/case-prabot.png` (studio-owned pixel UI cover)                                                                                         | Scheduled                |
-| social      | 31 Dec 2026, 10:00         | `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0) | Scheduled                |
-| design      | 1 Jan 2027, 10:00          | `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard)                                              | Scheduled                |
-| observatory | 2 Jan 2027, 10:00          | `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660)                                                                            | Scheduled                |
-| founder     | 3 Jan 2027, 10:00          | `public/pixel/portrait.png` (own portrait, © Digital Belarus)                                                                                        | Scheduled                |
+The intro was published on 25 December 2026 at 02:04 Europe/Minsk (message id 4). The Development post, due on 26 December, was delivered late by the automation host and published on 27 December at 01:42 (message id 7). On 27 December 2026, 01:56–01:59 Europe/Minsk, the remaining planned deep-dives (message ids 8–13), the technology post (14), thirteen project preview cards (15–27) and the founder post (28) were published in one catch-up batch. The seven queued DeepSeek Harness tasks were removed; no automatic channel delivery remains. All thirteen projects now have a project preview card; eleven point to live deployments and two to case pages.
 
 ## Channel icon
 
@@ -32,6 +22,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 ## 1. Intro — channel launch
 
 - Status: published — 2026-12-25 02:04 Europe/Minsk; message id 4.
+- Live caption note: the current caption starts at «Здесь буду разбирать…» and omits the launch heading and site line; the copy below is the original.
 - Image: `public/og/ru.png` (studio OG image).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -71,7 +62,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 3. Content — «Рубенс»
 
-- Status: scheduled for 2026-12-28 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 8.
 - Image: `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -91,7 +82,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 4. Visual language — pixel as a tool
 
-- Status: scheduled for 2026-12-29 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 9.
 - Image: `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -111,7 +102,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 5. AI — «ПраБот»
 
-- Status: scheduled for 2026-12-30 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 10.
 - Image: `public/pixel/case-prabot.png` (studio-owned pixel UI cover).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -133,7 +124,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 6. Social project — «Туристический Волковыск»
 
-- Status: scheduled for 2026-12-31 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 11.
 - Image: `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -151,7 +142,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 7. Design system — «Бухгалтерские услуги»
 
-- Status: scheduled for 2027-01-01 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 12.
 - Image: `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -173,7 +164,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 8. Observatory — visual origins
 
-- Status: scheduled for 2027-01-02 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 13.
 - Image: `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -191,9 +182,55 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 Все проекты: <a href="https://digital-belarus.by/ru/cases">digital-belarus.by/ru/cases</a>
 ```
 
-## 9. Founder — how I work
+## 9. Technology — static sites
 
-- Status: scheduled for 2027-01-03 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:56 Europe/Minsk; message id 14.
+- Image: `public/pixel/hero-lunar.png` (NASA Apollo 17 lunar panorama, public domain; 1-bit adaptation).
+- Caption (Telegram HTML, under the 1024-character photo-caption limit):
+
+```text
+<b>Технологии · сайт собирается заранее</b>
+
+В основе сайтов — Next.js и статическая генерация: страницы собираются во время сборки, а не при каждом запросе. Не нужен сервер приложений и база данных: страницы уже собраны, их можно отдавать с простого хостинга.
+
+Что это даёт:
+— быструю загрузку;
+— меньше точек отказа;
+— предсказуемую инфраструктуру;
+— код и доступы передаются вам.
+
+Так собраны «Тавкор Плюс» (111 страниц) и сайт бухгалтерских услуг (27 страниц). Если нужны личный кабинет, оплата или живая редактура, архитектура усложняется — это отдельный разговор.
+
+Демо-проекты и цены — на digital-belarus.by.
+
+Луна: Apollo 17 / NASA, общественное достояние.
+```
+
+## 10. Project preview cards
+
+Thirteen text posts, one per project, published on 27 December 2026 at 01:57–01:59 Europe/Minsk (message ids 15–27), after the technology post and before the founder post. Rows follow `CASE_SLUGS` order.
+
+Each card uses `sendMessage` with one URL and `link_preview_options`. Telegram cannot show an uploaded photo and a link preview in one message, so the cards are text-only; their artwork comes from the destination’s Open Graph metadata. Every live website card uses its actual deployment, localized to `/ru` where that route exists; Yasna only has a root URL. Spadchyna and PraBot have no public deployment and therefore point to their case pages. Each card states whether it is a demo project or a demo concept.
+
+| Message id | Card heading | Link |
+| --- | --- | --- |
+| 15 | Тавкор Плюс — сайт генподрядчика | https://tavkor-plus.vercel.app/ru |
+| 16 | Рубенс — сайт турагентства | https://rubens-eight.vercel.app/ru |
+| 17 | Mell — сайт лаунж-бара и бильярда | https://mell-lounge.vercel.app/ru |
+| 18 | Ох Брови — сайт бьюти-студии | https://oh-brovi.vercel.app/ru |
+| 19 | Reforma — сайт салона красоты | https://reforma-salon.vercel.app/ru |
+| 20 | День Ночь — сайт салона штор | https://day-night-nu.vercel.app/ru |
+| 21 | Бухгалтерские услуги — сайт с калькулятором | https://accounting-volkovysk.vercel.app/ru |
+| 22 | Central Park — сайт паркового кафе | https://central-park-volkovysk.vercel.app/ru |
+| 23 | Счастливые люди — сайт кафе | https://happy-people-khaki.vercel.app/ru |
+| 24 | Туристический Волковыск — гид по краю | https://tourist-volkovysk.vercel.app/ru |
+| 25 | Ясна — кинематографичная фотоистория | https://fairy-tail.vercel.app |
+| 26 | Спадчына — магазин белорусской керамики | https://digital-belarus.by/ru/cases/spadchyna |
+| 27 | ПраБот — ИИ-администратор | https://digital-belarus.by/ru/cases/prabot |
+
+## 11. Founder — how I work
+
+- Status: published — 2026-12-27 01:59 Europe/Minsk; message id 28.
 - Image: `public/pixel/portrait.png` (own portrait, © Digital Belarus).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -219,6 +256,8 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 - Chat id: `-1005997446138`; public username: `@digital_belarus_sun`.
 - The bot token is outside the repository. On this machine it is in `~/.config/digital-belarus/sun-priest-bot.env` (`TELEGRAM_BOT_TOKEN`); never print it, paste it into a task prompt, or commit it.
-- Upload each local image with the Bot API `sendPhoto` (multipart, `parse_mode=HTML`). The Bot API ignores `schedule_date`.
-- Before a scheduled publication, check the public channel preview for the distinctive heading (e.g. `Разработка · «Тавкор Плюс»`) to avoid a duplicate after a retry. After sending, record the message id in this file.
-- Cover sources and licences: [image-credits.md](../design/image-credits.md). Keep the photo credits in the captions where the cover is not studio-owned.
+- Photo posts use the Bot API `sendPhoto` (multipart, `parse_mode=HTML`). The original daily DeepSeek Harness delivery plan was abandoned and its tasks removed when all posts were published on 27 December 2026; no automatic channel delivery remains.
+- Project preview cards use `sendMessage` with `parse_mode=HTML`, one URL and `link_preview_options`. Do not attach a photo to a card: Telegram displays either media or a link preview, not both. The project deep-dives carry the custom pixel covers; the cards take their preview artwork from the destination’s Open Graph metadata.
+- Use the localized `/ru` path for a live deployment when it exists, so the preview copy is Russian. Yasna only has a root URL. Spadchyna and PraBot have no public deployment; their cards point to their case pages.
+- If you add or edit a card, check the public channel preview for the intended heading and preview title. After a retry, check for a duplicate first; an edited URL regenerates the link preview.
+- Cover sources and licences: [image-credits.md](../design/image-credits.md). Keep the photo credits in the captions where the cover is not studio-owned. The technology post includes its NASA lunar-plate credit in the caption.
