@@ -41,7 +41,7 @@ This release acts on the business research in the private `~/business/digital-be
 | 08  | Central Park            | `central-park`         | central-park-volkovysk.vercel.app |
 | 09  | Счастливые люди         | `happy-people`         | happy-people-khaki.vercel.app     |
 | 10  | Туристический Волковыск | `tourist-volkovysk`    | tourist-volkovysk.vercel.app      |
-| 11  | Ясна                    | `yasna`                | fairy-tail.vercel.app             |
+| 11  | Ясна                    | `yasna`                | yasna-fairy-tale.vercel.app       |
 | 12  | Спадчына                | `spadchyna`            | concept, no public link           |
 | 13  | ПраБот                  | `prabot`               | concept, no public link           |
 

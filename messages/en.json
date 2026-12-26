@@ -420,7 +420,7 @@
 				"category": "Website · Culture",
 				"year": "2025",
 				"kind": "demo",
-				"liveUrl": "https://fairy-tail.vercel.app",
+				"liveUrl": "https://yasna-fairy-tale.vercel.app/",
 				"summary": "A cinematic photo story: seventeen photographs, ten chapters and a build with zero dependencies.",
 				"challenge": "Tell a photo story as a single journey rather than a gallery with buttons — and keep it fast, readable and accessible on a phone.",
 				"solution": "Photographs are pinned to the stage, chapters switch on scroll, and images load in stages: preview first, then full resolution. Without JavaScript the page remains readable.",
