@@ -11,19 +11,19 @@ The channel is Russian-language and follows the founder-led voice in [positionin
 
 ## Schedule
 
-Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule). The intro was published directly on 25 December 2026. Eight follow-up posts are queued as DeepSeek Harness automation tasks at 10:00 Europe/Minsk, one per day from 26 December 2026 to 2 January 2027. For native Telegram scheduled posts, the channel owner would need to schedule them from the Telegram client.
+Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule). The intro was published on 25 December 2026. The Development post, due on 26 December, was delivered late by the automation host and published on 27 December at 01:42 Europe/Minsk. To keep the daily cadence, the seven remaining posts are queued as DeepSeek Harness automation tasks at 10:00 Europe/Minsk, one per day from 28 December 2026 to 3 January 2027. For native Telegram scheduled posts, the channel owner would need to schedule them from the Telegram client.
 
 | Key         | Publication (Europe/Minsk) | Image                                                                                                                                                | Status                   |
 | ----------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
 | intro       | 25 Dec 2026, 02:04         | `public/og/ru.png` (studio OG image)                                                                                                                 | Published — message id 4 |
-| development | 26 Dec 2026, 10:00         | `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»)                                                                        | Scheduled                |
-| content     | 27 Dec 2026, 10:00         | `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens)                                                             | Scheduled                |
-| visual      | 28 Dec 2026, 10:00         | `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»)                                                                                 | Scheduled                |
-| ai          | 29 Dec 2026, 10:00         | `public/pixel/case-prabot.png` (studio-owned pixel UI cover)                                                                                         | Scheduled                |
-| social      | 30 Dec 2026, 10:00         | `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0) | Scheduled                |
-| design      | 31 Dec 2026, 10:00         | `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard)                                              | Scheduled                |
-| observatory | 1 Jan 2027, 10:00          | `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660)                                                                            | Scheduled                |
-| founder     | 2 Jan 2027, 10:00          | `public/pixel/portrait.png` (own portrait, © Digital Belarus)                                                                                        | Scheduled                |
+| development | 27 Dec 2026, 01:42         | `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»)                                                                        | Published — message id 7 |
+| content     | 28 Dec 2026, 10:00         | `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens)                                                             | Scheduled                |
+| visual      | 29 Dec 2026, 10:00         | `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»)                                                                                 | Scheduled                |
+| ai          | 30 Dec 2026, 10:00         | `public/pixel/case-prabot.png` (studio-owned pixel UI cover)                                                                                         | Scheduled                |
+| social      | 31 Dec 2026, 10:00         | `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0) | Scheduled                |
+| design      | 1 Jan 2027, 10:00          | `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard)                                              | Scheduled                |
+| observatory | 2 Jan 2027, 10:00          | `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660)                                                                            | Scheduled                |
+| founder     | 3 Jan 2027, 10:00          | `public/pixel/portrait.png` (own portrait, © Digital Belarus)                                                                                        | Scheduled                |
 
 ## Channel icon
 
@@ -49,7 +49,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 2. Development — «Тавкор Плюс»
 
-- Status: scheduled for 2026-12-26 10:00 Europe/Minsk.
+- Status: published — 2026-12-27 01:42 Europe/Minsk; message id 7.
 - Image: `public/pixel/case-tavkor-plus.png` (demo cover; photo credit: «Тавкор Плюс»).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -71,7 +71,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 3. Content — «Рубенс»
 
-- Status: scheduled for 2026-12-27 10:00 Europe/Minsk.
+- Status: scheduled for 2026-12-28 10:00 Europe/Minsk.
 - Image: `public/pixel/case-rubens.png` (demo cover; public-domain painting by Peter Paul Rubens).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -91,7 +91,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 4. Visual language — pixel as a tool
 
-- Status: scheduled for 2026-12-28 10:00 Europe/Minsk.
+- Status: scheduled for 2026-12-29 10:00 Europe/Minsk.
 - Image: `public/pixel/case-brows.png` (demo cover; photo credit: «Ох Брови»).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -111,7 +111,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 5. AI — «ПраБот»
 
-- Status: scheduled for 2026-12-29 10:00 Europe/Minsk.
+- Status: scheduled for 2026-12-30 10:00 Europe/Minsk.
 - Image: `public/pixel/case-prabot.png` (studio-owned pixel UI cover).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -133,7 +133,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 6. Social project — «Туристический Волковыск»
 
-- Status: scheduled for 2026-12-30 10:00 Europe/Minsk.
+- Status: scheduled for 2026-12-31 10:00 Europe/Minsk.
 - Image: `public/pixel/case-tourist-volkovysk.png` (demo cover; photo: Валацуга / Wikimedia Commons, CC BY-SA 3.0; adaptation: Digital Belarus, CC BY-SA 3.0).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -151,7 +151,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 7. Design system — «Бухгалтерские услуги»
 
-- Status: scheduled for 2026-12-31 10:00 Europe/Minsk.
+- Status: scheduled for 2027-01-01 10:00 Europe/Minsk.
 - Image: `public/pixel/case-accounting-volkovysk.png` (studio-owned pixel cover based on the practice signboard).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -173,7 +173,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 8. Observatory — visual origins
 
-- Status: scheduled for 2027-01-01 10:00 Europe/Minsk.
+- Status: scheduled for 2027-01-02 10:00 Europe/Minsk.
 - Image: `public/pixel/atlas.png` (public-domain plate by Andreas Cellarius, 1660).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
@@ -193,7 +193,7 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 ## 9. Founder — how I work
 
-- Status: scheduled for 2027-01-02 10:00 Europe/Minsk.
+- Status: scheduled for 2027-01-03 10:00 Europe/Minsk.
 - Image: `public/pixel/portrait.png` (own portrait, © Digital Belarus).
 - Caption (Telegram HTML, under the 1024-character photo-caption limit):
 
