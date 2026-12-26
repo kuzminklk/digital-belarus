@@ -13,7 +13,9 @@ The channel is Russian-language and follows the founder-led voice in [positionin
 
 Telegram's Bot API has no native post scheduling (this is a user-account / MTProto feature; bots are not allowed to schedule).
 
-The intro was published on 25 December 2026 at 02:04 Europe/Minsk (message id 4). The Development post, due on 26 December, was delivered late by the automation host and published on 27 December at 01:42 (message id 7). On 27 December 2026, 01:56–01:59 Europe/Minsk, the remaining planned deep-dives (message ids 8–13), the technology post (14), thirteen project preview cards (15–27) and the founder post (28) were published in one catch-up batch. The seven queued DeepSeek Harness tasks were removed; no automatic channel delivery remains. All thirteen projects now have a project preview card; eleven point to live deployments and two to case pages.
+The intro was published on 25 December 2026 at 02:04 Europe/Minsk (message id 4). The Development post, due on 26 December, was delivered late by the automation host and published on 27 December at 01:42 (message id 7). On 27 December 2026, 01:56–01:59 Europe/Minsk, the remaining planned deep-dives (message ids 8–13), the technology post (14), thirteen project preview cards (15–27) and the founder post (28) were published in one catch-up batch. The seven queued DeepSeek Harness tasks were removed; no automatic channel delivery remains. After the owner’s formatting pass, the remaining preview cards were replaced with image-led project posts for Mell, Brows, Reforma, Day Night, Central Park, Happy People and Yasna (message ids 29–35) on 27 December 2026 at 02:41 Europe/Minsk. The remaining old cards were deleted once those posts were live; the channel now contains no link-preview cards.
+
+The channel owner also hand-formatted the live posts: project names in titles are clickable links, and some original footer lines were removed. The post-copy sections below preserve the original prepared wording; section 10 maps the current project posts.
 
 ## Channel icon
 
@@ -206,27 +208,25 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 Луна: Apollo 17 / NASA, общественное достояние.
 ```
 
-## 10. Project preview cards
+## 10. Project posts
 
-Thirteen text posts, one per project, published on 27 December 2026 at 01:57–01:59 Europe/Minsk (message ids 15–27), after the technology post and before the founder post. Rows follow `CASE_SLUGS` order.
+The former link-preview cards have been removed. The project coverage now uses image-led posts with the project name in the title linked to its deployment; `Brows` has both the older visual-language post and a project post, while `Spadchyna` currently has no post. Rows follow `CASE_SLUGS` order.
 
-Each card uses `sendMessage` with one URL and `link_preview_options`. Telegram cannot show an uploaded photo and a link preview in one message, so the cards are text-only; their artwork comes from the destination’s Open Graph metadata. Every live website card uses its actual deployment, localized to `/ru` where that route exists; Yasna only has a root URL. Spadchyna and PraBot have no public deployment and therefore point to their case pages. Each card states whether it is a demo project or a demo concept.
-
-| Message id | Card heading | Link |
+| Project | Post(s) | Destination |
 | --- | --- | --- |
-| 15 | Тавкор Плюс — сайт генподрядчика | https://tavkor-plus.vercel.app/ru |
-| 16 | Рубенс — сайт турагентства | https://rubens-eight.vercel.app/ru |
-| 17 | Mell — сайт лаунж-бара и бильярда | https://mell-lounge.vercel.app/ru |
-| 18 | Ох Брови — сайт бьюти-студии | https://oh-brovi.vercel.app/ru |
-| 19 | Reforma — сайт салона красоты | https://reforma-salon.vercel.app/ru |
-| 20 | День Ночь — сайт салона штор | https://day-night-nu.vercel.app/ru |
-| 21 | Бухгалтерские услуги — сайт с калькулятором | https://accounting-volkovysk.vercel.app/ru |
-| 22 | Central Park — сайт паркового кафе | https://central-park-volkovysk.vercel.app/ru |
-| 23 | Счастливые люди — сайт кафе | https://happy-people-khaki.vercel.app/ru |
-| 24 | Туристический Волковыск — гид по краю | https://tourist-volkovysk.vercel.app/ru |
-| 25 | Ясна — кинематографичная фотоистория | https://fairy-tail.vercel.app |
-| 26 | Спадчына — магазин белорусской керамики | https://digital-belarus.by/ru/cases/spadchyna |
-| 27 | ПраБот — ИИ-администратор | https://digital-belarus.by/ru/cases/prabot |
+| Tavkor Plus | 7 — Разработка · «Тавкор Плюс» | https://tavkor-plus.vercel.app/ru |
+| Rubens | 8 — Контент · «Рубенс» | https://rubens-eight.vercel.app/ |
+| Mell | 29 — Атмосфера · Mell | https://mell-lounge.vercel.app/ru |
+| Brows | 9 — Визуальный язык · пиксель как инструмент; 30 — Услуги · «Ох Брови» | https://oh-brovi.vercel.app/ru |
+| Reforma | 31 — Каталог · Reforma | https://reforma-salon.vercel.app/ru |
+| Day Night | 32 — Интерфейс · «День Ночь» | https://day-night-nu.vercel.app/ru |
+| Accounting | 12 — Разработка · «Бухгалтерские услуги» | https://accounting-volkovysk.vercel.app/ru |
+| Central Park | 33 — Одностраничник · Central Park | https://central-park-volkovysk.vercel.app/ru |
+| Happy People | 34 — Фото · «Счастливые люди» | https://happy-people-khaki.vercel.app/ru |
+| Tourist Volkovysk | 11 — Социальный проект · «Туристический Волковыск» | https://tourist-volkovysk.vercel.app/ru |
+| Yasna | 35 — Фотоистория · «Ясна» | https://yasna-fairy-tale.vercel.app/ |
+| Spadchyna | — (preview card removed; no replacement) | https://digital-belarus.by/ru/cases/spadchyna |
+| PraBot | 10 — ИИ-администратор · «ПраБот» | https://digital-belarus.by/ru/cases/prabot |
 
 ## 11. Founder — how I work
 
@@ -257,7 +257,7 @@ Each card uses `sendMessage` with one URL and `link_preview_options`. Telegram c
 - Chat id: `-1005997446138`; public username: `@digital_belarus_sun`.
 - The bot token is outside the repository. On this machine it is in `~/.config/digital-belarus/sun-priest-bot.env` (`TELEGRAM_BOT_TOKEN`); never print it, paste it into a task prompt, or commit it.
 - Photo posts use the Bot API `sendPhoto` (multipart, `parse_mode=HTML`). The original daily DeepSeek Harness delivery plan was abandoned and its tasks removed when all posts were published on 27 December 2026; no automatic channel delivery remains.
-- Project preview cards use `sendMessage` with `parse_mode=HTML`, one URL and `link_preview_options`. Do not attach a photo to a card: Telegram displays either media or a link preview, not both. The project deep-dives carry the custom pixel covers; the cards take their preview artwork from the destination’s Open Graph metadata.
-- Use the localized `/ru` path for a live deployment when it exists, so the preview copy is Russian. Yasna only has a root URL. Spadchyna and PraBot have no public deployment; their cards point to their case pages.
-- If you add or edit a card, check the public channel preview for the intended heading and preview title. After a retry, check for a duplicate first; an edited URL regenerates the link preview.
+- Project posts are `sendPhoto` posts with the project cover. Make the project name in the title an HTML link to its deployment instead of adding a separate “Открыть” footer; a photo caption cannot also show a Telegram link preview. The earlier link-preview cards were removed.
+- Use the localized `/ru` deployment path where it exists. Yasna uses `https://yasna-fairy-tale.vercel.app/`; Spadchyna has no public deployment and currently no image post.
+- If a post is retried, check the public channel for a duplicate first. To correct a link or caption after publication, use `editMessageCaption`.
 - Cover sources and licences: [image-credits.md](../design/image-credits.md). Keep the photo credits in the captions where the cover is not studio-owned. The technology post includes its NASA lunar-plate credit in the caption.
