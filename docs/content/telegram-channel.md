@@ -5,7 +5,7 @@ Owner: founder
 Related: [positioning](../design/positioning.md) | [image credits](../design/image-credits.md)
 
 Public channel: [@digital_belarus_sun](https://t.me/digital_belarus_sun) — «Цифровая Беларусь».  
-Bot: [@sun_priest_bot](https://t.me/sun_priest_bot) («Жрец Солнца», Sun Priest) — administrator with `can_post_messages`. Publishing uses the direct Telegram Bot API with the token kept outside the repository.
+Bot: [@sun_priest_bot](https://t.me/sun_priest_bot) («Жрец Солнца», Sun Priest) — administrator with `can_post_messages`, website form notifier (`POST /api/contact`), and interactive DeepSeek AI studio assistant (`POST /api/telegram/webhook`, see [telegram-bot spec](../specs/telegram-bot.md)). Publishing uses the direct Telegram Bot API with the token kept outside the repository.
 
 The channel is Russian-language and follows the founder-led voice in [positioning.md](../design/positioning.md): one engineer, fixed estimates, honest demo labels. Every portfolio item is a demo project; never present one as a commercial case, review or client.
 
@@ -212,21 +212,21 @@ The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-cha
 
 The former link-preview cards have been removed. The project coverage now uses image-led posts with the project name in the title linked to its deployment; `Brows` has both the older visual-language post and a project post, while `Spadchyna` currently has no post. Rows follow `CASE_SLUGS` order.
 
-| Project | Post(s) | Destination |
-| --- | --- | --- |
-| Tavkor Plus | 7 — Разработка · «Тавкор Плюс» | https://tavkor-plus.vercel.app/ru |
-| Rubens | 8 — Контент · «Рубенс» | https://rubens-eight.vercel.app/ |
-| Mell | 29 — Атмосфера · Mell | https://mell-lounge.vercel.app/ru |
-| Brows | 9 — Визуальный язык · пиксель как инструмент; 30 — Услуги · «Ох Брови» | https://oh-brovi.vercel.app/ru |
-| Reforma | 31 — Каталог · Reforma | https://reforma-salon.vercel.app/ru |
-| Day Night | 32 — Интерфейс · «День Ночь» | https://day-night-nu.vercel.app/ru |
-| Accounting | 12 — Разработка · «Бухгалтерские услуги» | https://accounting-volkovysk.vercel.app/ru |
-| Central Park | 33 — Одностраничник · Central Park | https://central-park-volkovysk.vercel.app/ru |
-| Happy People | 34 — Фото · «Счастливые люди» | https://happy-people-khaki.vercel.app/ru |
-| Tourist Volkovysk | 11 — Социальный проект · «Туристический Волковыск» | https://tourist-volkovysk.vercel.app/ru |
-| Yasna | 35 — Фотоистория · «Ясна» | https://yasna-fairy-tale.vercel.app/ |
-| Spadchyna | — (preview card removed; no replacement) | https://digital-belarus.by/ru/cases/spadchyna |
-| PraBot | 10 — ИИ-администратор · «ПраБот» | https://digital-belarus.by/ru/cases/prabot |
+| Project           | Post(s)                                                                | Destination                                   |
+| ----------------- | ---------------------------------------------------------------------- | --------------------------------------------- |
+| Tavkor Plus       | 7 — Разработка · «Тавкор Плюс»                                         | https://tavkor-plus.vercel.app/ru             |
+| Rubens            | 8 — Контент · «Рубенс»                                                 | https://rubens-eight.vercel.app/              |
+| Mell              | 29 — Атмосфера · Mell                                                  | https://mell-lounge.vercel.app/ru             |
+| Brows             | 9 — Визуальный язык · пиксель как инструмент; 30 — Услуги · «Ох Брови» | https://oh-brovi.vercel.app/ru                |
+| Reforma           | 31 — Каталог · Reforma                                                 | https://reforma-salon.vercel.app/ru           |
+| Day Night         | 32 — Интерфейс · «День Ночь»                                           | https://day-night-nu.vercel.app/ru            |
+| Accounting        | 12 — Разработка · «Бухгалтерские услуги»                               | https://accounting-volkovysk.vercel.app/ru    |
+| Central Park      | 33 — Одностраничник · Central Park                                     | https://central-park-volkovysk.vercel.app/ru  |
+| Happy People      | 34 — Фото · «Счастливые люди»                                          | https://happy-people-khaki.vercel.app/ru      |
+| Tourist Volkovysk | 11 — Социальный проект · «Туристический Волковыск»                     | https://tourist-volkovysk.vercel.app/ru       |
+| Yasna             | 35 — Фотоистория · «Ясна»                                              | https://yasna-fairy-tale.vercel.app/          |
+| Spadchyna         | — (preview card removed; no replacement)                               | https://digital-belarus.by/ru/cases/spadchyna |
+| PraBot            | 10 — ИИ-администратор · «ПраБот»                                       | https://digital-belarus.by/ru/cases/prabot    |
 
 ## 11. Founder — how I work
 

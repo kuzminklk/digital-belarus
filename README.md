@@ -17,7 +17,7 @@ Styling: hand-written CSS Modules, CSS custom properties, design tokens
 Design system: custom pixel-serif masks (generated from Cormorant Garamond), Handjet pixel mono, pixel mark and rushnyk rules, 1-bit dithered imagery  
 Graphics: inline SVG, generated pixel assets, archival public-domain photography  
 Formatting and checks: Prettier, ESLint, TypeScript, Vitest, custom i18n parity script  
-Deployment: Vercel (statically pre-rendered pages + serverless `POST /api/contact`, zero extra runtime packages)  
+Deployment: Vercel (statically pre-rendered pages + serverless `POST /api/contact` & `POST /api/telegram/webhook`, zero extra runtime packages)  
 Version control: Git, GitHub
 
 ### Documentation
@@ -49,6 +49,7 @@ Initially built with DeepSeek Harness (`DeepSeek V4.1 Flash (Max)`) and an Agent
 11. **v4 "Observatory, Edited" reset:** reviewed the project against the private business research (regional small-business focus, no paid proof yet, future LLC → government → own products path) and the sibling reduction lessons; cut the home from 11 sections / 19,768 px to five parts / 6,892 px, added Tavkor Plus, Mell and Ох Брови as demo projects, replaced live/social/concept labels and case dialogs with honest demo labels and case-page links, removed page kickers and inherited indices, separated the base price list (`/pricing`) from the calculator (`/calculator`), fixed the back-to-top link and theme/calculator accessibility, and rewrote key copy in a founder-led voice
 12. **v4.1 contact and credits:** published the founder's real phone (`+375 29 850-79-80`) and e-mail (`kuzminkdk@gmail.com`) on `/contact`, in the footer and in `ProfessionalService` JSON-LD; updated the privacy policy for e-mail/phone correspondence; moved the full image credits to a public `/credits` page and replaced the long footer string with the two required CC BY-SA credits plus a link to that page
 13. **v4.2 serverless brief delivery & `.by` domain:** wired `/contact` to `POST /api/contact` on `digital-belarus.by` so enquiries notify `@sun_priest_bot` in Telegram, send an e-mail to `kuzminkdk@gmail.com` and insert a lead into the Notion «Клиенты» database with honeypot/rate-limit protection, graceful clipboard fallback and an updated trilingual privacy policy
+14. **v4.3 interactive Telegram bot (`@sun_priest_bot`):** added `POST /api/telegram/webhook` powered by the DeepSeek API (`deepseek-chat`) with trilingual commands, public-only studio knowledge base, exact BYN calculator tool, group-chat & channel-comment project assistant (`NO_REPLY` silence on off-topic chatter), write-only one-way lead forwarding (`Источник: Telegram-бот` in Notion + founder DM + e-mail, zero DB read access back to users) and updated `/privacy` disclosures
 
 ### Pages
 

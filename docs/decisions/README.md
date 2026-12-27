@@ -18,5 +18,6 @@
 | [0014](0014-home-reset-and-editorial-restraint.md)                | Home reset, hub depth and editorial restraint ("Observatory, Edited", v4)                | accepted           |
 | [0015](0015-public-contacts-and-dedicated-credits.md)             | Public phone/e-mail, privacy update and dedicated credits page                           | accepted           |
 | [0016](0016-serverless-contact-delivery.md)                       | Serverless brief delivery to Telegram, e-mail and Notion                                 | accepted           |
+| [0017](0017-interactive-telegram-bot.md)                          | Interactive Telegram bot via Next.js webhook and DeepSeek API                            | accepted           |
 
 Format: context, decision, consequences. Superseding an ADR means adding a new record and marking the old one superseded.
