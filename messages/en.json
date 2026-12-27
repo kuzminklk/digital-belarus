@@ -939,13 +939,13 @@
 	"privacy": {
 		"title": "Privacy policy",
 		"metaDescription": "How Digital Belarus handles visitors’ data: no analytics cookies and no sharing with third parties.",
-		"updated": "Updated 25 December 2026",
-		"intro": "In short: we don’t set analytics cookies, we don’t sell data, and we use the information from the form, e-mails and calls only to reply to your enquiry.",
+		"updated": "Updated 27 December 2026",
+		"intro": "In short: we don’t set analytics cookies, we don’t sell data, and we use the information from the form, Telegram bot, e-mails and calls only to reply to your enquiry.",
 		"back": "Back to home",
 		"sections": [
 			{
 				"title": "What data we collect",
-				"body": "Only what you tell us yourself: name, contact details, a description of the job and your budget — in the form, an e-mail, a call or a Telegram conversation. When you submit the form, your enquiry is sent over an encrypted connection to the site’s serverless endpoint, which notifies the founder via Telegram and e-mail and records the enquiry in the studio’s internal client database in Notion."
+				"body": "Only what you tell us yourself: name, contact details, a description of the job and your budget — in the form, an e-mail, a call, direct messages or a conversation with our Telegram bot @sun_priest_bot. When you submit the website form or ask the bot to forward a request, your enquiry is sent over an encrypted connection to the founder via Telegram and e-mail and recorded in the studio’s internal client database in Notion (write-only — the bot has no read access to the client database). Bot conversation history is not stored in an external database."
 			},
 			{
 				"title": "Why we collect it",
@@ -957,7 +957,7 @@
 			},
 			{
 				"title": "Sharing with third parties",
-				"body": "We don’t sell data or share it with outside organisations except where required by law. Technical delivery of form enquiries, correspondence, calls and enquiry records are processed by our hosting infrastructure (Vercel), our mail delivery provider and Gmail, Telegram, Notion and the telecom operator under their own policies."
+				"body": "We don’t sell data or share it with outside organisations except where required by law. Technical delivery of enquiries, responses from @sun_priest_bot, correspondence, calls and enquiry records are processed by our hosting infrastructure (Vercel), the DeepSeek API (to generate bot replies), our mail delivery provider and Gmail, Telegram, Notion and the telecom operator under their own policies."
 			},
 			{
 				"title": "Your rights",
