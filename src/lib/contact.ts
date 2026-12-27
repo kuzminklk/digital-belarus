@@ -17,6 +17,14 @@ const NOTION_BLOCK_TEXT_LIMIT = 1800;
 const TELEGRAM_TEXT_LIMIT = 3900;
 
 export type ContactLocale = 'ru' | 'be' | 'en';
+export type ContactSource = 'website' | 'telegram_bot';
+
+export type ContactTelegramUser = {
+	id: number;
+	username?: string;
+	firstName?: string;
+	lastName?: string;
+};
 
 export type ContactSubmission = {
 	name: string;
@@ -26,6 +34,9 @@ export type ContactSubmission = {
 	message: string;
 	locale: ContactLocale;
 	page: string;
+	source?: ContactSource;
+	sourceLabel?: string;
+	telegramUser?: ContactTelegramUser;
 };
 
 export type ParsedContactResult =
@@ -176,6 +187,80 @@ export function parseContactSubmission(input: unknown): ParsedContactResult {
 	};
 }
 
+export type BotInquiryInput = {
+	name?: unknown;
+	contact?: unknown;
+	service?: unknown;
+	budget?: unknown;
+	message?: unknown;
+	locale?: unknown;
+	sourceLabel?: unknown;
+	telegramUser?: ContactTelegramUser;
+};
+
+export function createTelegramBotSubmission(
+	input: BotInquiryInput,
+): {ok: true; submission: ContactSubmission} | {ok: false; field: 'name' | 'contact' | 'message'} {
+	const name = normalizeSingleLine(input.name, 120);
+	if (!name) {
+		return {ok: false, field: 'name'};
+	}
+
+	const contact = normalizeSingleLine(input.contact, 160);
+	if (!contact) {
+		return {ok: false, field: 'contact'};
+	}
+
+	const message = normalizeMultiline(input.message, 3000);
+	if (!message) {
+		return {ok: false, field: 'message'};
+	}
+
+	const service = normalizeSingleLine(input.service, 160);
+	const budget = normalizeSingleLine(input.budget, 120);
+	const locale = normalizeLocale(input.locale);
+	const sourceLabel =
+		normalizeSingleLine(input.sourceLabel, 140) || 'Telegram-бот (@sun_priest_bot)';
+
+	return {
+		ok: true,
+		submission: {
+			name,
+			contact,
+			service,
+			budget,
+			message,
+			locale,
+			page: '/telegram-bot',
+			source: 'telegram_bot',
+			sourceLabel,
+			...(input.telegramUser ? {telegramUser: input.telegramUser} : {}),
+		},
+	};
+}
+
+function formatTelegramUserPlain(user?: ContactTelegramUser): string | undefined {
+	if (!user) return undefined;
+	const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ').trim();
+	const username = user.username ? `@${user.username.replace(/^@+/, '')}` : '';
+	if (username && fullName) return `${username} · ${fullName} (ID ${user.id})`;
+	if (username) return `${username} (ID ${user.id})`;
+	if (fullName) return `${fullName} (ID ${user.id})`;
+	return `ID ${user.id}`;
+}
+
+function formatTelegramUserHtml(user?: ContactTelegramUser): string | undefined {
+	if (!user) return undefined;
+	const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ').trim();
+	const username = user.username ? `@${user.username.replace(/^@+/, '')}` : '';
+	if (username) {
+		const suffix = fullName ? ` (${escapeHtml(fullName)}, ID ${user.id})` : ` (ID ${user.id})`;
+		return `${escapeHtml(username)}${suffix}`;
+	}
+	const label = escapeHtml(fullName || `ID ${user.id}`);
+	return `<a href="tg://user?id=${user.id}">${label}</a> (ID ${user.id})`;
+}
+
 export function escapeHtml(value: string): string {
 	return value
 		.replace(/&/g, '&amp;')
@@ -221,12 +306,21 @@ export function formatMinskTimestamp(now: Date = new Date()): {
 
 export function formatTelegramHtml(submission: ContactSubmission, now: Date = new Date()): string {
 	const {display} = formatMinskTimestamp(now);
+	const isBot = submission.source === 'telegram_bot';
+	const heading = isBot
+		? '<b>Заявка из Telegram-бота «Цифровая Беларусь»</b>'
+		: '<b>Заявка с сайта «Цифровая Беларусь»</b>';
 	const lines: string[] = [
-		'<b>Заявка с сайта «Цифровая Беларусь»</b>',
+		heading,
 		'',
 		`<b>Имя:</b> ${escapeHtml(submission.name)}`,
 		`<b>Контакт:</b> ${escapeHtml(submission.contact)}`,
 	];
+
+	const tgUserHtml = formatTelegramUserHtml(submission.telegramUser);
+	if (tgUserHtml) {
+		lines.push(`<b>Telegram:</b> ${tgUserHtml}`);
+	}
 
 	if (submission.service) {
 		lines.push(`<b>Что нужно:</b> ${escapeHtml(submission.service)}`);
@@ -242,9 +336,13 @@ export function formatTelegramHtml(submission: ContactSubmission, now: Date = ne
 		lines.push('', '<b>О задаче:</b>', escapeHtml(trimmedMsg));
 	}
 
+	const footerOrigin = isBot
+		? submission.sourceLabel || 'Telegram-бот (@sun_priest_bot)'
+		: submission.page;
+
 	lines.push(
 		'',
-		`<i>${escapeHtml(submission.locale.toUpperCase())} · ${escapeHtml(submission.page)} · ${escapeHtml(display)}</i>`,
+		`<i>${escapeHtml(submission.locale.toUpperCase())} · ${escapeHtml(footerOrigin)} · ${escapeHtml(display)}</i>`,
 	);
 
 	const joined = lines.join('\n');
@@ -263,23 +361,39 @@ export function formatEmailMessage(
 	replyTo?: string;
 } {
 	const {display} = formatMinskTimestamp(now);
-	const subject = sanitizeHeaderValue(`Заявка с сайта «Цифровая Беларусь» — ${submission.name}`);
+	const isBot = submission.source === 'telegram_bot';
+	const title = isBot
+		? 'Заявка из Telegram-бота «Цифровая Беларусь»'
+		: 'Заявка с сайта «Цифровая Беларусь»';
+	const subject = sanitizeHeaderValue(`${title} — ${submission.name}`);
 	const replyTo = extractReplyToEmail(submission.contact);
 
 	const rows: Array<{label: string; value: string}> = [
 		{label: 'Имя', value: submission.name},
 		{label: 'Контакт', value: submission.contact},
 	];
+	const tgUserPlain = formatTelegramUserPlain(submission.telegramUser);
+	if (tgUserPlain) rows.push({label: 'Telegram', value: tgUserPlain});
 	if (submission.service) rows.push({label: 'Что нужно', value: submission.service});
 	if (submission.budget) rows.push({label: 'Бюджет', value: submission.budget});
-	rows.push({
-		label: 'Страница',
-		value: `${submission.page} (${submission.locale.toUpperCase()})`,
-	});
+	if (isBot) {
+		rows.push({
+			label: 'Источник',
+			value: `${submission.sourceLabel || 'Telegram-бот (@sun_priest_bot)'} (${submission.locale.toUpperCase()})`,
+		});
+	} else {
+		rows.push({
+			label: 'Страница',
+			value: `${submission.page} (${submission.locale.toUpperCase()})`,
+		});
+	}
 	rows.push({label: 'Время', value: display});
 
+	const textHeading = isBot
+		? 'Заявка из Telegram-бота «Цифровая Беларусь» (@sun_priest_bot)'
+		: 'Заявка с сайта «Цифровая Беларусь» (digital-belarus.by)';
 	const textLines = [
-		'Заявка с сайта «Цифровая Беларусь» (digital-belarus.by)',
+		textHeading,
 		'----------------------------------------',
 		...rows.map((row) => `${row.label}: ${row.value}`),
 	];
@@ -299,7 +413,8 @@ export function formatEmailMessage(
 		? `<div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(18,16,13,0.18);"><div style="color:#635848;font-family:monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">О задаче</div><div style="color:#12100d;font-size:15px;line-height:1.55;white-space:pre-wrap;">${escapeHtml(submission.message)}</div></div>`
 		: '';
 
-	const html = `<!doctype html><html lang="ru"><body style="margin:0;padding:24px;background:#ebe2d1;color:#12100d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"><div style="max-width:600px;margin:0 auto;background:#f5efe2;border:1px solid rgba(18,16,13,0.3);border-top:3px solid #f0c419;padding:24px;"><div style="font-family:monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#635848;margin-bottom:6px;">DIGITAL BELARUS · BRIEF</div><h1 style="margin:0 0 18px;font-size:20px;font-weight:600;color:#12100d;">Заявка с сайта «Цифровая Беларусь»</h1><table style="width:100%;border-collapse:collapse;">${tableRowsHtml}</table>${messageHtml}</div></body></html>`;
+	const eyebrow = isBot ? 'DIGITAL BELARUS · TELEGRAM BOT' : 'DIGITAL BELARUS · BRIEF';
+	const html = `<!doctype html><html lang="ru"><body style="margin:0;padding:24px;background:#ebe2d1;color:#12100d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"><div style="max-width:600px;margin:0 auto;background:#f5efe2;border:1px solid rgba(18,16,13,0.3);border-top:3px solid #f0c419;padding:24px;"><div style="font-family:monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#635848;margin-bottom:6px;">${eyebrow}</div><h1 style="margin:0 0 18px;font-size:20px;font-weight:600;color:#12100d;">${escapeHtml(title)}</h1><table style="width:100%;border-collapse:collapse;">${tableRowsHtml}</table>${messageHtml}</div></body></html>`;
 
 	return {subject, text, html, replyTo};
 }
@@ -319,19 +434,32 @@ export function buildNotionPagePayload(
 	now: Date = new Date(),
 ): Record<string, unknown> {
 	const {isoDate, display} = formatMinskTimestamp(now);
+	const isBot = submission.source === 'telegram_bot';
 
 	const bulletLines: string[] = [`Имя: ${submission.name}`, `Контакт: ${submission.contact}`];
+	const tgUserPlain = formatTelegramUserPlain(submission.telegramUser);
+	if (tgUserPlain) bulletLines.push(`Telegram: ${tgUserPlain}`);
 	if (submission.service) bulletLines.push(`Что нужно: ${submission.service}`);
 	if (submission.budget) bulletLines.push(`Бюджет: ${submission.budget}`);
-	bulletLines.push(`Страница: ${submission.page} (${submission.locale.toUpperCase()})`);
+	if (isBot) {
+		bulletLines.push(
+			`Источник: ${submission.sourceLabel || 'Telegram-бот (@sun_priest_bot)'} (${submission.locale.toUpperCase()})`,
+		);
+	} else {
+		bulletLines.push(`Страница: ${submission.page} (${submission.locale.toUpperCase()})`);
+	}
 	bulletLines.push(`Время заявки: ${display}`);
+
+	const headingText = isBot
+		? 'Заявка через Telegram-бота @sun_priest_bot'
+		: 'Заявка с сайта digital-belarus.by';
 
 	const children: Array<Record<string, unknown>> = [
 		{
 			object: 'block',
 			type: 'heading_3',
 			heading_3: {
-				rich_text: [{type: 'text', text: {content: 'Заявка с сайта digital-belarus.by'}}],
+				rich_text: [{type: 'text', text: {content: headingText}}],
 			},
 		},
 		...bulletLines.map((line) => ({
@@ -375,7 +503,7 @@ export function buildNotionPagePayload(
 				date: {start: isoDate},
 			},
 			Источник: {
-				multi_select: [{name: 'Сайт'}],
+				multi_select: [{name: isBot ? 'Telegram-бот' : 'Сайт'}],
 			},
 			Статус: {
 				multi_select: [{name: 'Не начат'}],

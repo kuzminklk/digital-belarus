@@ -3,6 +3,7 @@ import {
 	buildMimeEmail,
 	buildNotionPagePayload,
 	checkContactRateLimit,
+	createTelegramBotSubmission,
 	DEFAULT_NOTION_CLIENTS_DATABASE_ID,
 	DEFAULT_TELEGRAM_CHAT_ID,
 	deliverContactSubmission,
@@ -165,6 +166,45 @@ describe('formatters', () => {
 		const children = payload.children as Array<{type: string}>;
 		const paragraphs = children.filter((block) => block.type === 'paragraph');
 		expect(paragraphs).toHaveLength(2);
+	});
+
+	it('formats Telegram-bot submissions distinctly across Telegram, email and Notion', () => {
+		const created = createTelegramBotSubmission({
+			name: 'Мария',
+			contact: '@maria_bakery',
+			service: 'Сайты под ключ',
+			budget: 'около 900 BYN',
+			message: 'Нужен сайт для кофейни в Гродно.',
+			locale: 'ru',
+			sourceLabel: 'Личные сообщения @sun_priest_bot',
+			telegramUser: {
+				id: 555001,
+				username: 'maria_bakery',
+				firstName: 'Мария',
+			},
+		});
+
+		expect(created.ok).toBe(true);
+		if (!created.ok) return;
+
+		const tgHtml = formatTelegramHtml(created.submission, fixedDate);
+		expect(tgHtml).toContain('Заявка из Telegram-бота «Цифровая Беларусь»');
+		expect(tgHtml).toContain('@maria_bakery');
+		expect(tgHtml).toContain('Личные сообщения @sun_priest_bot');
+
+		const email = formatEmailMessage(created.submission, fixedDate);
+		expect(email.subject).toContain('Заявка из Telegram-бота');
+		expect(email.html).toContain('DIGITAL BELARUS · TELEGRAM BOT');
+		expect(email.text).toContain('Источник: Личные сообщения @sun_priest_bot');
+
+		const notion = buildNotionPagePayload(
+			created.submission,
+			DEFAULT_NOTION_CLIENTS_DATABASE_ID,
+			fixedDate,
+		);
+		const properties = notion.properties as Record<string, unknown>;
+		expect(properties['Источник']).toEqual({multi_select: [{name: 'Telegram-бот'}]});
+		expect(properties['Статус']).toEqual({multi_select: [{name: 'Не начат'}]});
 	});
 });
 
