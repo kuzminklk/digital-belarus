@@ -1,14 +1,18 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {
 	BOT_TOOLS,
+	buildBotSystemPrompt,
 	classifyIncomingMessage,
 	formatTelegramReplyHtml,
 	getChatSessionTurns,
 	handleTelegramUpdate,
+	isPostedAsChannelOrGroup,
 	NO_REPLY_TOKEN,
 	parseBotIdFromToken,
 	resetTelegramBotStores,
 	splitTelegramChunks,
+	TELEGRAM_CHANNEL_BOT_ID,
+	TELEGRAM_GROUP_ANON_BOT_ID,
 	verifyTelegramWebhookSecret,
 	type TelegramBotEnvConfig,
 	type TelegramMessage,
@@ -16,7 +20,10 @@ import {
 } from '../src/lib/telegram-bot';
 import {
 	buildStudioKnowledgeBase,
+	DEFAULT_STUDIO_CHANNEL_ID,
+	DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
 	detectBotLocale,
+	renderWelcomeMessage,
 	runStudioEstimate,
 } from '../src/lib/studio-knowledge';
 import type {ContactSubmission} from '../src/lib/contact';
@@ -36,6 +43,8 @@ const testConfig: TelegramBotEnvConfig = {
 	telegramWebhookSecret: 'webhook-secret-123456',
 	telegramBotUsername: 'sun_priest_bot',
 	telegramBotId: 9222550027,
+	studioChannelId: DEFAULT_STUDIO_CHANNEL_ID,
+	studioDiscussionChatId: DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
 	deepseekApiKey: 'ds-test-key',
 	deepseekModel: 'deepseek-chat',
 	deepseekBaseUrl: 'https://api.deepseek.com',
@@ -250,6 +259,109 @@ describe('message classification (DM and group chats)', () => {
 			9222550027,
 		);
 		expect(directedAtOther).toEqual({action: 'ignore', reason: 'directed_at_other_user'});
+	});
+	it('handles Channel_Bot, GroupAnonymousBot, studio discussion chat, and studio channel forwards', () => {
+		const postedAsChannel = makeMessage({
+			from: {
+				id: TELEGRAM_CHANNEL_BOT_ID,
+				is_bot: true,
+				username: 'Channel_Bot',
+				first_name: 'Channel',
+			},
+			sender_chat: {
+				id: DEFAULT_STUDIO_CHANNEL_ID,
+				type: 'channel',
+				title: 'Цифровая Беларусь',
+				username: 'digital_belarus_sun',
+			},
+			chat: {
+				id: DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
+				type: 'supergroup',
+				title: 'Чат Цифровой Беларуси',
+			},
+			text: 'Привет! Как дела под куполом?',
+		});
+		expect(isPostedAsChannelOrGroup(postedAsChannel)).toBe(true);
+		expect(
+			classifyIncomingMessage(postedAsChannel, 'sun_priest_bot', 9222550027),
+		).toMatchObject({
+			action: 'ai',
+			mode: 'group_ambient',
+			isStudioChat: true,
+		});
+
+		const postedAsAnonAdmin = makeMessage({
+			from: {
+				id: TELEGRAM_GROUP_ANON_BOT_ID,
+				is_bot: true,
+				username: 'GroupAnonymousBot',
+				first_name: 'Group',
+			},
+			sender_chat: {
+				id: DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
+				type: 'supergroup',
+				title: 'Чат Цифровой Беларуси',
+			},
+			chat: {
+				id: DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
+				type: 'supergroup',
+				title: 'Чат Цифровой Беларуси',
+			},
+			text: 'Жрец, расскажи про цены',
+		});
+		expect(isPostedAsChannelOrGroup(postedAsAnonAdmin)).toBe(true);
+		expect(
+			classifyIncomingMessage(postedAsAnonAdmin, 'sun_priest_bot', 9222550027),
+		).toMatchObject({
+			action: 'ai',
+			mode: 'group_ambient',
+			isStudioChat: true,
+		});
+
+		const studioChannelForward = makeMessage({
+			from: {id: 777000, is_bot: false, first_name: 'Telegram'},
+			sender_chat: {
+				id: DEFAULT_STUDIO_CHANNEL_ID,
+				type: 'channel',
+				title: 'Цифровая Беларусь',
+				username: 'digital_belarus_sun',
+			},
+			chat: {
+				id: DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
+				type: 'supergroup',
+				title: 'Чат Цифровой Беларуси',
+			},
+			is_automatic_forward: true,
+			text: 'Сделал комментарии!',
+		});
+		expect(
+			classifyIncomingMessage(studioChannelForward, 'sun_priest_bot', 9222550027),
+		).toMatchObject({
+			action: 'ai',
+			mode: 'channel_forward',
+			isStudioChat: true,
+		});
+
+		const studioChatGreeting = makeMessage({
+			chat: {
+				id: DEFAULT_STUDIO_DISCUSSION_CHAT_ID,
+				type: 'supergroup',
+				title: 'Чат Цифровой Беларуси',
+			},
+			text: 'Всем привет в чате!',
+		});
+		expect(
+			classifyIncomingMessage(studioChatGreeting, 'sun_priest_bot', 9222550027),
+		).toMatchObject({
+			action: 'ai',
+			mode: 'group_ambient',
+			isStudioChat: true,
+		});
+
+		const prompt = buildBotSystemPrompt({mode: 'dm', locale: 'ru'});
+		expect(prompt).toContain('SUN PRIEST MYTHOS');
+		expect(prompt).toContain('Solar Observatory');
+		expect(renderWelcomeMessage('ru', false, false)).toContain('Солнечной Обсерватории');
 	});
 });
 

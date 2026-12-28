@@ -9,6 +9,8 @@ import {site} from '@/lib/site';
 export const PUBLIC_SITE_URL = 'https://digital-belarus.by';
 export const STUDIO_BOT_USERNAME = 'sun_priest_bot';
 export const STUDIO_CHANNEL_HANDLE = '@digital_belarus_sun';
+export const DEFAULT_STUDIO_CHANNEL_ID = -1005997446138;
+export const DEFAULT_STUDIO_DISCUSSION_CHAT_ID = -1005651508788;
 
 type CatalogShape = typeof ruCatalog;
 
@@ -338,36 +340,42 @@ export function renderWelcomeMessage(
 
 	if (locale === 'be') {
 		return [
-			'<b>Жрэц Сонца — асістэнт студыі «Цыфровая Беларусь»</b>',
+			'<b>Вітаю пад скляпеннем Сонечнай Абсерваторыі</b>',
 			'',
-			'Дапамагу разабрацца ў паслугах, 13 дэма-праектах і цэнах, палічу арыентыровачны каштарыс у BYN і, калі папросіце, перадам вашу заяўку заснавальніку Даніілу.',
+			'Я — <b>Жрэц Сонца</b>, захавальнік і ІІ-асістэнт інжынернай студыі «Цыфровая Беларусь». Мая задача — рассейваць лічбавы туман і прыносіць яснасць у праекты.',
+			'',
+			'Падкажу па 10 паслугах, 13 дэма-праектах і цэнах у BYN, палічу арыентыровачны каштарыс і, калі папросіце, перадам ваша пасланне Майстру Даніілу.',
 			'',
 			isGroup
-				? `У чаце адказваю на згадкі @${STUDIO_BOT_USERNAME}, адказы на мае паведамленні і пытанні пра праекты студыі.`
-				: 'Проста напішыце, які сайт, бот ці ІІ-інструмент вам патрэбны, або абярыце раздзел ніжэй.',
+				? `У гэтым чаце чую згадкі @${STUDIO_BOT_USERNAME}, адказы на мае паведамленні, каментарыі да пастоў канала і пытанні пра праекты.`
+				: 'Раскажыце, які сайт, бот ці ІІ-інструмент задумалі — або абярыце раздзел ніжэй.',
 		].join('\n');
 	}
 
 	if (locale === 'en') {
 		return [
-			'<b>Sun Priest — assistant of Digital Belarus studio</b>',
+			'<b>Greetings beneath the Solar Observatory</b>',
 			'',
-			'I can answer questions about our 10 services, 13 demo projects and BYN pricing, calculate a ballpark estimate, and — if you ask — forward your project brief to founder Daniil.',
+			'I am the <b>Sun Priest</b> — keeper and AI assistant of the Digital Belarus engineering studio. My craft is clearing digital fog and bringing calm solar clarity to your ideas.',
+			'',
+			'I can guide you through our 10 services, 13 demo projects, and BYN pricing, calculate a ballpark estimate, and — when you ask — carry your project brief to founder Daniil.',
 			'',
 			isGroup
-				? `In group chats I respond to @${STUDIO_BOT_USERNAME} mentions, replies to my messages, and project-related questions.`
-				: 'Tell me what website, bot, or AI tool you have in mind, or pick a section below.',
+				? `In this chat I respond to @${STUDIO_BOT_USERNAME} mentions, replies, channel-post discussions, and project questions.`
+				: 'Tell me what website, bot, or AI instrument you wish to build, or pick a section below.',
 		].join('\n');
 	}
 
 	return [
-		'<b>Жрец Солнца — ассистент студии «Цифровая Беларусь»</b>',
+		'<b>Приветствую под сводом Солнечной Обсерватории</b>',
 		'',
-		'Помогу разобраться в 10 направлениях, 13 демо-проектах и ценах в BYN, посчитаю ориентировочную смету и, если попросите, передам заявку основателю Даниилу.',
+		'Я — <b>Жрец Солнца</b>, хранитель и ИИ-ассистент инженерной студии «Цифровая Беларусь». Моё ремесло — рассеивать цифровой туман и наводить ясный свет на задачи.',
+		'',
+		'Подскажу по 10 направлениям, 13 демо-проектам и ценам в BYN, соберу ориентировочную смету и, если попросите, передам ваше послание Мастеру Даниилу.',
 		'',
 		isGroup
-			? `В чате отвечаю на упоминания @${STUDIO_BOT_USERNAME}, ответы на мои сообщения и вопросы по проектам студии.`
-			: 'Просто напишите, какой сайт, бот или ИИ-инструмент вам нужен, либо выберите раздел ниже.',
+			? `В этом чате я откликаюсь на упоминания @${STUDIO_BOT_USERNAME}, ответы на мои сообщения, обсуждения постов канала и вопросы о проектах.`
+			: 'Расскажите, какой сайт, бот или ИИ-инструмент вы задумали — или выберите раздел ниже.',
 	].join('\n');
 }
 
@@ -517,45 +525,45 @@ export function renderBriefPromptMessage(locale: ContactLocale, isGroup: boolean
 
 	if (locale === 'be') {
 		return [
-			'<b>Пакінуць заяўку заснавальніку</b>',
+			'<b>Перадаць пасланне ў майстэрню</b>',
 			'',
 			isGroup
-				? 'Каб не пісаць тэлефон або e-mail у агульным чаце, лепш перайсці ў асабістыя паведамленні з ботам — альбо напісаць задачу тут і пацвердзіць, што можна перадаць ваш @username.'
+				? 'Каб не пакідаць асабісты тэлефон ці e-mail навідавоку ў агульным чаце, зручней перайсці ў асабістую размову са мной — або апісаць задачу тут, калі дастаткова вашага Telegram @username.'
 				: 'Напішыце ў вольнай форме:',
 			'1. Як да вас звяртацца',
-			'2. Кантакт для сувязі (ваш Telegram, тэлефон або e-mail)',
-			'3. Коратка пра задачу і, калі вядома, арыентыровачны бюджэт',
+			'2. Кантакт для сувязі (Telegram, тэлефон або e-mail)',
+			'3. Коратка пра задачу і арыентыровачны бюджэт (калі ёсць)',
 			'',
-			`Заяўка сыходзіць Даніілу ў Telegram, на пошту і ва ўнутраную CRM студыі (<a href="${privacyUrl}">палітыка даных</a>).`,
+			`Скруткі кліентаў запячатаны: заяўка ідзе ў адзін бок — Даніілу ў Telegram, на пошту і ў CRM студыі (<a href="${privacyUrl}">палітыка даных</a>).`,
 		].join('\n');
 	}
 
 	if (locale === 'en') {
 		return [
-			'<b>Submit a project brief to the founder</b>',
+			'<b>Send a brief to the workshop</b>',
 			'',
 			isGroup
-				? 'To avoid posting private phone or e-mail in a public group, tap the button below to continue in DM — or share your task here if you prefer using your Telegram @username.'
+				? 'To keep your private phone or e-mail out of a public chat, tap below to continue in DM — or share your task here if you prefer using your Telegram @username.'
 				: 'Reply in free form with:',
 			'1. Your name',
 			'2. Contact details (Telegram @handle, phone, or e-mail)',
 			'3. Short description of your project (and rough budget if known)',
 			'',
-			`Your request is forwarded one-way to Daniil via Telegram, e-mail, and the studio CRM (<a href="${privacyUrl}">privacy policy</a>).`,
+			`Our client scrolls are sealed: your brief travels one-way to Daniil via Telegram, e-mail, and the studio CRM (<a href="${privacyUrl}">privacy policy</a>).`,
 		].join('\n');
 	}
 
 	return [
-		'<b>Оставить заявку основателю</b>',
+		'<b>Передать послание в мастерскую</b>',
 		'',
 		isGroup
-			? 'Чтобы не публиковать личный телефон или e-mail в общем чате, удобнее перейти в личные сообщения с ботом — либо описать задачу здесь, если достаточно вашего Telegram @username.'
+			? 'Чтобы не оставлять личный телефон или e-mail на виду в общем чате, удобнее перейти в личную беседу со мной — либо описать задачу здесь, если достаточно вашего Telegram @username.'
 			: 'Напишите в свободной форме:',
 		'1. Как к вам обращаться',
 		'2. Контакт для связи (Telegram, телефон или e-mail)',
 		'3. Коротко о задаче и ориентировочный бюджет (если есть)',
 		'',
-		`Заявка уйдёт Даниилу в Telegram, на почту и во внутреннюю CRM студии (<a href="${privacyUrl}">политика обработки данных</a>).`,
+		`Свитки клиентов запечатаны: заявка уходит строго в одну сторону — Даниилу в Telegram, на почту и в CRM студии (<a href="${privacyUrl}">политика обработки данных</a>).`,
 	].join('\n');
 }
 
@@ -650,7 +658,11 @@ export function renderHelpMessage(locale: ContactLocale, isGroup: boolean): stri
 }
 
 export function renderResetMessage(locale: ContactLocale): string {
-	if (locale === 'be') return 'Кантэкст дыялогу ачышчаны. Можам пачаць з новай задачы.';
-	if (locale === 'en') return 'Conversation context cleared. Ready for a new question.';
-	return 'Контекст диалога очищен. Можно начать с новой задачи.';
+	if (locale === 'be') {
+		return 'Сонечны цыкл абноўлены — кантэкст дыялогу ачышчаны. Можам пачаць з чыстага аркуша.';
+	}
+	if (locale === 'en') {
+		return 'A fresh dawn — conversation context cleared. Ready for your next question.';
+	}
+	return 'Новый рассвет — контекст диалога очищен. Можно начать с чистого листа.';
 }
