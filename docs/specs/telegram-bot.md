@@ -24,8 +24,12 @@ Related: [contact flow](contact-flow.md) | [decision 0017](../decisions/0017-int
     - **Direct messages (`private`):** responds to every text message, sends `sendChatAction('typing')`, keeps an ephemeral in-memory per-chat context window (30 min TTL, max 14 turns) plus `reply_to_message` context.
     - **Group chats (`group` / `supergroup`):**
         - Always replies (with `reply_parameters.message_id`) to `@sun_priest_bot` mentions, replies to the bot's own messages, and commands addressed to the bot.
-        - For ambient (unmentioned) group messages — including comments under auto-forwarded `@digital_belarus_sun` channel posts — ignores bots, automatic channel forwards themselves, short/emoji noise, and messages directed at other `@users`; passes channel comments and project/studio/question candidates to DeepSeek **without** sending `typing`. If the model determines the message is casual chatter or off-topic, it returns `NO_REPLY` and the bot stays completely silent.
-        - Note: receiving non-mentioned group messages in Telegram requires either disabling Privacy Mode in `@BotFather` (`/setprivacy` → `Disable`) or adding `@sun_priest_bot` as a group admin.
+        - Accepts messages posted on behalf of the channel (`Channel_Bot`, ID `136817688`) or anonymous group admin (`GroupAnonymousBot`, ID `1087968824`) while still ignoring real third-party bots and the bot's own messages.
+        - In the studio's linked discussion chat (`-1005651508788`, «Чат Цифровой Беларуси»), evaluates non-trivial member messages and auto-forwarded `@digital_belarus_sun` channel posts (`channel_forward` mode, where lead submission is disabled) via DeepSeek without sending `typing`; if no reply is warranted, the model returns `NO_REPLY` and the bot stays completely silent.
+        - In external groups, uses a local relevance/channel-comment pre-filter before calling DeepSeek in ambient mode (`NO_REPLY` on casual chatter).
+    - **Sun Priest persona & visual identity:**
+        - Layers restrained Solar Observatory / Sun Priest mythos (sunlight, dawn, star charts, clearing digital fog, sealed client scrolls) over calm craftsman clarity without obscuring BYN pricing, timelines, or demo honesty.
+        - Animated 5-second `640×640` pixel-art avatar (`docs/design/sun-priest-avatar.mp4`, 16-colour Digital Belarus Observatory palette) uploaded via `setMyProfilePhoto`, paired with the Daylight Paper companion chat icon (`docs/design/telegram-chat-icon.png`) uploaded to `-1005651508788` via `setChatPhoto`.
 4. **Public-only knowledge base & DeepSeek tool calls (`deepseek-chat`):**
     - Context is assembled strictly from public static site catalogs (`messages/{ru,be,en}.json`, `src/content/pages.ts`, `src/lib/site.ts`), enforcing founder-led voice and demo honesty (all 13 portfolio projects are demo projects; Spadchyna and PraBot have no public live URL).
     - Only two tools are exposed to DeepSeek:

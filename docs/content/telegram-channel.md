@@ -17,9 +17,11 @@ The intro was published on 25 December 2026 at 02:04 Europe/Minsk (message id 4)
 
 The channel owner also hand-formatted the live posts: project names in titles are clickable links, and some original footer lines were removed. The post-copy sections below preserve the original prepared wording; section 10 maps the current project posts.
 
-## Channel icon
+## Channel, chat and bot visual identity
 
-The channel icon is the own-design 1024 × 1024 PNG at [docs/design/telegram-channel-icon.png](../design/telegram-channel-icon.png). It keeps the cream stamp and ink eight-point rushnyk star, places them on warm ink and adds a paper orbit with one solar-yellow planet. Uploaded to the channel with `setChatPhoto` on 25 December 2026.
+- **Channel icon (`@digital_belarus_sun`, `-1005997446138`):** own-design 1024 × 1024 PNG at [docs/design/telegram-channel-icon.png](../design/telegram-channel-icon.png) — Night Ink (`#12100d`) background, Archival Paper (`#ebe2d1`) stamp with 8-point ink rushnyk star, paper orbit and one solar-yellow (`#f0c419`) planet. Uploaded with `setChatPhoto` on 25 December 2026.
+- **Linked discussion chat icon («Чат Цифровой Беларуси», `-1005651508788`):** own-design 1024 × 1024 Daylight Paper companion at [docs/design/telegram-chat-icon.png](../design/telegram-chat-icon.png) — Archival Paper (`#ebe2d1`) background, Warm Ink (`#12100d`) square speech stamp with paper rushnyk star, mirrored ink orbit and two opposing solar-yellow (`#f0c419`) planets. Uploaded with `setChatPhoto` on 29 December 2026.
+- **Bot animated avatar (`@sun_priest_bot`, «Жрец Солнца»):** 5-second `640×640` 30 fps pixel-art video at [docs/design/sun-priest-avatar.mp4](../design/sun-priest-avatar.mp4) (poster [docs/design/sun-priest-avatar.png](../design/sun-priest-avatar.png)), stylized with ordered 4×4 Bayer dithering into the 16-colour Digital Belarus Observatory palette (`#0a0806`–`#12100d` Night Ink, `#ebe2d1`–`#f7f0e0` Archival Paper, `#7a5600`–`#f0c419`–`#f7d348` Solar Yellow). Uploaded via `setMyProfilePhoto` on 29 December 2026.
 
 ## 1. Intro — channel launch
 
