@@ -5,7 +5,7 @@ export const site = {
 	name: 'Digital Belarus',
 	url:
 		process.env.NEXT_PUBLIC_SITE_URL ??
-		(vercelHost ? `https://${vercelHost}` : 'https://digital-belarus.vercel.app'),
+		(vercelHost ? `https://${vercelHost}` : 'https://digital-belarus.by'),
 	telegram: 'https://t.me/kuzminklk',
 	telegramHandle: '@kuzminklk',
 	email: 'kuzminkdk@gmail.com',

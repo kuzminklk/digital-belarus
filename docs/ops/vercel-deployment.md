@@ -17,7 +17,7 @@ secret values** — credentials live outside the repository (see [Authentication
   `digital-belarus` (`prj_jua02NLjr9ebxOy1y25nY52QdavS`, framework Next.js) was created in
   team `kuzminklk-projects`, the GitHub repository is connected as the project's Git source
   (production branch `main`), and production deployment `dpl_BD4JnUfyfWDyqNafYC1Bv84ftUqa`
-  is **READY**. Canonical production URL: <https://digital-belarus.vercel.app>.
+  is **READY**. Canonical production URL: <https://digital-belarus.by>.
   See [Live deployment](#live-deployment) and
   [Current credential](#current-credential-provisioned-2026-11-26).
 
@@ -131,26 +131,26 @@ Production was deployed and verified for v4.1 on 2026-12-23 (99 URLs, axe 0); th
 | Project             | `digital-belarus` — `prj_jua02NLjr9ebxOy1y25nY52QdavS`, team `kuzminklk-projects`                                                                                                                                      |
 | Deployment          | `dpl_BD4JnUfyfWDyqNafYC1Bv84ftUqa` — **READY**, target `production`, source `git` (triggered through the `production-main` deploy hook, which builds the latest commit of `main` from the connected GitHub repository) |
 | Deployed commit     | `30f3ef0` (contacts) + `f56939f` (credits) + docs — v4.1; v4/v2.1 deployments `f95b374`, `57805ec`, `489567f`, `30ccb72`, `77bb5ba`                                                                                    |
-| Canonical URL       | **<https://digital-belarus.vercel.app>** (project production domain)                                                                                                                                                   |
-| All aliases         | `digital-belarus.vercel.app`, `digital-belarus-kuzminklk-projects.vercel.app`, `digital-belarus-git-main-kuzminklk-projects.vercel.app`                                                                                |
+| Canonical URL       | **<https://digital-belarus.by>** (project production domain)                                                                                                                                                           |
+| All aliases         | `digital-belarus.by`, `www.digital-belarus.by`, `digital-belarus.vercel.app`, `digital-belarus-kuzminklk-projects.vercel.app`, `digital-belarus-git-main-kuzminklk-projects.vercel.app`                                |
 | Immutable build URL | `digital-belarus-qykf5vq4k-kuzminklk-projects.vercel.app`                                                                                                                                                              |
 | Git integration     | connected: GitHub `kuzminklk/digital-belarus`, production branch `main`                                                                                                                                                |
 | Deploy hook         | `production-main` for branch `main`; URL stored outside the repo at `~/.config/digital-belarus/vercel-deploy-hook` (mode `600`)                                                                                        |
 
 Verified after `READY`:
 
-| URL                                     | Result                                                                 |
-| --------------------------------------- | ---------------------------------------------------------------------- |
-| <https://digital-belarus.vercel.app/>   | `200` after redirect to `/ru`; RU title, `lang="ru"`                   |
-| <https://digital-belarus.vercel.app/ru> | `200`; «Цифровая Беларусь — сайты, Telegram-боты и ИИ для бизнеса»     |
-| <https://digital-belarus.vercel.app/be> | `200`; «Цыфровая Беларусь — сайты, Telegram-боты і ШІ для бізнесу»     |
-| <https://digital-belarus.vercel.app/en> | `200`; "Digital Belarus — websites, Telegram bots and AI for business" |
+| URL                             | Result                                                                 |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| <https://digital-belarus.by/>   | `200` after redirect to `/ru`; RU title, `lang="ru"`                   |
+| <https://digital-belarus.by/ru> | `200`; «Цифровая Беларусь — сайты, Telegram-боты и ИИ для бизнеса»     |
+| <https://digital-belarus.by/be> | `200`; «Цыфровая Беларусь — сайты, Telegram-боты і ШІ для бізнесу»     |
+| <https://digital-belarus.by/en> | `200`; "Digital Belarus — websites, Telegram bots and AI for business" |
 
-The rendered HTML uses `https://digital-belarus.vercel.app` for `<link rel="canonical">`,
+The rendered HTML uses `https://digital-belarus.by` for `<link rel="canonical">`,
 the `hreflang` alternates and `og:url`, i.e. the Vercel system environment variable
-`VERCEL_PROJECT_PRODUCTION_URL` resolves to `digital-belarus.vercel.app` at build time — **no
+`VERCEL_PROJECT_PRODUCTION_URL` resolves to `digital-belarus.by` at build time — **no
 code change is needed for canonical URLs**. Changing the canonical domain later (custom
-domain) only requires adding it in Project → Domains; canonical/hreflang follow automatically
+domain) only requires updating it in Project → Domains; canonical/hreflang follow automatically
 on the next build.
 
 ## First deploy (reference — already completed for this project)
@@ -238,12 +238,13 @@ pnpm dlx vercel@latest list --scope kuzminklk-projects        # newest deploymen
 pnpm dlx vercel@latest inspect <deployment-url>                # build logs, aliases
 
 for l in ru be en; do
-  curl -sS -o /dev/null -w "/$l -> %{http_code}\n" "https://digital-belarus.vercel.app/$l"
+  curl -sS -o /dev/null -w "/$l -> %{http_code}\n" "https://digital-belarus.by/$l"
 done
-curl -sS https://digital-belarus.vercel.app/ru | grep -oE '<title>[^<]+' | head -1
+curl -sS https://digital-belarus.by/ru | grep -oE '<title>[^<]+' | head -1
 ```
 
-Production domain: `https://digital-belarus.vercel.app` (canonical; aliases
+Production domain: `https://digital-belarus.by` (canonical; `www.digital-belarus.by` redirects
+`308` to apex; Vercel aliases `digital-belarus.vercel.app`,
 `digital-belarus-kuzminklk-projects.vercel.app` and
 `digital-belarus-git-main-kuzminklk-projects.vercel.app`). Locales are served under prefixed
 paths (`/ru`, `/be`, `/en`); `/` redirects to `/ru`.

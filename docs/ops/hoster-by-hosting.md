@@ -19,7 +19,7 @@ All pages are pre-rendered, and there is no API, database, cookie, server storag
 - `src/proxy.ts` uses next-intl middleware to redirect `/` by `Accept-Language` and enforce locale prefixes.
 - `next.config.ts` sets security headers through `headers()` and cache headers for `/fonts` and `/og`.
 - `next/image` uses the default optimiser in five components.
-- `src/lib/site.ts` falls back to `https://digital-belarus.vercel.app` unless `NEXT_PUBLIC_SITE_URL` (or a Vercel variable) is set at build time. A hoster.by deployment must set that variable, otherwise canonical/hreflang/sitemap/JSON-LD point at Vercel.
+- `src/lib/site.ts` falls back to `https://digital-belarus.by` unless `NEXT_PUBLIC_SITE_URL` (or a Vercel variable) is set at build time. A hoster.by deployment should still set `NEXT_PUBLIC_SITE_URL` if hosted under a staging or alternate domain.
 
 Stack requirements: Next.js 16 (Node ≥ 20.9; use Node 24), pnpm 11.2.2.
 

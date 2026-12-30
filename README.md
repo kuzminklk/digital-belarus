@@ -122,7 +122,7 @@ Run `generate-pixel-type.py` after changing any display heading copy; it reads `
 
 ### Visit
 
-Production: [https://digital-belarus.by](https://digital-belarus.by) ([https://digital-belarus.vercel.app](https://digital-belarus.vercel.app))
+Production: [https://digital-belarus.by](https://digital-belarus.by)
 
 The site is deployed on Vercel (project `digital-belarus`, team `kuzminklk-projects`) and the GitHub repository is connected: every push to `main` triggers a production deployment. See [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md).
 
